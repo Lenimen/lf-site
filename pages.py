@@ -16,13 +16,15 @@ PAGES = [
 <div class="cards">
 <a class="card" href="/competitions-naturelles/"><strong>Calendrier 2027</strong><span>Les compétitions naturelles en Belgique, en France et pas loin, avec la source de chaque date.</span></a>
 <a class="card" href="/premiere-competition/"><strong>Ta première compète</strong><span>Catégorie, fédération, durée de prépa, budget, jour J : tout dans l'ordre.</span></a>
+<a class="card" href="/test-pret-competition/"><strong>Es-tu prêt ?</strong><span>Le test gratuit : de pratiquant à athlète, où tu en es et ce qu'il te manque.</span></a>
 <a class="card" href="/federations/"><strong>Les fédérations</strong><span>WNBF, NPC Natural, AFBBN, NCOBB, INBA : qui teste, comment, et depuis combien de temps.</span></a>
 <a class="card" href="/bodybuilding-naturel/"><strong>Le naturel, c'est quoi</strong><span>Les tests, ce qu'on peut viser, et pourquoi c'est un sport à part.</span></a>
 </div>
 <h2>Tu veux savoir où tu en es ?</h2>
-<p>Dans l'app, tu réponds à 10 questions et tu vois ce qui est déjà en place et ce qu'il te manque avant de monter sur scène. C'est gratuit.</p>
+<p>Dans l'app, tu réponds à quelques questions et tu vois si tu es prêt à faire une compétition, et ce qu'il te manque pour l'être. C'est gratuit.</p>
 {cta_point}
 <h2>Le coaching</h2>
+<p><a href="/accompagnement/">Voir ce que comprend l'accompagnement</a></p>
 <p>J'accompagne des pratiquants naturels, de la construction jusqu'à la scène : programme, diète, bilans vidéo, corrections d'exécution et posing. On commence toujours par un appel pour voir si ça colle.</p>
 <p><a href="{app}/?source=site-accueil">Ouvrir l'app LF Coaching</a> · <a href="/a-propos/">Qui je suis</a></p>
 """,
@@ -198,6 +200,99 @@ PAGES = [
              "Oui. Des fédérations comme la WNBF, la NPC Natural, la NCOBB ou l'AFBBN organisent des compétitions réservées aux athlètes naturels, avec des contrôles (polygraphe, urine) qui varient selon la fédération."),
             ("Combien de temps faut-il être sans produit pour concourir en naturel ?",
              "Ça dépend de la fédération : 10 ans pour les stéroïdes et la testostérone à la WNBF, 3 ans à la NPC Natural (6 mois pour les diurétiques et stimulants)."),
+        ],
+    },
+    {
+        "path": "/test-pret-competition/",
+        "nav": "Es-tu prêt ?",
+        "title": "Es-tu prêt à faire ta première compétition ? Test gratuit bodybuilding naturel · LF Coaching",
+        "description": "Test gratuit en 3 minutes : de pratiquant à athlète, es-tu prêt à faire une compétition de bodybuilding naturel ? Ton verdict, les points à régler et la marche à suivre.",
+        "h1": "De pratiquant à athlète : es-tu prêt à faire ta compétition ?",
+        "lead": "Une compétition, c'est un projet entier : la construction, la sèche, le jour J et l'après. Ce test te dit si tu es prêt à le suivre jusqu'au bout, et ce qu'il te manque si ce n'est pas encore le cas.",
+        "body": """
+<h2>Ce que le test regarde</h2>
+<ul>
+<li><strong>Ta base</strong> : ancienneté d'entraînement, masse musculaire, point de départ.</li>
+<li><strong>Ton suivi</strong> : tes séances, tes calories et tes macros, tes pas.</li>
+<li><strong>Ton analyse</strong> : voir tes progrès en chiffres, prendre du recul, ajuster.</li>
+<li><strong>Ton projet et ton mental</strong> : pourquoi tu veux monter sur scène, comment tu vis un déficit.</li>
+<li><strong>Ta façon de te faire aider</strong> : tout faire seul ou déléguer.</li>
+<li><strong>Ton cadre de vie</strong> : travail, stress, déplacements, sommeil, blessures.</li>
+<li><strong>Ton posing</strong> : le travailler souvent et connaître les poses de ta catégorie et de ta fédération.</li>
+</ul>
+<h2>Ce que tu obtiens</h2>
+<ul>
+<li>Un verdict : oui, oui mais, pas encore, ou une période de construction d'abord.</li>
+<li>Ta catégorie, ta fédération et ton échéance réaliste, avec des shows aux dates vérifiées.</li>
+<li>Un plan pour devenir athlète, pilier par pilier.</li>
+<li>La possibilité de faire revoir ton objectif par moi, en DM.</li>
+</ul>
+<p>C'est gratuit et ça prend trois minutes. Tes réponses sur les produits dopants restent sur ton téléphone.</p>
+<p><a class="btn" href="{app}/?source=site-test#scene">Faire le test</a></p>
+<p class="note">Pour comprendre la suite, tu peux aussi lire <a href="/premiere-competition/">ta première compète</a> et <a href="/accompagnement/">ce que comprend l'accompagnement</a>.</p>
+""",
+        "faq": [
+            ("Comment savoir si je suis prêt à faire ma première compétition de bodybuilding ?",
+             "Il faut une base musculaire, un point de départ compatible avec la sèche, un suivi régulier de ton entraînement et de ton alimentation, un quotidien qui tient plusieurs mois, et une fédération naturelle ouverte. Le test gratuit évalue ces points."),
+            ("Combien de temps dure une prépa au naturel ?",
+             "La plupart du temps 16 à 24 semaines de sèche, plus si tu pars de loin."),
+            ("Le test est-il gratuit ?",
+             "Oui, il est gratuit et dure environ trois minutes."),
+        ],
+    },
+    {
+        "path": "/accompagnement/",
+        "nav": "L'accompagnement",
+        "title": "Coaching en ligne en bodybuilding naturel : l'accompagnement de Leni · LF Coaching",
+        "description": "Ce que comprend l'accompagnement LF Coaching : programme, nutrition, bilans vidéo, posing, stratégie de compétition en naturel, pour qui c'est fait et comment ça se passe.",
+        "h1": "L'accompagnement : de pratiquant à athlète",
+        "lead": "Un suivi personnalisé pour préparer une première compétition de bodybuilding naturel, puis les suivantes. Voici ce que ça comprend, pour qui c'est fait et comment ça se passe.",
+        "body": """
+<h2>Ce que tu reçois</h2>
+<ul>
+<li><strong>Un programme d'entraînement et un plan nutritionnel à toi</strong>, adaptés à ton emploi du temps, à ton matériel et à ta progression.</li>
+<li><strong>Un bilan chaque semaine.</strong> Je lis tes données et tes photos, et je te réponds en vidéo.</li>
+<li><strong>Des corrections d'exécution en vidéo.</strong> Tu filmes une série par exercice, je te dis quoi ajuster.</li>
+<li><strong>Le posing.</strong> Tu le travailles chaque jour, je le corrige en vidéo, et pendant la prépa tu peux réserver un appel posing par semaine.</li>
+<li><strong>Ta stratégie de compétition</strong> : la catégorie, la fédération, la date et le show, puis la préparation jusqu'au jour J.</li>
+<li><strong>Des échanges sur WhatsApp</strong> et des appels quand c'est utile.</li>
+<li><strong>L'accès à la LF Athlete Academy</strong> et à l'app de suivi.</li>
+</ul>
+<h2>Comment ça se passe</h2>
+<ol>
+<li><strong>Tu fais le test.</strong> En trois minutes, tu vois si tu es prêt à faire une compétition et ce qu'il te manque.</li>
+<li><strong>On fait un appel découverte.</strong> On regarde ton niveau, ton objectif et ce qu'il faudrait pour y arriver. Si je ne suis pas la bonne personne pour t'aider, je te le dis.</li>
+<li><strong>On fixe la timeline.</strong> L'objectif est confirmé ensemble, avec la date de départ et les grandes étapes.</li>
+<li><strong>On avance par blocs de 6 mois.</strong> La construction, la sèche, le jour J et l'après : la phase de récupération et le débrief. On continue ensuite si tu le souhaites.</li>
+</ol>
+<h2>Pour qui c'est fait</h2>
+<ul>
+<li>Tu t'entraînes sérieusement depuis un moment et tu veux monter sur scène en naturel.</li>
+<li>Tu es prêt à suivre ton entraînement, ton alimentation et tes pas, et à ajuster avec moi.</li>
+<li>Tu acceptes de te faire accompagner plutôt que de tout faire seul.</li>
+</ul>
+<h2>Pour qui ce n'est pas fait</h2>
+<ul>
+<li>Tu prends des produits dopants : je coache uniquement au naturel.</li>
+<li>Tu cherches un plan identique pour tout le monde ou une promesse de résultat sans m'avoir montré ton physique.</li>
+<li>Tu as moins de 18 ans : c'est possible, avec la validation d'un parent.</li>
+</ul>
+<h2>Ma façon de travailler</h2>
+<p>Je t'explique le pourquoi de chaque décision. Le niveau de sacrifice se discute, dans les limites de ta santé. Pas de fausse urgence : si ce n'est pas le bon moment, je te dis ce qu'il faut faire d'abord.</p>
+<p>Le prix, je le donne en appel, une fois que je sais ce dont tu as besoin.</p>
+<h2>Par où commencer</h2>
+<p><a class="btn" href="{app}/?source=site-accompagnement#scene">Faire le test : es-tu prêt ?</a></p>
+<p>Tu préfères m'écrire ? <a href="https://ig.me/m/leni_fit_">Envoie-moi un message sur Instagram</a>, avec le mot ANALYSE si tu veux un avis sur ton physique.</p>
+""",
+        "faq": [
+            ("Qu'est-ce que comprend l'accompagnement LF Coaching ?",
+             "Un programme et un plan nutritionnel personnalisés, un bilan vidéo chaque semaine, des corrections d'exécution et de posing en vidéo, la stratégie de compétition (catégorie, fédération, date) et des échanges sur WhatsApp."),
+            ("Faut-il avoir déjà fait une compétition ?",
+             "Non. L'accompagnement est pensé pour préparer une première compétition de bodybuilding naturel, puis les suivantes. Le test gratuit te dit si tu es prêt et ce qu'il te manque."),
+            ("Combien coûte l'accompagnement ?",
+             "Le prix est donné en appel découverte, après avoir regardé ton niveau et ton objectif."),
+            ("Accompagnes-tu des personnes qui prennent des produits dopants ?",
+             "Non, uniquement au naturel."),
         ],
     },
     {
