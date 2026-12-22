@@ -247,9 +247,10 @@ def nom_court(s):
     """Nom d'un show sans sa fin à rallonge, pour tenir sur une ligne de téléphone."""
     if s["id"] == "gnbf-dm-2027":
         return "GNBF, championnat allemand"
-    if s["nom"].startswith("NPC Worldwide Natural"):  # même nom partout : la ville les distingue
-        ville = (s.get("ville") or s.get("pays") or "").split(" (")[0]
-        return f"NPC {'Pro Qualifier' if 'Qualifier' in s['nom'] else 'Natural'}, {ville}"
+    if s["nom"].startswith("NPC Worldwide Natural"):  # même nom partout : la ville et la date les distinguent
+        ville = (s.get("ville") or s.get("pays") or "").split(" (")[0].replace("Antwerpen", "Anvers")
+        _, mois, jour = s["date_debut"].split("-")
+        return f"NPC {'Pro Qualifier' if 'Qualifier' in s['nom'] else 'Natural'}, {ville}, {int(jour)}/{mois}"
     n = s["nom"].split(" (")[0].split(" – ")[0].split(" + ")[0].replace("11th ", "").replace(" German ", " ")
     n = re.sub(r" (Open )?(International )?(Pro/Am |Amateur/Pro |Am/Pro )?Championships?( Amateur/Pro| Am/Pro)?(?= 20|$)", lambda m: "" if "International" in m[0] else " Championships", n)
     return re.sub(r" 20\d\d$", "", n)
