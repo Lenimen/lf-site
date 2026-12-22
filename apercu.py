@@ -64,7 +64,7 @@ const S=document.getElementById('choix');function go(){let h=decodeURIComponent(
 S.onchange=()=>location.hash=S.value;addEventListener('hashchange',go);go();"""
     with open(sortie, "w", encoding="utf-8") as fh:
         fh.write(f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-                 f'''<meta name="robots" content="noindex"><title>{titre}</title><meta name="claude:search" content="Aperçu de relecture d'un site sur le bodybuilding naturel (calendrier 2027, fédérations, première compétition). Un menu en haut choisit la page à lire. Fond crème, texte pétrole."><style>{css}</style></head><body>'''
+                 f'''<meta name="robots" content="noindex"><title>{titre}</title><meta name="claude:search" content="Aperçu de relecture d'un site sur le bodybuilding naturel : accueil et guide de la première compétition, avec photos en grand, menu flottant sur téléphone et calcul de la date de début de sèche. Les autres pages gardent leur ancien design. Couleurs pétrole et crème."><style>{css}</style></head><body>'''
                  f'<div class="barre"><label for="choix">{texte}</label><select id="choix">{choix}</select></div>'
                  f'{corps}<div id="absent" role="status" hidden>Cette page garde l\'ancien design pour l\'instant. Elle suivra si le style te plaît.</div><script>const I={json.dumps(images)};{js}\n{site_js}</script></body></html>')
     print(f"OK : {sortie}, {len(choisies)} pages")
