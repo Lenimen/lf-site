@@ -321,6 +321,7 @@ PAGES = [
 <ul>
 <li>4e en Junior Bodybuilding, WNBF Belgium 2024.</li>
 <li>1er en Men's Physique Junior, Cornetto Cup 2025 (BIFBB).</li>
+<li>1er en New Face, Men's Physique, Cornetto Cup 2025 (BIFBB).</li>
 <li>3e en Men's Physique Open, Cornetto Cup 2025 (BIFBB).</li>
 </ul>
 <p>La saison 2027 est en préparation. J'ai aussi suivi pas mal de shows de près, parfois en backstage : NPC, NPC Natural, IFBB, IFBB Pro League, WNBF.</p>
