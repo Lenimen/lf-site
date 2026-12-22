@@ -1,6 +1,7 @@
 # Textes des pages du site thelfmethod.com.
 # Façon de parler de Leni : tutoiement, phrases courtes, pas de ton pub, pas de tiret cadratin.
-# Les champs body sont formatés par build.py : {calendar}, {releve}, {n_conf}, {n_tot}, {cta_point}, {cta_guide}, {app}.
+# Les champs body sont formatés par build.py : {calendar}, {releve}, {n_conf}, {n_tot}, {cta_test}, {app},
+# {filles} (cartes des pages filles). Les pages de la phase 2 sont dans pages_phase2.py.
 # Ne jamais mettre d'accolade littérale dans un body.
 # Le gratuit dit quoi viser et quand ; le comment (plan de prépa, calories, peak week) reste dans le coaching.
 
@@ -22,7 +23,7 @@ PAGES = [
 </div>
 <h2>Tu veux savoir où tu en es ?</h2>
 <p>Dans l'app, tu réponds à quelques questions et tu vois si tu es prêt à faire une compétition, et ce qu'il te manque pour l'être. C'est gratuit.</p>
-{cta_point}
+{cta_test}
 <h2>Le coaching</h2>
 <p><a href="/accompagnement/">Voir ce que comprend l'accompagnement</a></p>
 <p>J'accompagne des pratiquants naturels, de la construction jusqu'à la scène : programme, diète, bilans vidéo, corrections d'exécution et posing. On commence toujours par un appel pour voir si ça colle.</p>
@@ -31,6 +32,7 @@ PAGES = [
     },
     {
         "path": "/competitions-naturelles/",
+        "updated": "2026-12-22",
         "nav": "Calendrier 2027",
         "calendar": True,
         "title": "Compétitions de bodybuilding naturel 2027 en Belgique et en France (calendrier)",
@@ -44,28 +46,30 @@ PAGES = [
 <h2>Comment choisir ton show</h2>
 <ol>
 <li><strong>La fédération d'abord.</strong> Regarde qui est testé, comment, et depuis combien de temps il faut être sans produit. Tout est sur la page <a href="/federations/">fédérations</a>.</li>
-<li><strong>La date ensuite.</strong> Une sèche au naturel prend la plupart du temps 16 à 24 semaines. Compte à rebours depuis le show, et prévois large.</li>
+<li><strong>Ton pays.</strong> À la WNBF et à la NPC Worldwide, ton pays peut te demander de concourir d'abord chez lui avant d'aller ailleurs. Regarde sa règle sur la page de ta <a href="/federations/">fédération</a>.</li>
+<li><strong>La date ensuite.</strong> Une sèche au naturel prend 16 à 30 semaines selon ton point de départ. Compte à rebours depuis le show, et prévois large.</li>
 <li><strong>La distance.</strong> Un show à 2 heures de route, c'est un hôtel en moins et une journée plus sereine.</li>
 <li><strong>La catégorie.</strong> Vérifie que ta catégorie existe sur ce show, et s'il y a une classe débutants ou junior.</li>
 </ol>
-{cta_point}
+{cta_test}
 """,
         "faq": [
             ("Quelles compétitions de bodybuilding naturel en Belgique en 2027 ?",
-             "Dates confirmées au 28 novembre 2026 : Physique Mania Grand Prix (NCOBB) le 23 mai 2027 à Bredene, WNBF Belgium le 26 juin 2027 (nom et lieu pas encore annoncés), Belgian Championships NCOBB le 23 octobre 2027 à Bredene. Le championnat d'Europe NCOBB 2028 est prévu à Bredene du 30 juin au 2 juillet 2028."),
+             "Dates confirmées au 22 décembre 2026 : Physique Mania Grand Prix (NCOBB) le 23 mai 2027 à Bredene, WNBF Lion Cup le 26 juin 2027 au Wolubilis à Bruxelles, Belgian Championships NCOBB le 23 octobre 2027 à Bredene. Le championnat d'Europe NCOBB 2028 est prévu à Bredene du 30 juin au 2 juillet 2028."),
             ("Quelles compétitions de bodybuilding naturel en France en 2027 ?",
-             "Calendrier prévisionnel AFBBN : Natural Show en mai 2027 (Le Perray-en-Yvelines, lieu à confirmer), Inter Natural Cup de Watten les 26 et 27 juin 2027, Natural Cup de Montady les 16 et 17 octobre 2027. L'INBA Grand Prix de France (1er et 2 octobre 2027) n'est pas encore confirmé par la fédération."),
+             "À la WNBF, la Heroes Cup Pro les 25 et 26 septembre 2027 à Montargis. À l'AFBBN (calendrier prévisionnel) : Natural Show en mai 2027 (Le Perray-en-Yvelines, lieu à confirmer), Inter Natural Cup de Watten les 26 et 27 juin 2027, Natural Cup de Montady les 16 et 17 octobre 2027. L'INBA Grand Prix de France (1er et 2 octobre 2027) n'est pas encore confirmé par la fédération."),
             ("Quand sort le calendrier WNBF 2027 en Europe ?",
-             "Fin novembre 2026, seuls WNBF Monaco (23 octobre 2027), WNBF Belgium (26 juin 2027) et le championnat d'Europe WNBF à Tarragone (septembre 2027, jour pas annoncé) étaient publiés. Les autres affiliés européens annoncent en général leurs dates en début d'année."),
+             "Une partie est déjà sortie. Au 22 décembre 2026 : Pays-Bas (18 avril et 18 septembre 2027), Royaume-Uni (6 juin, 9 et 10 octobre), Belgique (26 juin), France (25 et 26 septembre), Irlande (26 septembre), Monaco (23 octobre) et le championnat d'Europe à Tarragone (septembre, jour pas annoncé). Les autres pays n'ont rien publié."),
             ("Combien de temps avant le show faut-il commencer la prépa ?",
-             "Au naturel, la sèche dure la plupart du temps 16 à 24 semaines, plus si tu pars de loin. Et le posing se travaille bien avant, pas à 8 semaines du show."),
+             "Au naturel, compte 16 à 30 semaines de sèche selon ton taux de gras de départ et ton expérience. Et le posing se travaille bien avant, pas à 8 semaines du show."),
         ],
     },
     {
         "path": "/premiere-competition/",
+        "updated": "2026-12-22",
         "nav": "Première compète",
         "title": "Ta première compétition de bodybuilding naturel : le guide (étapes, durée, budget)",
-        "description": "Préparer sa première compétition de bodybuilding en naturel : choisir sa catégorie et sa fédération, durée de prépa, posing, budget réel (275 à 510 €), déroulé du jour J.",
+        "description": "Préparer sa première compétition de bodybuilding en naturel : choisir sa catégorie et sa fédération, durée de prépa, posing, budget réel (275 à 535 €), déroulé du jour J.",
         "h1": "Ta première compète en naturel : par où commencer",
         "lead": "Catégories, fédérations, tests, posing, durée d'une prépa : au début on n'y comprend rien, et c'est normal. Voilà l'ordre dans lequel je m'y prendrais.",
         "body": """
@@ -74,31 +78,31 @@ PAGES = [
 <h2 id="categorie">1. Choisis ta catégorie</h2>
 <p>Une catégorie, c'est un type de physique et une façon de le présenter. Les noms changent un peu d'une fédération à l'autre : lis toujours le règlement de la tienne.</p>
 <ul>
-<li><strong>Men's Physique</strong> : short de bain. On juge le haut du corps : épaules larges, taille fine, forme en V. Les jambes ne sont pas jugées. Peu de poses.</li>
-<li><strong>Classic Physique</strong> : lignes, proportions et taille fine, tout le corps est jugé. Poses classiques, vacuum compris.</li>
+<li><strong>Men's Physique</strong> : short de scène. On regarde surtout le haut du corps : épaules larges, taille fine, forme en V. Le short cache une partie des cuisses, mais tes jambes comptent dans l'équilibre. Peu de poses.</li>
+<li><strong>Classic Physique</strong> : lignes, proportions et taille fine, tout le corps est jugé. Poses classiques, avec ou sans vacuum selon la fédération.</li>
 <li><strong>Bodybuilding</strong> : le plus de masse, de densité et de condition. Toutes les poses imposées, plus une routine libre.</li>
 <li><strong>Chez les femmes à la WNBF</strong>, de la moins à la plus musclée : Bikini, Figure, Fit Body, Women's Bodybuilding.</li>
 <li><strong>Chez les femmes à la NPC</strong> : Fit Model, Bikini, Wellness (bas du corps plus développé), Figure, Women's Physique, Women's Bodybuilding.</li>
 </ul>
 <p>Attention aux faux amis : le Fit Body de la WNBF est très musclé, le Fit Model de la NPC est la catégorie la moins musclée. Et la WNBF n'a pas de Wellness.</p>
-<p>Pour choisir : d'abord ton goût, ensuite ta ligne (le Classic va souvent aux physiques longilignes, le Bodybuilding aux plus compacts), puis ton niveau. Si ton bas du corps n'est pas encore au niveau, ce sera Men's Physique. Il existe aussi des classes junior, masters, débutants : elles te mettent face à des athlètes comparables.</p>
+<p>Pour choisir : d'abord ton goût, ensuite ta ligne (le Classic va souvent aux physiques longilignes, le Bodybuilding aux plus compacts), puis ton niveau de masse. Un bas du corps en retard se travaille, il ne choisit pas ta catégorie à ta place. Il existe aussi des classes junior, masters, débutants : elles te mettent face à des athlètes comparables.</p>
 
 <h2 id="federation">2. Choisis ta fédération</h2>
 <p>Toutes les fédérations dites naturelles ne testent pas de la même façon. C'est la première chose à regarder, avant la date et le lieu. Les 3 questions à poser : qui est testé (tout le monde ou seulement les vainqueurs), comment (polygraphe, urine, les deux), et depuis combien de temps il faut être sans produit.</p>
 <p>Le détail par fédération est sur la page <a href="/federations/">fédérations naturelles</a>.</p>
 
 <h2 id="date">3. Choisis ta date</h2>
-<p>Prends un show du <a href="/competitions-naturelles/">calendrier</a>, puis compte à rebours. Au naturel, la sèche dure la plupart du temps 16 à 24 semaines. Plus long si tu pars de très loin. Prévois toujours plus large que trop court : arriver prêt en avance, c'est arriver serein.</p>
+<p>Prends un show du <a href="/competitions-naturelles/">calendrier</a>, puis compte à rebours. Au naturel, compte 16 à 30 semaines de sèche, selon ton taux de gras de départ et ton expérience. Prévois toujours plus large que trop court : arriver prêt en avance, c'est arriver serein.</p>
 
 <h2 id="prepa">4. Le déroulé d'une prépa</h2>
 <ol>
 <li><strong>La construction.</strong> Tu prends du muscle, avec un programme, un carnet de séance et une alimentation suivie. Si tu veux concourir, tu es sérieux toute l'année.</li>
-<li><strong>La sèche.</strong> 16 à 24 semaines la plupart du temps, avec des pauses de diète et des phases où on remonte les calories si besoin.</li>
+<li><strong>La sèche.</strong> 16 à 30 semaines selon ton point de départ, avec des pauses de diète et des phases où on remonte les calories si besoin.</li>
 <li><strong>Les dernières semaines.</strong> Idéalement tu es prêt en avance : tu remontes un peu les calories, tu évacues la fatigue.</li>
-<li><strong>Le jour J.</strong> Pesée ou mesure, test antidopage, tan, passage devant les juges, puis les finales.</li>
+<li><strong>Le jour J.</strong> Enregistrement, pesée ou mesure, tan, passage devant les juges, puis les finales. Le test antidopage se fait avant, pendant ou après, selon la fédération.</li>
 <li><strong>L'après.</strong> On remonte progressivement. Cette phase se prépare autant que la sèche.</li>
 </ol>
-<p>Une prépa bien menée ne t'oblige pas à souffrir : tout s'adapte à ton emploi du temps. Le plan précis (calories, cardio, dernière semaine), c'est du cas par cas.</p>
+<p>La faim et la fatigue font partie d'une fin de sèche. Mais une prépa s'adapte à ton emploi du temps, pas l'inverse. Le plan précis (calories, cardio, dernière semaine), c'est du cas par cas.</p>
 
 <h2 id="posing">5. Le posing</h2>
 <p>Sur scène, on ne juge pas ton physique, on juge ce que tu en montres. Le posing demande des mois : poses imposées, transitions, routine libre, tenir les poses sous la fatigue. Commence aujourd'hui, pas à 8 semaines du show. 10 minutes après chaque séance, filme-toi, fais-toi corriger.</p>
@@ -107,36 +111,40 @@ PAGES = [
 <div class="tablewrap"><table><thead><tr><th>Poste</th><th>Prix indicatif</th></tr></thead><tbody>
 <tr><td>Licence de la fédération</td><td>50 à 100 €</td></tr>
 <tr><td>Inscription au show</td><td>100 à 185 € par catégorie</td></tr>
-<tr><td>Test antidopage (polygraphe)</td><td>45 à 75 €, souvent en liquide le jour J</td></tr>
+<tr><td>Test antidopage</td><td>45 à 100 €</td></tr>
 <tr><td>Tan</td><td>80 à 150 €</td></tr>
-<tr><td><strong>Total</strong></td><td><strong>275 à 510 €</strong>, environ 400 € en moyenne</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>275 à 535 €</strong>, prends 400 € comme repère</td></tr>
 </tbody></table></div>
-<p>Ce qu'on oublie : une 2e catégorie, le trajet, l'hôtel, la tenue de scène.</p>
+<p>Ce qu'on oublie : une 2e catégorie, le trajet, l'hôtel, la tenue de scène. Avec ça, compte plutôt 600 à 1 000 € par show.</p>
 
 <h2 id="jourj">7. Le jour J</h2>
-<p>En général : enregistrement, pesée ou mesure, test antidopage, tan, puis les préjugements (comparaisons) et les finales (routine, remise des prix). Les horaires changent d'un show à l'autre : lis le programme envoyé par l'organisateur et arrive tôt.</p>
+<p>En général : enregistrement, pesée ou mesure, tan, puis les préjugements (comparaisons) et les finales (routine, remise des prix). Les horaires changent d'un show à l'autre : lis le programme envoyé par l'organisateur et arrive tôt. Le polygraphe, lui, se passe souvent les jours d'avant : à la WNBF France, il se fait avant le show et reste valable 6 semaines.</p>
 
 <h2 id="coach">8. Choisir un coach</h2>
 <p>Les questions à lui poser : a-t-il déjà concouru ou préparé des athlètes en fédération naturelle testée ? Comment se passe le suivi, et en combien de temps il répond ? Qui corrige ton posing ? Le plan s'adapte-t-il à ton emploi du temps et à ton matériel ? T'explique-t-il le pourquoi de chaque décision ? Que se passe-t-il après la scène ?</p>
 <p>À fuir : une date ou un résultat promis sans avoir vu ton physique, un plan identique pour tout le monde, aucune question sur ta santé ou ton quotidien.</p>
 
+<h2>Chaque étape en détail</h2>
+{filles}
+
 <h2>Ta feuille de route en 3 minutes</h2>
 <p>Dans l'app, tu réponds aux questions et tu repars avec ta catégorie probable, ta fédération, une échéance réaliste avec des shows aux dates vérifiées, et tes prochaines étapes.</p>
-{cta_point}
+{cta_test}
 """,
         "faq": [
             ("Combien de temps faut-il pour préparer une première compétition de bodybuilding naturel ?",
-             "La sèche dure la plupart du temps 16 à 24 semaines au naturel, plus si tu pars de loin. Avant ça, il faut une phase de construction sérieuse, et le posing se travaille pendant des mois."),
+             "Compte 16 à 30 semaines de sèche au naturel, selon ton point de départ. Avant ça, il faut une phase de construction sérieuse, et le posing se travaille pendant des mois."),
             ("Combien coûte une compétition de bodybuilding ?",
-             "Entre 275 et 510 €, environ 400 € en moyenne : licence (50 à 100 €), inscription (100 à 185 € par catégorie), test antidopage (45 à 75 €) et tan (80 à 150 €). Sans compter le trajet, l'hôtel ni la tenue."),
+             "Entre 275 et 535 € pour monter sur scène : licence (50 à 100 €), inscription (100 à 185 € par catégorie), test antidopage (45 à 100 €) et tan (80 à 150 €). Avec le trajet, l'hôtel et la tenue, compte plutôt 600 à 1 000 € par show."),
             ("Quelle catégorie choisir pour une première compète ?",
-             "D'abord celle que tu as envie de présenter, ensuite celle qui va à ta ligne et à ton niveau. Si ton bas du corps n'est pas encore au niveau, le Men's Physique est souvent le bon départ. Cherche aussi une classe débutants ou junior."),
+             "D'abord celle que tu as envie de présenter, ensuite celle qui va à ta ligne, puis à ton niveau de masse. Cherche aussi une classe débutants ou junior."),
             ("Faut-il un coach pour sa première compétition ?",
              "Ce n'est pas obligatoire, mais une première prépa demande de décider vite sur les calories, la fatigue, le posing et la dernière semaine. Un regard extérieur évite beaucoup d'erreurs. Choisis quelqu'un qui connaît les fédérations naturelles testées."),
         ],
     },
     {
         "path": "/federations/",
+        "updated": "2026-12-22",
         "nav": "Fédérations",
         "title": "Fédérations de bodybuilding naturel : WNBF, NPC Natural, AFBBN, NCOBB, INBA (comparatif)",
         "description": "Comparatif des fédérations de bodybuilding naturel actives en Belgique et en France : qui est testé, comment (polygraphe, urine), depuis combien de temps il faut être sans produit.",
@@ -144,32 +152,36 @@ PAGES = [
         "lead": "Une fédération « naturelle » n'est pas l'autre. Avant la date et le lieu, regarde comment elle teste. Voilà ce que j'ai pu vérifier, avec les sources.",
         "body": """
 <div class="tablewrap"><table><thead><tr><th>Fédération</th><th>Où</th><th>Test</th><th>Ce qui est vérifié</th></tr></thead><tbody>
-<tr><td><strong>WNBF</strong></td><td>Monde, affiliés en Belgique, Monaco, Pays-Bas, Royaume-Uni</td><td>Polygraphe avant chaque show, urine pour les vainqueurs de classe</td><td>10 ans sans stéroïdes ni testostérone exigés (<a href="https://wnbfaustralia.pages.dev/membership/drug-testing" rel="nofollow noopener">règles de test</a>)</td></tr>
-<tr><td><strong>NPC Natural</strong></td><td>USA, NPC Worldwide en Europe (en France : APDF)</td><td>Show régional : urine des vainqueurs open OU polygraphe pour la moitié des athlètes ; Pro Qualifier : urine des vainqueurs ET polygraphe</td><td>3 ans sans stéroïdes, 6 mois sans diurétiques ni stimulants (<a href="https://npcnewsonline.com/npc-ifbb-pro-natural-contest-rules/" rel="nofollow noopener">règlement</a>)</td></tr>
-<tr><td><strong>NCOBB</strong></td><td>Belgique (membre de Physique Mania)</td><td>Annonce travailler avec NADO Vlaanderen et des labos accrédités AMA</td><td>Fréquence et méthode pas précisées sur le site (<a href="https://ncobb.com/" rel="nofollow noopener">ncobb.com</a>)</td></tr>
-<tr><td><strong>AFBBN</strong></td><td>France (membre de Physique Mania)</td><td>Se présente comme culturisme sans dopage</td><td>Méthode de test à lire dans leur règlement</td></tr>
-<tr><td><strong>INBA / PNBA</strong></td><td>Monde, affiliés aux Pays-Bas et en France</td><td>Test antidopage compris dans l'inscription</td><td>Méthode exacte à lire (<a href="https://naturalbodybuilding.com/" rel="nofollow noopener">naturalbodybuilding.com</a>)</td></tr>
+<tr><td><strong>WNBF</strong></td><td>Monde, affiliés en Belgique, France, Pays-Bas, Royaume-Uni, Irlande, Monaco</td><td>France : polygraphe pour tous, urine pour le top 3 pro et les cartes pro. Belgique : urine, polygraphe ou les deux</td><td>10 ans sans stéroïdes ni testostérone (<a href="https://wnbf.fr/en/anti-dopage" rel="nofollow noopener">WNBF France</a>, <a href="https://wnbf.be/" rel="nofollow noopener">WNBF Belgium</a>)</td></tr>
+<tr><td><strong>NPC Natural</strong></td><td>États-Unis, et NPC Worldwide en Europe</td><td>En Europe : urine ou sang, au moins le vainqueur overall de chaque division open en régional, le top 2 en Pro Qualifier. Jamais le polygraphe seul</td><td>3 ans sans stéroïdes (<a href="https://www.ifbbpro.com/npc-worldwide/natural-contest-rules/" rel="nofollow noopener">règlement NPC Worldwide</a>)</td></tr>
+<tr><td><strong>NCOBB</strong></td><td>Belgique (membre de Physique Mania)</td><td>Contrôles par les autorités officielles, avant, pendant ou après, analysés par des labos accrédités AMA</td><td>Nombre de tests et délai sans produit pas précisés (<a href="https://ncobb.com/terms-and-conditions" rel="nofollow noopener">conditions NCOBB</a>)</td></tr>
+<tr><td><strong>AFBBN</strong></td><td>France (membre de Physique Mania)</td><td>Amateurs : contrôle en cas de doute légitime, à leur charge. Pros : contrôle obligatoire</td><td>Refus ou test positif : radiation à vie. Pas de délai sans produit écrit (<a href="https://afbbn.fr/ethique_afbbn_lutte_dopage/" rel="nofollow noopener">règlement</a>)</td></tr>
+<tr><td><strong>INBA / PNBA</strong></td><td>Monde, affiliés aux Pays-Bas et en France</td><td>Urine ou sang, contrôles aléatoires. Pas de polygraphe</td><td>Suit la liste de l'AMA, sanctions d'1 an à vie (<a href="https://naturalbodybuilding.com/banned-substances/" rel="nofollow noopener">naturalbodybuilding.com</a>)</td></tr>
 <tr><td><strong>BIFBB</strong></td><td>Belgique</td><td>Pas de test systématique connu à ce jour</td><td>Soumise à la loi belge antidopage ; renseigne-toi show par show</td></tr>
 </tbody></table></div>
+<h2>La page de chaque fédération</h2>
+<p>Dates, inscription, tests, catégories : le détail, avec les sources.</p>
+{filles}
 <h2>Les 3 questions à poser à n'importe quelle fédération</h2>
 <ol><li>Qui est testé : tout le monde, ou seulement les vainqueurs ?</li><li>Comment : polygraphe, urine, les deux ?</li><li>Depuis combien de temps faut-il être sans produit ?</li></ol>
 <h2>Et moi, je concours où ?</h2>
-<p>À la WNBF, parce que chaque athlète passe au polygraphe et que les vainqueurs sont testés par urine. Les dates sont sur le <a href="/competitions-naturelles/">calendrier 2027</a>.</p>
-{cta_point}
+<p>À la WNBF, parce qu'elle contrôle par polygraphe et par urine, et que les délais sans produit sont les plus longs que j'ai trouvés. Les dates sont sur le <a href="/competitions-naturelles/">calendrier 2027</a>.</p>
+{cta_test}
 """,
         "faq": [
             ("Quelle est la fédération de bodybuilding naturel la plus stricte ?",
-             "Parmi celles actives en Belgique et en France, la WNBF teste chaque athlète au polygraphe avant le show et les vainqueurs de classe par urine, avec 10 ans sans stéroïdes exigés. Pour les autres, regarde qui est testé, comment et depuis combien de temps."),
+             "Parmi celles actives en Belgique et en France, c'est la WNBF qui demande le plus long délai : 10 ans sans stéroïdes. En France, chaque athlète passe au polygraphe, avec un test d'urine pour le top 3 pro et les cartes pro. En Belgique, les contrôles se font par urine, par polygraphe ou les deux. Pour les autres, regarde qui est testé, comment et depuis combien de temps."),
             ("Comment marche le test au polygraphe en bodybuilding naturel ?",
-             "C'est un détecteur de mensonges : avant le show, l'athlète répond à des questions sur sa prise de produits. Selon la fédération, il est combiné à un test d'urine, souvent sur les vainqueurs."),
+             "C'est un détecteur de mensonges : avant le show, l'athlète répond à des questions sur sa prise de produits. À la WNBF France, il reste valable 6 semaines. Selon la fédération, il est combiné à un test d'urine, souvent pour les premiers."),
             ("Comment prendre une licence WNBF en Belgique ?",
-             "La licence passe par l'affilié national, WNBF Belgium, qui annonce sa prochaine compétition le 26 juin 2027. Contacte-les par leur compte officiel, les inscriptions ouvrent en général en début d'année."),
+             "Sur le site wnbf.be. Elle coûte 69 €, pour les citoyens belges et les résidents en Belgique. Les inscriptions à la Lion Cup du 26 juin 2027 sont ouvertes."),
             ("La NPC Natural est-elle vraiment naturelle ?",
-             "Sur un show régional, soit les vainqueurs open sont testés par urine, soit la moitié des athlètes passe au polygraphe, avec 3 ans sans stéroïdes exigés. C'est un contrôle partiel : tout le monde n'est pas testé."),
+             "Elle contrôle, mais pas tout le monde. En Europe, la NPC Worldwide teste par urine ou par sang au moins le vainqueur overall de chaque division open sur un régional, et le top 2 sur un Pro Qualifier, avec 3 ans sans stéroïdes exigés."),
         ],
     },
     {
         "path": "/bodybuilding-naturel/",
+        "updated": "2026-12-22",
         "nav": "Le naturel",
         "title": "Bodybuilding naturel : définition, tests antidopage et ce qu'on peut viser",
         "description": "Ce qu'est le bodybuilding naturel : sans produits dopants, contrôlé par polygraphe et test d'urine selon la fédération. Ce que ça change pour la prépa et pour la scène.",
@@ -181,29 +193,30 @@ PAGES = [
 <h2>Comment c'est contrôlé</h2>
 <ul>
 <li><strong>Le polygraphe</strong> : avant le show, l'athlète répond à des questions sur sa prise de produits.</li>
-<li><strong>Le test d'urine</strong> : envoyé à un laboratoire, souvent sur les vainqueurs de classe.</li>
-<li><strong>Les deux</strong> : c'est ce que fait la WNBF.</li>
+<li><strong>Le test d'urine</strong> : envoyé à un laboratoire, souvent pour les premiers de chaque catégorie.</li>
+<li><strong>Les deux</strong> : c'est ce que fait la WNBF France, selon le résultat de l'athlète.</li>
 </ul>
 <p>Le détail par fédération est sur la page <a href="/federations/">fédérations</a>.</p>
 <h2>Ce que ça change pour toi</h2>
 <ul>
 <li>La construction est plus longue : on compte en années, pas en mois. La régularité fait la différence.</li>
-<li>La sèche demande de la patience : la plupart du temps 16 à 24 semaines, pour garder un maximum de muscle.</li>
+<li>La sèche demande de la patience : 16 à 30 semaines selon ton point de départ, pour garder un maximum de muscle.</li>
 <li>Sur scène, tu es comparé à des athlètes dans la même situation que toi. C'est ça, l'intérêt.</li>
 </ul>
 <h2>Par où commencer</h2>
 <p>Lis le <a href="/premiere-competition/">guide de la première compète</a>, regarde le <a href="/competitions-naturelles/">calendrier 2027</a>, puis fais le point dans l'app.</p>
-{cta_point}
+{cta_test}
 """,
         "faq": [
             ("Peut-on faire de la compétition de bodybuilding en étant naturel ?",
              "Oui. Des fédérations comme la WNBF, la NPC Natural, la NCOBB ou l'AFBBN organisent des compétitions réservées aux athlètes naturels, avec des contrôles (polygraphe, urine) qui varient selon la fédération."),
             ("Combien de temps faut-il être sans produit pour concourir en naturel ?",
-             "Ça dépend de la fédération : 10 ans pour les stéroïdes et la testostérone à la WNBF, 3 ans à la NPC Natural (6 mois pour les diurétiques et stimulants)."),
+             "Ça dépend de la fédération : 10 ans pour les stéroïdes et la testostérone à la WNBF, 3 ans à la NPC Natural. D'autres fédérations n'écrivent aucun délai : demande-leur."),
         ],
     },
     {
         "path": "/test-pret-competition/",
+        "updated": "2026-12-22",
         "nav": "Es-tu prêt ?",
         "title": "Es-tu prêt à faire ta première compétition ? Test gratuit bodybuilding naturel · LF Coaching",
         "description": "Test gratuit en 3 minutes : de pratiquant à athlète, es-tu prêt à faire une compétition de bodybuilding naturel ? Ton verdict, les points à régler et la marche à suivre.",
@@ -235,7 +248,7 @@ PAGES = [
             ("Comment savoir si je suis prêt à faire ma première compétition de bodybuilding ?",
              "Il faut une base musculaire, un point de départ compatible avec la sèche, un suivi régulier de ton entraînement et de ton alimentation, un quotidien qui tient plusieurs mois, et une fédération naturelle ouverte. Le test gratuit évalue ces points."),
             ("Combien de temps dure une prépa au naturel ?",
-             "La plupart du temps 16 à 24 semaines de sèche, plus si tu pars de loin."),
+             "Compte 16 à 30 semaines de sèche, selon ton taux de gras de départ et ton expérience."),
             ("Le test est-il gratuit ?",
              "Oui, il est gratuit et dure environ trois minutes."),
         ],
@@ -320,3 +333,7 @@ PAGES = [
 """,
     },
 ]
+
+from pages_phase2 import PAGES as _PHASE2  # noqa: E402
+
+PAGES += _PHASE2

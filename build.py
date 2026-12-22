@@ -9,6 +9,7 @@ import datetime as dt
 import html
 import json
 import os
+import re
 import shutil
 
 import pages
@@ -60,6 +61,10 @@ def show_dates(s):
     return txt
 
 
+def by_path(path):
+    return next(p for p in pages.PAGES if p["path"] == path)
+
+
 def confirmed(s):
     return s["statut_information"] == "verifie_source_officielle"
 
@@ -67,17 +72,23 @@ def confirmed(s):
 def layout(page, body, jsonld):
     path = page["path"]
     url = SITE + path
-    crumbs = [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": SITE + "/"}]
+    trail = [("Accueil", "/")]
+    if page.get("parent"):
+        trail.append((by_path(page["parent"])["nav"], page["parent"]))
     if path != "/":
-        crumbs.append({"@type": "ListItem", "position": 2, "name": page["nav"], "item": url})
+        trail.append((page["nav"], path))
+    crumbs = [{"@type": "ListItem", "position": i, "name": n, "item": SITE + p} for i, (n, p) in enumerate(trail, 1)]
+    if page.get("parent"):
+        links = " › ".join(f'<a href="{p}">{esc(n)}</a>' for n, p in trail[:-1])
+        body = f'<nav class="ariane" aria-label="Fil d\'Ariane">{links} › <span>{esc(page["nav"])}</span></nav>\n{body}'
     graph = [ORG, PERSON,
              {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "LF Coaching",
               "inLanguage": "fr", "publisher": {"@id": SITE + "/#org"}},
              {"@type": "BreadcrumbList", "itemListElement": crumbs}] + jsonld
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
     nav = "".join(
-        f'<a href="{p["path"]}"{" aria-current=page" if p["path"] == path else ""}>{esc(p["nav"])}</a>'
-        for p in pages.PAGES if p["path"] != "/")
+        f'<a href="{p["path"]}"{" aria-current=page" if p["path"] in (path, page.get("parent")) else ""}>{esc(p["nav"])}</a>'
+        for p in pages.PAGES if p["path"] != "/" and not p.get("parent"))
     return f"""<!doctype html>
 <html lang="fr">
 <head>
@@ -115,7 +126,7 @@ def layout(page, body, jsonld):
 """
 
 
-def cta(page, label, anchor="#point"):
+def cta(page, label, anchor="#scene"):
     src = page["path"].strip("/").replace("/", "-") or "accueil"
     return (f'<p class="cta"><a class="btn" href="{APP}/?source=site-{src}{anchor}">{esc(label)}</a></p>')
 
@@ -124,29 +135,96 @@ def calendar_html(data):
     shows = sorted(data["shows"], key=lambda s: s["date_debut"])
     feds = {f["id"]: f for f in data["federations"]}
     groups = [("Belgique", ["Belgique"]), ("France", ["France"]),
-              ("Pas loin : Monaco, Pays-Bas, Allemagne, Royaume-Uni, Espagne, Italie",
-               ["Monaco", "Pays-Bas", "Allemagne", "Royaume-Uni", "Espagne", "Italie"])]
+              ("Pas loin : Monaco, Pays-Bas, Allemagne, Royaume-Uni, Irlande, Espagne, Italie",
+               ["Monaco", "Pays-Bas", "Allemagne", "Royaume-Uni", "Irlande", "Espagne", "Italie"])]
     out = []
     for title, countries in groups:
         rows = [s for s in shows if s["pays"] in countries]
         if not rows:
             continue
         out.append(f"<h2>{esc(title)}</h2>")
-        out.append('<div class="tablewrap"><table><thead><tr><th>Date</th><th>Compétition</th><th>Lieu</th>'
-                   '<th>Fédération</th><th>Statut</th></tr></thead><tbody>')
-        for s in rows:
-            f = feds.get(s["federation_id"], {})
-            fname = (f.get("nom") or s["federation_id"]).split(" (")[0].split(" – ")[0]
-            lieu = ", ".join(x for x in [s.get("ville"), s["pays"]] if x)
-            st = ('<span class="ok">confirmé</span>' if confirmed(s)
-                  else '<span class="wait">à confirmer</span>')
-            name = esc(s["nom"])
-            if s.get("source_url"):
-                name = f'<a href="{esc(s["source_url"])}" rel="nofollow noopener">{name}</a>'
-            out.append(f"<tr><td>{esc(show_dates(s))}</td><td>{name}<br><small>{esc(s.get('niveau') or '')}</small></td>"
-                       f"<td>{esc(lieu)}</td><td>{esc(fname)}</td><td>{st}</td></tr>")
-        out.append("</tbody></table></div>")
+        out.append(shows_table(rows, feds))
     return "\n".join(out)
+
+
+def shows_table(rows, feds):
+    out = ['<div class="tablewrap shows"><table><thead><tr><th>Date</th><th>Compétition</th><th>Lieu</th>'
+           '<th>Fédération</th><th>Statut</th></tr></thead><tbody>']
+    for s in rows:
+        f = feds.get(s["federation_id"], {})
+        fname = (f.get("nom") or s["federation_id"]).split(" (")[0].split(" – ")[0]
+        lieu = ", ".join(dict.fromkeys(x for x in [s.get("ville"), s["pays"]] if x))
+        st = ('<span class="ok">confirmé</span>' if confirmed(s)
+              else '<span class="wait">à confirmer</span>')
+        name = esc(s["nom"])
+        if s.get("source_url"):
+            name = f'<a href="{esc(s["source_url"])}" rel="nofollow noopener">{name}</a>'
+        out.append(f"<tr><td>{esc(show_dates(s))}</td><td>{name}<br><small>{esc(s.get('niveau') or '')}</small></td>"
+                   f"<td>{esc(lieu)}</td><td>{esc(fname)}</td><td>{st}</td></tr>")
+    out.append("</tbody></table></div>")
+    return "\n".join(out)
+
+
+def federation_shows_html(data, ids):
+    """Tableau des shows d'une page fédération, tiré du calendrier (jamais recopié à la main)."""
+    feds = {f["id"]: f for f in data["federations"]}
+    rows = sorted((s for s in data["shows"] if s["federation_id"] in ids), key=lambda s: s["date_debut"])
+    return shows_table(rows, feds) if rows else ""
+
+
+def departs_html(data):
+    """Début de sèche à 30, 24 et 16 semaines, pour les shows confirmés au jour près en Belgique et en France."""
+    rows = sorted((s for s in data["shows"] if confirmed(s) and s["pays"] in ("Belgique", "France")
+                   and s["date_debut"].startswith("2027")
+                   and not (s.get("precision_date") or "").lower().startswith(("mois", "approx"))),
+                  key=lambda s: s["date_debut"])
+    out = ['<div class="tablewrap"><table><thead><tr><th>Show</th><th>Date</th><th>30 semaines avant</th>'
+           '<th>24 semaines avant</th><th>16 semaines avant</th></tr></thead><tbody>']
+    for s in rows:
+        d = dt.date.fromisoformat(s["date_debut"])
+        cells = "".join(f"<td>{date_fr((d - dt.timedelta(weeks=n)).isoformat())}</td>" for n in (30, 24, 16))
+        out.append(f"<tr><td>{esc(s['nom'])}</td><td>{esc(show_dates(s))}</td>{cells}</tr>")
+    out.append("</tbody></table></div>")
+    return "\n".join(out)
+
+
+def children_html(path):
+    cards = "".join(f'<a class="card" href="{p["path"]}"><strong>{esc(p["nav"])}</strong><span>{esc(p["carte"])}</span></a>'
+                    for p in pages.PAGES if p.get("parent") == path)
+    return f'<div class="cards">{cards}</div>' if cards else ""
+
+
+PILIERS = ["/competitions-naturelles/", "/premiere-competition/", "/federations/"]
+
+
+def related_html(page):
+    """Bas des pages filles : les pages sœurs, puis les pages piliers."""
+    sisters = [p for p in pages.PAGES if p.get("parent") == page["parent"] and p is not page]
+    links = [page["parent"]] + [p["path"] for p in sisters] + [p for p in PILIERS if p != page["parent"]]
+    return ('<h2>À lire aussi</h2><ul class="liens">' + "".join(
+        f'<li><a href="{p}">{esc(by_path(p)["nav"])}</a></li>' for p in links) + "</ul>")
+
+
+def typo(body):
+    """Espaces insécables du français, pour qu'un « ? » ou un « € » ne passe jamais seul à la ligne."""
+    return re.sub(r" (?=[?!:;»€%›])|(?<=\d) (?=000\b)", "\u00a0", body).replace("« ", "«\u00a0")
+
+
+def label_cells(body):
+    """Pages filles : chaque case reçoit le titre de sa colonne, affiché sur téléphone où les lignes s'empilent."""
+    def table(m):
+        heads = re.findall(r"<th>(.*?)</th>", m.group(0))
+
+        def row(r):
+            it = iter(heads)
+            return re.sub(r"<td>", lambda _: f'<td data-l="{next(it, "")}">', r.group(0))
+        return re.sub(r"<tr><td>.*?</tr>", row, m.group(0), flags=re.S)
+    return re.sub(r'<div class="tablewrap(?: shows)?"><table>.*?</table>', table, body, flags=re.S)
+
+
+def sources_html(page):
+    items = "".join(f'<li><a href="{esc(u)}" rel="nofollow noopener">{esc(t)}</a></li>' for t, u in page["sources"])
+    return f'<h2>Sources</h2><p>Lues le {date_fr(page["lu_le"])}.</p><ul>{items}</ul>'
 
 
 def events_jsonld(data):
@@ -196,8 +274,9 @@ def build():
            "n_conf": sum(1 for s in data["shows"] if confirmed(s)), "n_tot": len(data["shows"])}
     for p in pages.PAGES:
         body = f'<article><h1>{esc(p["h1"])}</h1>\n<p class="lead">{p["lead"]}</p>\n'
-        body += p["body"].format(**ctx, cta_point=cta(p, p.get("cta", "Fais le point sur ta première compète")),
-                                 cta_guide=cta(p, "Ouvrir le guide gratuit dans l'app", "#scene"), app=APP)
+        body += p["body"].format(**ctx, cta_test=cta(p, p.get("cta", "Fais le test gratuit")), app=APP,
+                                 filles=children_html(p["path"]), departs=departs_html(data),
+                                 shows=federation_shows_html(data, p.get("feds", [])))
         jl = article_jsonld(p)
         if p.get("faq"):
             body += faq_html(p["faq"])
@@ -206,11 +285,15 @@ def build():
             jl += events_jsonld(data)
         if p["path"] == "/a-propos/":
             jl = [{"@type": "ProfilePage", "mainEntity": {"@id": SITE + "/#leni"}}]
+        if p.get("sources"):
+            body += sources_html(p)
+        if p.get("parent"):
+            body = label_cells(body.replace("<article>", '<article class="fille">', 1)) + related_html(p)
         body += "</article>"
         d = OUT + p["path"]
         os.makedirs(d, exist_ok=True)
         with open(d + "index.html", "w", encoding="utf-8") as fh:
-            fh.write(layout(p, body, jl))
+            fh.write(layout(p, typo(body), jl))
     # 404
     with open(OUT + "/404.html", "w", encoding="utf-8") as fh:
         fh.write(layout({"path": "/404/", "nav": "Page introuvable", "title": "Page introuvable · LF Coaching",
