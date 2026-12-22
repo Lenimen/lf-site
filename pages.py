@@ -3,6 +3,7 @@
 # Les champs body sont formatés par build.py : {calendar}, {releve}, {n_conf}, {n_tot}, {cta_test}, {app},
 # {filles} (cartes des pages filles). Les pages de la phase 2 sont dans pages_phase2.py.
 # Ne jamais mettre d'accolade littérale dans un body.
+# "menu": libellé dans le menu (4 entrées au plus : au-delà il faut les cacher). Les autres pages vont dans le pied.
 # Le gratuit dit quoi viser et quand ; le comment (plan de prépa, calories, peak week) reste dans le coaching.
 
 PAGES = [
@@ -14,25 +15,11 @@ PAGES = [
         "description": "Coaching en ligne en bodybuilding naturel avec Leni Fauconnier : calendrier des compétitions naturelles en France et en Belgique, guide de la première compète, fédérations.",
         "h1": "Bodybuilding naturel : prépare ta première scène",
         "lead": "Je suis Leni, athlète naturel en compétition et coach. Ici tu trouves ce que j'aurais voulu avoir avant ma première compète : les dates, les fédérations, les étapes.",
-        "body": """
-<div class="cards">
-<a class="card" href="/competitions-naturelles/"><strong>Calendrier 2027</strong><span>Les compétitions naturelles en Belgique, en France et pas loin, avec la source de chaque date.</span></a>
-<a class="card" href="/premiere-competition/"><strong>Ta première compète</strong><span>Catégorie, fédération, durée de prépa, budget, jour J : tout dans l'ordre.</span></a>
-<a class="card" href="/test-pret-competition/"><strong>Es-tu prêt ?</strong><span>Le test gratuit : de pratiquant à athlète, où tu en es et ce qu'il te manque.</span></a>
-<a class="card" href="/federations/"><strong>Les fédérations</strong><span>WNBF, NPC Natural, AFBBN, NCOBB, INBA : qui teste, comment, et depuis combien de temps.</span></a>
-<a class="card" href="/bodybuilding-naturel/"><strong>Le naturel, c'est quoi</strong><span>Les tests, ce qu'on peut viser, et pourquoi c'est un sport à part.</span></a>
-</div>
-<h2>Tu veux savoir où tu en es ?</h2>
-<p>Dans l'app, tu réponds à quelques questions et tu vois si tu es prêt à faire une compétition, et ce qu'il te manque pour l'être. C'est gratuit.</p>
-{cta_test}
-<h2>Le coaching</h2>
-<p><a href="/accompagnement/">Voir ce que comprend l'accompagnement</a></p>
-<p>J'accompagne des pratiquants naturels, de la construction jusqu'à la scène : programme, diète, bilans vidéo, corrections d'exécution et posing. On commence toujours par un appel pour voir si ça colle.</p>
-<p><a href="{app}/?source=site-accueil">Ouvrir l'app LF Coaching</a> · <a href="/a-propos/">Qui je suis</a></p>
-""",
+        "pleine": True,
     },
     {
         "path": "/competitions-naturelles/",
+        "menu": "Calendrier", "icone": "date",
         "updated": "2026-12-22",
         "nav": "Calendrier 2027",
         "calendar": True,
@@ -67,71 +54,14 @@ PAGES = [
     },
     {
         "path": "/premiere-competition/",
+        "menu": "Première compète", "icone": "podium",
         "updated": "2026-12-22",
         "nav": "Première compète",
         "title": "Ta première compétition de bodybuilding naturel : le guide",
         "description": "Préparer sa première compétition de bodybuilding en naturel : choisir sa catégorie et sa fédération, durée de prépa, posing, budget réel (275 à 535 €), déroulé du jour J.",
         "h1": "Ta première compète en naturel : par où commencer",
         "lead": "Catégories, fédérations, tests, posing, durée d'une prépa : au début on n'y comprend rien, et c'est normal. Voilà l'ordre dans lequel je m'y prendrais.",
-        "body": """
-<nav class="toc"><a href="#categorie">1. Ta catégorie</a> <a href="#federation">2. Ta fédération</a> <a href="#date">3. Ta date</a> <a href="#prepa">4. Le déroulé d'une prépa</a> <a href="#posing">5. Le posing</a> <a href="#budget">6. Le budget</a> <a href="#jourj">7. Le jour J</a> <a href="#coach">8. Choisir un coach</a></nav>
-
-<h2 id="categorie">1. Choisis ta catégorie</h2>
-<p>Une catégorie, c'est un type de physique et une façon de le présenter. Les noms changent un peu d'une fédération à l'autre : lis toujours le règlement de la tienne.</p>
-<ul>
-<li><strong>Men's Physique</strong> : short de scène. On regarde surtout le haut du corps : épaules larges, taille fine, forme en V. Le short cache une partie des cuisses, mais tes jambes comptent dans l'équilibre. Peu de poses.</li>
-<li><strong>Classic Physique</strong> : lignes, proportions et taille fine, tout le corps est jugé. Poses classiques, avec ou sans vacuum selon la fédération.</li>
-<li><strong>Bodybuilding</strong> : le plus de masse, de densité et de condition. Toutes les poses imposées, plus une routine libre.</li>
-<li><strong>Chez les femmes à la WNBF</strong>, de la moins à la plus musclée : Bikini, Figure, Fit Body, Women's Bodybuilding.</li>
-<li><strong>Chez les femmes à la NPC</strong> : Fit Model, Bikini, Wellness (bas du corps plus développé), Figure, Women's Physique, Women's Bodybuilding.</li>
-</ul>
-<p>Attention aux faux amis : le Fit Body de la WNBF est très musclé, le Fit Model de la NPC est la catégorie la moins musclée. Et la WNBF n'a pas de Wellness.</p>
-<p>Pour choisir : d'abord ton goût, ensuite ta ligne (le Classic va souvent aux physiques longilignes, le Bodybuilding aux plus compacts), puis ton niveau de masse. Un bas du corps en retard se travaille, il ne choisit pas ta catégorie à ta place. Il existe aussi des classes junior, masters, débutants : elles te mettent face à des athlètes comparables.</p>
-
-<h2 id="federation">2. Choisis ta fédération</h2>
-<p>Toutes les fédérations dites naturelles ne testent pas de la même façon. C'est la première chose à regarder, avant la date et le lieu. Les 3 questions à poser : qui est testé (tout le monde ou seulement les vainqueurs), comment (polygraphe, urine, les deux), et depuis combien de temps il faut être sans produit.</p>
-<p>Le détail par fédération est sur la page <a href="/federations/">fédérations naturelles</a>.</p>
-
-<h2 id="date">3. Choisis ta date</h2>
-<p>Prends un show du <a href="/competitions-naturelles/">calendrier</a>, puis compte à rebours. Au naturel, compte 16 à 30 semaines de sèche, selon ton taux de gras de départ et ton expérience. Prévois toujours plus large que trop court : arriver prêt en avance, c'est arriver serein.</p>
-
-<h2 id="prepa">4. Le déroulé d'une prépa</h2>
-<ol>
-<li><strong>La construction.</strong> Tu prends du muscle, avec un programme, un carnet de séance et une alimentation suivie. Si tu veux concourir, tu es sérieux toute l'année.</li>
-<li><strong>La sèche.</strong> 16 à 30 semaines selon ton point de départ, avec des pauses de diète et des phases où on remonte les calories si besoin.</li>
-<li><strong>Les dernières semaines.</strong> Idéalement tu es prêt en avance : tu remontes un peu les calories, tu évacues la fatigue.</li>
-<li><strong>Le jour J.</strong> Enregistrement, pesée ou mesure, tan, passage devant les juges, puis les finales. Le test antidopage se fait avant, pendant ou après, selon la fédération.</li>
-<li><strong>L'après.</strong> Tu remontes les calories avec un plan. Récupérer prend souvent plusieurs mois, et ça se prépare autant que la sèche.</li>
-</ol>
-<p>La faim et la fatigue font partie d'une fin de sèche. Mais une prépa s'adapte à ton emploi du temps, pas l'inverse. Le plan précis (calories, cardio, dernière semaine), c'est du cas par cas.</p>
-
-<h2 id="posing">5. Le posing</h2>
-<p>Sur scène, on ne juge pas ton physique, on juge ce que tu en montres. Le posing demande des mois : poses imposées, transitions, routine libre, tenir les poses sous la fatigue. Commence aujourd'hui, pas à 8 semaines du show. 10 minutes après chaque séance, filme-toi, fais-toi corriger.</p>
-
-<h2 id="budget">6. Le budget réel</h2>
-<div class="tablewrap petit"><table><thead><tr><th>Poste</th><th>Prix indicatif</th></tr></thead><tbody>
-<tr><td>Licence de la fédération</td><td>50 à 100 €</td></tr>
-<tr><td>Inscription au show</td><td>100 à 185 € par catégorie</td></tr>
-<tr><td>Test antidopage</td><td>45 à 100 €</td></tr>
-<tr><td>Tan</td><td>80 à 150 €</td></tr>
-<tr><td><strong>Total</strong></td><td><strong>275 à 535 €</strong>, prends 400 € comme repère</td></tr>
-</tbody></table></div>
-<p>Ce qu'on oublie : une 2e catégorie, le trajet, l'hôtel, la tenue de scène. Avec ça, compte plutôt 600 à 1 000 € par show.</p>
-
-<h2 id="jourj">7. Le jour J</h2>
-<p>En général : enregistrement, pesée ou mesure, tan, puis les préjugements (comparaisons) et les finales (routine, remise des prix). Les horaires changent d'un show à l'autre : lis le programme envoyé par l'organisateur et arrive tôt. Le polygraphe, lui, se passe souvent les jours d'avant : à la WNBF France, il se fait avant le show et reste valable 6 semaines.</p>
-
-<h2 id="coach">8. Choisir un coach</h2>
-<p>Les questions à lui poser : a-t-il déjà concouru ou préparé des athlètes en fédération naturelle testée ? Comment se passe le suivi, et en combien de temps il répond ? Qui corrige ton posing ? Le plan s'adapte-t-il à ton emploi du temps et à ton matériel ? T'explique-t-il le pourquoi de chaque décision ? Que se passe-t-il après la scène ?</p>
-<p>À fuir : une date ou un résultat promis sans avoir vu ton physique, un plan identique pour tout le monde, aucune question sur ta santé ou ton quotidien.</p>
-
-<h2>Chaque étape en détail</h2>
-{filles}
-
-<h2>Ta feuille de route en 3 minutes</h2>
-<p>Dans l'app, tu réponds aux questions et tu repars avec ta catégorie probable, ta fédération, une échéance réaliste avec des shows aux dates vérifiées, et tes prochaines étapes.</p>
-{cta_test}
-""",
+        "pleine": True,
         "faq": [
             ("Combien de temps faut-il pour préparer une première compétition de bodybuilding naturel ?",
              "Compte 16 à 30 semaines de sèche au naturel, selon ton point de départ. Avant ça, il faut une phase de construction sérieuse, et le posing se travaille pendant des mois."),
@@ -145,6 +75,7 @@ PAGES = [
     },
     {
         "path": "/federations/",
+        "menu": "Fédérations", "icone": "ecu",
         "updated": "2026-12-22",
         "nav": "Fédérations",
         "title": "Fédérations de bodybuilding naturel : WNBF, NPC, AFBBN, NCOBB",
@@ -256,6 +187,7 @@ PAGES = [
     },
     {
         "path": "/accompagnement/",
+        "menu": "Coaching", "icone": "bulle",
         "updated": "2026-12-22",
         "nav": "L'accompagnement",
         "title": "Coaching en ligne en bodybuilding naturel : l'accompagnement",
@@ -367,3 +299,9 @@ E-mail : <a href="mailto:leni@thelfmethod.com">leni@thelfmethod.com</a></p>
 from pages_phase2 import PAGES as _PHASE2  # noqa: E402
 
 PAGES += _PHASE2
+
+from pages_vitrine import CORPS as _CORPS  # noqa: E402
+
+for _p in PAGES:
+    if _p["path"] in _CORPS:
+        _p["body"] = _CORPS[_p["path"]]

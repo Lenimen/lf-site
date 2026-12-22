@@ -20,6 +20,19 @@ OUT = "_site"
 INDEXNOW = "0e0616f093dcbc138729956df0c03b57"  # clé publique : prouve à Bing que le site est à nous (voir controle.py)
 TODAY = dt.date.today().isoformat()
 
+ICONES = {  # icônes au trait, même famille que l'app
+    "date": '<rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',
+    "podium": '<path d="M9 20V9h6v11M3.5 20v-6H9M15 12.5h5.5V20M2.5 20h19"/><path d="M12 3.2v2.6"/>',
+    "ecu": '<path d="M12 3.5 5 6v5.5c0 4.3 2.9 7.400 7 9 4.100-1.600 7-4.700 7-9V6z"/><path d="m9 12 2.200 2.200L15.200 10"/>',
+    "bulle": '<path d="M20 11.500a7.500 7.500 0 0 1-11 6.600L4.500 19.500 6 15.300A7.500 7.500 0 1 1 20 11.500z"/>',
+    "fleche": '<path d="M5 12h14M13 6l6 6-6 6"/>',
+}
+
+
+def ic(nom):
+    return f'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">{ICONES[nom]}</svg>'
+
+
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
         "septembre", "octobre", "novembre", "décembre"]
 
@@ -88,8 +101,10 @@ def layout(page, body, jsonld):
              {"@type": "BreadcrumbList", "itemListElement": crumbs}] + jsonld
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
     nav = "".join(
-        f'<a href="{p["path"]}"{" aria-current=page" if p["path"] in (path, page.get("parent")) else ""}>{esc(p["nav"])}</a>'
-        for p in pages.PAGES if p["path"] != "/" and not p.get("parent") and not p.get("hors_menu"))
+        f'<a href="{p["path"]}"{" aria-current=page" if p["path"] in (path, page.get("parent")) else ""}>{ic(p["icone"])}<span>{esc(p["menu"])}</span></a>'
+        for p in pages.PAGES if p.get("menu"))
+    src = path.strip("/").replace("/", "-") or "accueil"
+    pied = "".join(f'<a href="{p["path"]}">{esc(p["nav"])}</a>' for p in pages.PAGES if p["path"] != "/" and not p.get("parent"))
     adresse = '<meta name="robots" content="noindex">' if page.get("noindex") else f'<link rel="canonical" href="{url}">'
     return f"""<!doctype html>
 <html lang="fr">
@@ -112,20 +127,24 @@ def layout(page, body, jsonld):
 <meta name="theme-color" content="#192E33">
 <link rel="icon" href="/assets/icon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preload" href="/assets/outfit-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/assets/logo-creme.png" alt="" width="32" height="32"> LF Coaching</a>
-<nav>{nav}</nav></header>
-<main>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="top"><a class="brand" href="/"><img src="/assets/logo-creme.png" alt="" width="32" height="32">LF Coaching</a>
+<nav aria-label="Menu">{nav}</nav>
+<a class="btn clair petit-btn" href="{APP}/?source=site-{src}#scene">Fais le test</a></header>
+<main id="contenu"{'' if page.get("pleine") else ' class="texte"'}>
 {body}
 </main>
-<footer>
-<p><a href="/">LF Coaching</a> · Leni Fauconnier · coaching en ligne en bodybuilding naturel (Belgique, France) · <a href="https://www.instagram.com/leni_fit_/">Instagram @leni_fit_</a> · <a href="{APP}/?source=site-pied">L'app LF</a> · <a href="/mentions-legales/">Mentions légales et confidentialité</a></p>
+<footer><div>
+<nav aria-label="Toutes les pages">{pied}<a href="https://www.instagram.com/leni_fit_/">Instagram @leni_fit_</a><a href="{APP}/?source=site-pied">L'app LF</a></nav>
+<p>LF Coaching · Leni Fauconnier · coaching en ligne en bodybuilding naturel (Belgique, France)</p>
 <p class="small">Page mise à jour le {date_fr(page.get("updated", TODAY))}. Les informations sur les fédérations et les dates peuvent changer : vérifie toujours sur le site de la fédération avant de t'inscrire.</p>
-</footer>
+</div></footer>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>
 """
@@ -191,6 +210,84 @@ def departs_html(data):
         out.append(f"<tr><td>{esc(s['nom'])}</td><td>{esc(show_dates(s))}</td>{cells}</tr>")
     out.append("</tbody></table></div>")
     return "\n".join(out)
+
+
+# Les vidéos de Leni. Vide : la photo reste (accueil) ou le bloc n'existe pas (guide).
+# accueil : chemin d'un MP4 dans assets/ (verticale, 30 s). premiere : identifiant de la vidéo YouTube.
+VIDEOS = {"accueil": "", "premiere": ""}
+APERCU = False  # apercu.py le passe à True pour montrer la place réservée aux vidéos
+
+
+def video_accueil_html():
+    if VIDEOS["accueil"]:
+        return (f'<video controls playsinline preload="none" poster="/assets/photos/trophee-900.webp" '
+                f'src="/assets/{VIDEOS["accueil"]}" aria-label="Leni se présente"></video>')
+    img = ('<img src="/assets/photos/trophee-900.webp" srcset="/assets/photos/trophee-480.webp 480w, /assets/photos/trophee-900.webp 900w" '
+           'sizes="(max-width:800px) 100vw, 50vw" alt="Leni avec son trophée et ses médailles" width="900" height="893" loading="lazy">')
+    return f'<figure class="place">{img}<figcaption>Aperçu : ta vidéo de présentation ira ici</figcaption></figure>' if APERCU else img
+
+
+def video_premiere_html():
+    v = VIDEOS["premiere"]
+    if not v and not APERCU:
+        return ""
+    img = '<img src="/assets/photos/affiche-video-1000.webp" alt="" width="1000" height="562" loading="lazy">'
+    if not v:
+        return f'<section class="bande video-guide"><figure class="place">{img}<figcaption>Aperçu : ta vidéo YouTube « Ta première compétition » ira ici</figcaption></figure></section>'
+    # un simple lien : aucun cookie YouTube tant qu'on ne clique pas
+    return (f'<section class="bande video-guide"><a class="place" href="https://www.youtube.com/watch?v={esc(v)}">{img}'
+            f'<span>Voir la vidéo sur YouTube {ic("fleche")}</span></a></section>')
+
+
+def nom_court(s):
+    """Nom d'un show sans sa fin à rallonge, pour tenir sur une ligne de téléphone."""
+    if s["id"] == "gnbf-dm-2027":
+        return "GNBF, championnat allemand"
+    n = s["nom"].split(" (")[0].split(" – ")[0].split(" + ")[0].replace("11th ", "").replace(" German ", " ")
+    n = re.sub(r" (Open )?(International )?(Pro/Am |Amateur/Pro |Am/Pro )?Championships?( Amateur/Pro| Am/Pro)?(?= 20|$)", lambda m: "" if "International" in m[0] else " Championships", n)
+    return re.sub(r" 20\d\d$", "", n)
+
+
+def au_jour(s):
+    return confirmed(s) and not (s.get("precision_date") or "").lower().startswith(("mois", "approx"))
+
+
+def outil_date_html(data):
+    """Choisir un show et voir quand commencer la sèche. Sans JavaScript : le premier show, calculé ici."""
+    rows = sorted((s for s in data["shows"] if au_jour(s)), key=lambda s: s["date_debut"])
+    pays = {}
+    for s in rows:
+        pays.setdefault(s["pays"], []).append(s)
+    ordre = sorted(pays, key=lambda p: (["Belgique", "France"].index(p) if p in ("Belgique", "France") else 2, p))
+    choisi = next(s for s in rows if s["federation_id"].startswith("wnbf") and s["pays"] == "Belgique")
+    opts = "".join(f'<optgroup label="{esc(p)}">' + "".join(
+        f'<option value="{s["date_debut"]}"{" selected" if s is choisi else ""}>{esc(nom_court(s))}</option>'
+        for s in pays[p]) + "</optgroup>" for p in ordre)
+    d = dt.date.fromisoformat(choisi["date_debut"])
+    j = {n: date_fr((d - dt.timedelta(weeks=n)).isoformat()) for n in (30, 16)}
+    return f"""<form class="outil" data-outil>
+<label for="show">Ton show</label>
+<select id="show" name="show">{opts}</select>
+<ol>
+<li><span>Au plus tôt, 30 semaines avant</span><b data-n="30">{j[30]}</b></li>
+<li><span>Au plus tard, 16 semaines avant</span><b data-n="16">{j[16]}</b></li>
+<li><span>Le show</span><b data-n="0">{date_fr(choisi["date_debut"])}</b></li>
+</ol>
+<p data-avis role="status">Repère général : la bonne durée dépend de ton point de départ.</p>
+</form>"""
+
+
+def prochains_html(data):
+    rows = sorted((s for s in data["shows"] if au_jour(s) and s["pays"] in ("Belgique", "France") and s["date_debut"][:4] == "2027"),
+                  key=lambda s: s["date_debut"])
+    out = []
+    for s in rows:
+        _, m, j = s["date_debut"].split("-")
+        ville = (s.get("ville") or "").split(" (")[0]
+        out.append(f'<li data-fin="{s.get("date_fin") or s["date_debut"]}"><a href="{esc(s["source_url"])}" rel="nofollow noopener">'
+                   f'<time datetime="{s["date_debut"]}"><b>{int(j)}</b>{MOIS[int(m) - 1]}</time>'
+                   f'<span><strong>{esc(s["nom"].split(" (")[0])}</strong>{esc(", ".join(x for x in (ville, s["pays"]) if x))}</span>{ic("fleche")}</a></li>')
+    return '<ul class="shows-liste">' + "".join(out) + "</ul>"
 
 
 def children_html(path):
@@ -278,13 +375,17 @@ def build():
     ctx = {"calendar": calendar_html(data), "releve": date_fr(data["genere_le"]),
            "n_conf": sum(1 for s in data["shows"] if confirmed(s)), "n_tot": len(data["shows"])}
     for p in pages.PAGES:
-        body = f'<article><h1>{esc(p["h1"])}</h1>\n<p class="lead">{p["lead"]}</p>\n'
+        body = "<article>" if p.get("pleine") else f'<article><h1>{esc(p["h1"])}</h1>\n<p class="lead">{p["lead"]}</p>\n'
         body += p["body"].format(**ctx, cta_test=cta(p, p.get("cta", "Fais le test gratuit")), app=APP,
                                  filles=children_html(p["path"]), departs=departs_html(data),
-                                 shows=federation_shows_html(data, p.get("feds", [])))
+                                 shows=federation_shows_html(data, p.get("feds", [])),
+                                 fleche=ic("fleche"), outil_date=outil_date_html(data), prochains=prochains_html(data),
+                                 video_accueil=video_accueil_html(), video_premiere=video_premiere_html(),
+                                 faq=faq_html(p["faq"]) if p.get("faq") else "")
         jl = [] if p.get("hors_menu") else article_jsonld(p)
         if p.get("faq"):
-            body += faq_html(p["faq"])
+            if not p.get("pleine"):
+                body += faq_html(p["faq"])
             jl += faq_jsonld(p["faq"])
         if p.get("calendar"):
             jl += events_jsonld(data)
