@@ -6,7 +6,8 @@ Lancer : python3 maj_calendrier.py /chemin/calendrier-competitions-naturelles.js
 import json
 import sys
 
-PAYS = {"Belgique", "France", "Monaco", "Pays-Bas", "Allemagne", "Royaume-Uni", "Irlande", "Espagne", "Italie"}
+PAYS = {"Belgique", "France", "Monaco", "Pays-Bas", "Allemagne", "Royaume-Uni", "Irlande", "Espagne", "Italie",
+        "Luxembourg"}
 CHAMPS = ["id", "federation_id", "nom", "date_debut", "date_fin", "ville", "pays", "niveau",
           "statut_information", "source_url", "precision_date"]
 

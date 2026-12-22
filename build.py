@@ -140,8 +140,8 @@ def calendar_html(data):
     shows = sorted(data["shows"], key=lambda s: s["date_debut"])
     feds = {f["id"]: f for f in data["federations"]}
     groups = [("Belgique", ["Belgique"]), ("France", ["France"]),
-              ("Pas loin : Monaco, Pays-Bas, Allemagne, Royaume-Uni, Irlande, Espagne, Italie",
-               ["Monaco", "Pays-Bas", "Allemagne", "Royaume-Uni", "Irlande", "Espagne", "Italie"])]
+              ("Pas loin : Luxembourg, Monaco, Pays-Bas, Allemagne, Royaume-Uni, Irlande, Espagne, Italie",
+               ["Luxembourg", "Monaco", "Pays-Bas", "Allemagne", "Royaume-Uni", "Irlande", "Espagne", "Italie"])]
     out = []
     for title, countries in groups:
         rows = [s for s in shows if s["pays"] in countries]
