@@ -5,4 +5,5 @@ Pages statiques pour Google et les IA : calendrier des compétitions naturelles,
 - `pages.py` : les textes (façon de parler de Leni). `pages_phase2.py` : les pages filles (une par fédération, une par étape de la première compète), hors menu du haut. `data/calendrier.json` : les dates (copie filtrée du calendrier du projet LF ; « confirmé » = source officielle).
 - `python3 build.py` génère `_site/` (HTML, sitemap.xml, robots.txt, llms.txt, JSON-LD schema.org, CNAME).
 - Mise en ligne : `.github/workflows/pages.yml` à chaque push sur main.
+- `python3 controle.py avant|apres|mails|indexnow` : contrôle du site, du domaine et des mails autour de la mise en ligne (ne modifie rien).
 - Mettre à jour le calendrier : `python3 maj_calendrier.py <calendrier-competitions-naturelles.json du projet>`, changer `updated` des pages touchées, `python3 build.py`, push.

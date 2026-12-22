@@ -17,6 +17,7 @@ import pages
 SITE = "https://thelfmethod.com"
 APP = "https://app.thelfmethod.com"
 OUT = "_site"
+INDEXNOW = "0e0616f093dcbc138729956df0c03b57"  # clé publique : prouve à Bing que le site est à nous (voir controle.py)
 TODAY = dt.date.today().isoformat()
 
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
@@ -27,12 +28,12 @@ PERSON = {
     "jobTitle": "Coach en bodybuilding naturel", "url": SITE + "/a-propos/",
     "image": SITE + "/assets/leni-profil.jpg",
     "sameAs": ["https://www.instagram.com/leni_fit_/"],
-    "hasCredential": ["EREPS niveau 4", "NASM"],
+    "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": n} for n in ("EREPS niveau 4", "NASM")],
     "worksFor": {"@id": SITE + "/#org"},
 }
 ORG = {
     "@type": "Organization", "@id": SITE + "/#org", "name": "LF Coaching",
-    "url": SITE + "/", "logo": SITE + "/assets/icon-192.png",
+    "url": SITE + "/", "logo": SITE + "/assets/icon-192.png", "email": "leni@thelfmethod.com",
     "sameAs": ["https://www.instagram.com/leni_fit_/"],
     "founder": {"@id": SITE + "/#leni"},
     "areaServed": ["BE", "FR"],
@@ -88,7 +89,8 @@ def layout(page, body, jsonld):
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
     nav = "".join(
         f'<a href="{p["path"]}"{" aria-current=page" if p["path"] in (path, page.get("parent")) else ""}>{esc(p["nav"])}</a>'
-        for p in pages.PAGES if p["path"] != "/" and not p.get("parent"))
+        for p in pages.PAGES if p["path"] != "/" and not p.get("parent") and not p.get("hors_menu"))
+    adresse = '<meta name="robots" content="noindex">' if page.get("noindex") else f'<link rel="canonical" href="{url}">'
     return f"""<!doctype html>
 <html lang="fr">
 <head>
@@ -96,14 +98,17 @@ def layout(page, body, jsonld):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(page["title"])}</title>
 <meta name="description" content="{esc(page["description"])}">
-<link rel="canonical" href="{url}">
+{adresse}
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_BE">
 <meta property="og:site_name" content="LF Coaching">
 <meta property="og:title" content="{esc(page["title"])}">
 <meta property="og:description" content="{esc(page["description"])}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/assets/leni-hero.jpg">
+<meta property="og:image" content="{SITE}/assets/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#192E33">
 <link rel="icon" href="/assets/icon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -118,7 +123,7 @@ def layout(page, body, jsonld):
 {body}
 </main>
 <footer>
-<p><a href="/">LF Coaching</a> · Leni Fauconnier · coaching en ligne en bodybuilding naturel (Belgique, France) · <a href="https://www.instagram.com/leni_fit_/">Instagram @leni_fit_</a> · <a href="{APP}/?source=site-pied">L'app LF</a></p>
+<p><a href="/">LF Coaching</a> · Leni Fauconnier · coaching en ligne en bodybuilding naturel (Belgique, France) · <a href="https://www.instagram.com/leni_fit_/">Instagram @leni_fit_</a> · <a href="{APP}/?source=site-pied">L'app LF</a> · <a href="/mentions-legales/">Mentions légales et confidentialité</a></p>
 <p class="small">Page mise à jour le {date_fr(page.get("updated", TODAY))}. Les informations sur les fédérations et les dates peuvent changer : vérifie toujours sur le site de la fédération avant de t'inscrire.</p>
 </footer>
 </body>
@@ -211,7 +216,7 @@ def typo(body):
 
 
 def label_cells(body):
-    """Pages filles : chaque case reçoit le titre de sa colonne, affiché sur téléphone où les lignes s'empilent."""
+    """Chaque case reçoit le titre de sa colonne, affiché sur téléphone où les lignes s'empilent."""
     def table(m):
         heads = re.findall(r"<th>(.*?)</th>", m.group(0))
 
@@ -262,7 +267,7 @@ def faq_html(faq):
 def article_jsonld(page):
     return [{"@type": "Article", "headline": page["h1"], "description": page["description"],
              "inLanguage": "fr", "author": {"@id": SITE + "/#leni"}, "publisher": {"@id": SITE + "/#org"},
-             "dateModified": page.get("updated", TODAY), "mainEntityOfPage": SITE + page["path"]}]
+             "dateModified": page.get("updated", TODAY), "image": SITE + "/assets/partage.jpg", "mainEntityOfPage": SITE + page["path"]}]
 
 
 def build():
@@ -277,7 +282,7 @@ def build():
         body += p["body"].format(**ctx, cta_test=cta(p, p.get("cta", "Fais le test gratuit")), app=APP,
                                  filles=children_html(p["path"]), departs=departs_html(data),
                                  shows=federation_shows_html(data, p.get("feds", [])))
-        jl = article_jsonld(p)
+        jl = [] if p.get("hors_menu") else article_jsonld(p)
         if p.get("faq"):
             body += faq_html(p["faq"])
             jl += faq_jsonld(p["faq"])
@@ -288,8 +293,8 @@ def build():
         if p.get("sources"):
             body += sources_html(p)
         if p.get("parent"):
-            body = label_cells(body.replace("<article>", '<article class="fille">', 1)) + related_html(p)
-        body += "</article>"
+            body += related_html(p)
+        body = label_cells(body) + "</article>"
         d = OUT + p["path"]
         os.makedirs(d, exist_ok=True)
         with open(d + "index.html", "w", encoding="utf-8") as fh:
@@ -297,7 +302,7 @@ def build():
     # 404
     with open(OUT + "/404.html", "w", encoding="utf-8") as fh:
         fh.write(layout({"path": "/404/", "nav": "Page introuvable", "title": "Page introuvable · LF Coaching",
-                         "description": "Cette page n'existe pas."},
+                         "description": "Cette page n'existe pas.", "noindex": True},
                         '<article><h1>Page introuvable</h1><p><a href="/">Retour à l\'accueil</a></p></article>', []))
     # sitemap, robots, llms.txt, CNAME
     urls = "".join(f"<url><loc>{SITE}{p['path']}</loc><lastmod>{p.get('updated', TODAY)}</lastmod></url>"
@@ -313,11 +318,12 @@ def build():
             "naturelles en France et en Belgique, guide de la première compétition, comparatif des fédérations naturelles "
             "(WNBF, NPC Natural, AFBBN, NCOBB, INBA). Contenu en français, sources officielles citées, dates marquées "
             "« confirmé » seulement quand elles viennent de la fédération.", "", "## Pages"]
-    llms += [f"- [{p['h1']}]({SITE}{p['path']}): {p['description']}" for p in pages.PAGES]
+    llms += [f"- [{p['h1']}]({SITE}{p['path']}): {p['description']}" for p in pages.PAGES if not p.get("hors_menu")]
     llms += ["", "## Optional", f"- [App LF Coaching]({APP}/): test « Ta première compète », guides gratuits, appel découverte"]
     open(OUT + "/llms.txt", "w", encoding="utf-8").write("\n".join(llms) + "\n")
     open(OUT + "/CNAME", "w").write("thelfmethod.com\n")
     open(OUT + "/.nojekyll", "w").write("")
+    open(f"{OUT}/{INDEXNOW}.txt", "w").write(INDEXNOW)
     print(f"OK : {len(pages.PAGES)} pages, {ctx['n_conf']}/{ctx['n_tot']} shows confirmés, relevé du {ctx['releve']}")
 
 

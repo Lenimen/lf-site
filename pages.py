@@ -8,6 +8,7 @@
 PAGES = [
     {
         "path": "/",
+        "updated": "2026-12-22",
         "nav": "Accueil",
         "title": "Coach bodybuilding naturel en ligne · LF Coaching",
         "description": "Coaching en ligne en bodybuilding naturel avec Leni Fauconnier : calendrier des compétitions naturelles en France et en Belgique, guide de la première compète, fédérations.",
@@ -35,7 +36,7 @@ PAGES = [
         "updated": "2026-12-22",
         "nav": "Calendrier 2027",
         "calendar": True,
-        "title": "Compétitions de bodybuilding naturel 2027 en Belgique et en France (calendrier)",
+        "title": "Compétitions de bodybuilding naturel 2027 : Belgique et France",
         "description": "Calendrier 2027 des compétitions de bodybuilding naturel en Belgique, en France et en Europe proche : WNBF, NCOBB, AFBBN, INBA. Dates confirmées par les fédérations, sources citées.",
         "h1": "Compétitions de bodybuilding naturel 2027 : Belgique, France et Europe proche",
         "lead": "Toutes les dates que j'ai pu relever pour 2027, show par show. « Confirmé » veut dire lu sur le site ou le compte officiel de la fédération. Le reste est marqué « à confirmer ».",
@@ -68,7 +69,7 @@ PAGES = [
         "path": "/premiere-competition/",
         "updated": "2026-12-22",
         "nav": "Première compète",
-        "title": "Ta première compétition de bodybuilding naturel : le guide (étapes, durée, budget)",
+        "title": "Ta première compétition de bodybuilding naturel : le guide",
         "description": "Préparer sa première compétition de bodybuilding en naturel : choisir sa catégorie et sa fédération, durée de prépa, posing, budget réel (275 à 535 €), déroulé du jour J.",
         "h1": "Ta première compète en naturel : par où commencer",
         "lead": "Catégories, fédérations, tests, posing, durée d'une prépa : au début on n'y comprend rien, et c'est normal. Voilà l'ordre dans lequel je m'y prendrais.",
@@ -100,7 +101,7 @@ PAGES = [
 <li><strong>La sèche.</strong> 16 à 30 semaines selon ton point de départ, avec des pauses de diète et des phases où on remonte les calories si besoin.</li>
 <li><strong>Les dernières semaines.</strong> Idéalement tu es prêt en avance : tu remontes un peu les calories, tu évacues la fatigue.</li>
 <li><strong>Le jour J.</strong> Enregistrement, pesée ou mesure, tan, passage devant les juges, puis les finales. Le test antidopage se fait avant, pendant ou après, selon la fédération.</li>
-<li><strong>L'après.</strong> On remonte progressivement. Cette phase se prépare autant que la sèche.</li>
+<li><strong>L'après.</strong> Tu remontes les calories avec un plan. Récupérer prend souvent plusieurs mois, et ça se prépare autant que la sèche.</li>
 </ol>
 <p>La faim et la fatigue font partie d'une fin de sèche. Mais une prépa s'adapte à ton emploi du temps, pas l'inverse. Le plan précis (calories, cardio, dernière semaine), c'est du cas par cas.</p>
 
@@ -108,7 +109,7 @@ PAGES = [
 <p>Sur scène, on ne juge pas ton physique, on juge ce que tu en montres. Le posing demande des mois : poses imposées, transitions, routine libre, tenir les poses sous la fatigue. Commence aujourd'hui, pas à 8 semaines du show. 10 minutes après chaque séance, filme-toi, fais-toi corriger.</p>
 
 <h2 id="budget">6. Le budget réel</h2>
-<div class="tablewrap"><table><thead><tr><th>Poste</th><th>Prix indicatif</th></tr></thead><tbody>
+<div class="tablewrap petit"><table><thead><tr><th>Poste</th><th>Prix indicatif</th></tr></thead><tbody>
 <tr><td>Licence de la fédération</td><td>50 à 100 €</td></tr>
 <tr><td>Inscription au show</td><td>100 à 185 € par catégorie</td></tr>
 <tr><td>Test antidopage</td><td>45 à 100 €</td></tr>
@@ -146,7 +147,7 @@ PAGES = [
         "path": "/federations/",
         "updated": "2026-12-22",
         "nav": "Fédérations",
-        "title": "Fédérations de bodybuilding naturel : WNBF, NPC Natural, AFBBN, NCOBB, INBA (comparatif)",
+        "title": "Fédérations de bodybuilding naturel : WNBF, NPC, AFBBN, NCOBB",
         "description": "Comparatif des fédérations de bodybuilding naturel actives en Belgique et en France : qui est testé, comment (polygraphe, urine), depuis combien de temps il faut être sans produit.",
         "h1": "Fédérations de bodybuilding naturel : laquelle choisir",
         "lead": "Une fédération « naturelle » n'est pas l'autre. Avant la date et le lieu, regarde comment elle teste. Voilà ce que j'ai pu vérifier, avec les sources.",
@@ -183,7 +184,7 @@ PAGES = [
         "path": "/bodybuilding-naturel/",
         "updated": "2026-12-22",
         "nav": "Le naturel",
-        "title": "Bodybuilding naturel : définition, tests antidopage et ce qu'on peut viser",
+        "title": "Bodybuilding naturel : définition, tests et ce qu'on peut viser",
         "description": "Ce qu'est le bodybuilding naturel : sans produits dopants, contrôlé par polygraphe et test d'urine selon la fédération. Ce que ça change pour la prépa et pour la scène.",
         "h1": "Le bodybuilding naturel, c'est quoi",
         "lead": "Du bodybuilding sans produits dopants, avec des fédérations qui le contrôlent. Ça change la façon de construire, de sécher et de monter sur scène.",
@@ -218,7 +219,7 @@ PAGES = [
         "path": "/test-pret-competition/",
         "updated": "2026-12-22",
         "nav": "Es-tu prêt ?",
-        "title": "Es-tu prêt à faire ta première compétition ? Test gratuit bodybuilding naturel · LF Coaching",
+        "title": "Es-tu prêt pour ta première compétition ? Le test gratuit",
         "description": "Test gratuit en 3 minutes : de pratiquant à athlète, es-tu prêt à faire une compétition de bodybuilding naturel ? Ton verdict, les points à régler et la marche à suivre.",
         "h1": "De pratiquant à athlète : es-tu prêt à faire ta compétition ?",
         "lead": "Une compétition, c'est un projet entier : la construction, la sèche, le jour J et l'après. Ce test te dit si tu es prêt à le suivre jusqu'au bout, et ce qu'il te manque si ce n'est pas encore le cas.",
@@ -240,7 +241,7 @@ PAGES = [
 <li>Un plan pour devenir athlète, pilier par pilier.</li>
 <li>La possibilité de faire revoir ton objectif par moi, en DM.</li>
 </ul>
-<p>C'est gratuit et ça prend trois minutes. Tes réponses sur les produits dopants restent sur ton téléphone.</p>
+<p>C'est gratuit et ça prend trois minutes. Pour voir ton résultat, tu me laisses ton prénom et un moyen de te répondre : Instagram, WhatsApp ou e-mail. Tes réponses sur les produits dopants restent sur ton téléphone.</p>
 <p><a class="btn" href="{app}/?source=site-test#scene">Faire le test</a></p>
 <p class="note">Pour comprendre la suite, tu peux aussi lire <a href="/premiere-competition/">ta première compète</a> et <a href="/accompagnement/">ce que comprend l'accompagnement</a>.</p>
 """,
@@ -255,8 +256,9 @@ PAGES = [
     },
     {
         "path": "/accompagnement/",
+        "updated": "2026-12-22",
         "nav": "L'accompagnement",
-        "title": "Coaching en ligne en bodybuilding naturel : l'accompagnement de Leni · LF Coaching",
+        "title": "Coaching en ligne en bodybuilding naturel : l'accompagnement",
         "description": "Ce que comprend l'accompagnement LF Coaching : programme, nutrition, bilans vidéo, posing, stratégie de compétition en naturel, pour qui c'est fait et comment ça se passe.",
         "h1": "L'accompagnement : de pratiquant à athlète",
         "lead": "Un suivi personnalisé pour préparer une première compétition de bodybuilding naturel, puis les suivantes. Voici ce que ça comprend, pour qui c'est fait et comment ça se passe.",
@@ -288,8 +290,8 @@ PAGES = [
 <ul>
 <li>Tu prends des produits dopants : je coache uniquement au naturel.</li>
 <li>Tu cherches un plan identique pour tout le monde ou une promesse de résultat sans m'avoir montré ton physique.</li>
-<li>Tu as moins de 18 ans : c'est possible, avec la validation d'un parent.</li>
 </ul>
+<p>Tu as moins de 18 ans ? C'est possible, avec la validation d'un parent.</p>
 <h2>Ma façon de travailler</h2>
 <p>Je t'explique le pourquoi de chaque décision. Le niveau de sacrifice se discute, dans les limites de ta santé. Pas de fausse urgence : si ce n'est pas le bon moment, je te dis ce qu'il faut faire d'abord.</p>
 <p>Le prix, je le donne en appel, une fois que je sais ce dont tu as besoin.</p>
@@ -310,8 +312,9 @@ PAGES = [
     },
     {
         "path": "/a-propos/",
+        "updated": "2026-12-22",
         "nav": "Qui je suis",
-        "title": "Leni Fauconnier, athlète et coach en bodybuilding naturel · LF Coaching",
+        "title": "Leni Fauconnier, athlète et coach en bodybuilding naturel",
         "description": "Leni Fauconnier, coach en ligne et athlète en bodybuilding naturel : WNBF Belgium 2024, Cornetto Cup 2025 (BIFBB), formé EREPS niveau 4 et NASM.",
         "h1": "Leni Fauconnier, athlète naturel et coach",
         "lead": "J'ai 21 ans, je concours en naturel et j'accompagne des pratiquants qui veulent progresser ou monter sur scène, en Belgique, en France et ailleurs.",
@@ -331,6 +334,32 @@ PAGES = [
 <p>Programme et diète adaptés à ton emploi du temps et à ton matériel, bilans vidéo, corrections d'exécution, posing, et une app pour tout suivre. Je t'explique le pourquoi de chaque décision. On commence par un appel pour voir si ça colle.</p>
 <p><a class="btn" href="{app}/?source=site-a-propos">Ouvrir l'app et réserver un appel</a></p>
 <p>Instagram : <a href="https://www.instagram.com/leni_fit_/">@leni_fit_</a></p>
+""",
+    },
+    {
+        "path": "/mentions-legales/",
+        "updated": "2026-12-22",
+        "nav": "Mentions légales",
+        "hors_menu": True,
+        "title": "Mentions légales et confidentialité · LF Coaching",
+        "description": "Qui édite thelfmethod.com, comment me contacter, qui héberge le site et ce qui se passe avec tes données.",
+        "h1": "Mentions légales et confidentialité",
+        "lead": "Qui est derrière ce site, comment me joindre et ce qui se passe avec tes données.",
+        "body": """
+<h2>Qui édite ce site</h2>
+<p>Leni Fauconnier, entreprise individuelle, sous le nom LF Coaching.<br>
+Rue de Mons-Lez-Liège 316, 4400 Flémalle, Belgique.<br>
+Numéro d'entreprise (BCE) : 1033.759.781. Numéro de TVA : BE 1033.759.781.<br>
+E-mail : <a href="mailto:leni@thelfmethod.com">leni@thelfmethod.com</a></p>
+<h2>Qui l'héberge</h2>
+<p>GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (service GitHub Pages).</p>
+<h2>Tes données sur ce site</h2>
+<p>Ce site n'a ni formulaire, ni compte, ni cookie, ni mesure d'audience. L'hébergeur enregistre l'adresse IP des visiteurs pour la sécurité.</p>
+<p>Quand tu cliques vers l'app, l'adresse contient le nom de la page d'où tu viens (par exemple « site-accueil »). Ça me dit quelle page est utile, pas qui tu es. Dans l'app et pendant le test, c'est la <a href="{app}/confidentialite.html">politique de confidentialité de LF Coaching</a> qui s'applique : ce que je garde, combien de temps et comment demander l'effacement. Instagram et les sites des fédérations ont leurs propres règles.</p>
+<h2>Ce que valent les informations</h2>
+<p>Les dates, les prix et les règlements viennent des fédérations et peuvent changer. Celui qui fait foi, c'est toujours leur site. Les pages donnent des repères généraux, elles ne remplacent pas l'avis d'un médecin.</p>
+<h2>Textes et photos</h2>
+<p>Les textes et les photos de ce site sont à LF Coaching. Tu peux citer un passage avec un lien vers la page. Les noms des fédérations et des compétitions appartiennent à leurs propriétaires.</p>
 """,
     },
 ]

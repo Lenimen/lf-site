@@ -47,13 +47,13 @@ h3{font-size:18px;line-height:1.3;margin:0 0 6px;font-weight:600}
 .liens{columns:2 200px}
 @media(max-width:640px){
 .petit th,.petit td{padding:8px 7px;font-size:14px}
-.fille .tablewrap:not(.petit) table{min-width:0}
-.fille .tablewrap:not(.petit) thead{display:none}
-.fille .tablewrap:not(.petit) tr{display:block;padding:10px 14px;border-bottom:1px solid var(--line)}
-.fille .tablewrap:not(.petit) tr:last-child{border-bottom:0}
-.fille .tablewrap:not(.petit) td{display:block;border:0;padding:3px 0}
-.fille .tablewrap.shows td::before{display:none!important}
-.fille .tablewrap.shows td{padding:0}
-.fille .tablewrap.shows td:nth-child(1){font-weight:600}
-.fille .tablewrap:not(.petit) td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-size:13px;line-height:1.3;color:var(--mute)}
+.tablewrap:not(.petit) table{min-width:0}
+.tablewrap:not(.petit) thead{display:none}
+.tablewrap:not(.petit) tr{display:block;padding:10px 14px;border-bottom:1px solid var(--line)}
+.tablewrap:not(.petit) tr:last-child{border-bottom:0}
+.tablewrap:not(.petit) td{display:block;border:0;padding:3px 0}
+.tablewrap.shows td::before{display:none!important}
+.tablewrap.shows td{padding:0}
+.tablewrap.shows td:nth-child(1){font-weight:600}
+.tablewrap:not(.petit) td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-size:13px;line-height:1.3;color:var(--mute)}
 }
