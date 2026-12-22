@@ -220,8 +220,12 @@ APERCU = False  # apercu.py le passe à True pour montrer la place réservée au
 
 def video_accueil_html():
     if VIDEOS["accueil"]:
-        return (f'<video controls playsinline preload="none" poster="/assets/photos/trophee-900.webp" '
-                f'src="/assets/{VIDEOS["accueil"]}" aria-label="Leni se présente"></video>')
+        # la vidéo dit « fais le test juste en dessous » : le bouton la suit toujours
+        st = os.path.splitext(VIDEOS["accueil"])[0] + ".vtt"
+        piste = f'<track kind="captions" srclang="fr" label="Français" src="/assets/{st}" default>' if os.path.exists(os.path.join("assets", st)) else ""
+        return (f'<div class="video-leni"><video controls playsinline preload="none" poster="/assets/photos/trophee-900.webp" '
+                f'src="/assets/{VIDEOS["accueil"]}" aria-label="Leni se présente">{piste}</video>'
+                f'<a class="btn" href="{APP}/?source=site-accueil-video#scene">Fais le test</a></div>')
     img = ('<img src="/assets/photos/trophee-900.webp" srcset="/assets/photos/trophee-480.webp 480w, /assets/photos/trophee-900.webp 900w" '
            'sizes="(max-width:800px) 100vw, 50vw" alt="Leni avec son trophée et ses médailles" width="900" height="893" loading="lazy">')
     return f'<figure class="place">{img}<figcaption>Aperçu : ta vidéo de présentation ira ici</figcaption></figure>' if APERCU else img
