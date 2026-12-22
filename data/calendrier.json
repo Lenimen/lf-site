@@ -3,6 +3,10 @@
  "source": "calendrier-competitions-naturelles.json (projet LF)",
  "federations": [
   {
+   "id": "npc-natural",
+   "nom": "NPC Natural (NPC / NPC Worldwide / IFBB Pro League Natural)"
+  },
+  {
    "id": "afbbn",
    "nom": "AFBBN (France, membre de Physique Mania)"
   },
@@ -73,6 +77,19 @@
  ],
  "shows": [
   {
+   "id": "npcw-st-leon-03-28",
+   "federation_id": "npc-natural",
+   "nom": "NPC Worldwide Natural Regional – St. Leon",
+   "date_debut": "2027-03-28",
+   "date_fin": "2027-03-28",
+   "ville": "St. Leon",
+   "pays": "Allemagne",
+   "niveau": "Régional amateur (naturel)",
+   "statut_information": "verifie_source_officielle",
+   "source_url": "https://www.ifbbpro.com/2027-npc-worldwide-contest-schedule/",
+   "precision_date": "jour"
+  },
+  {
    "id": "gnbf-dm-2027",
    "federation_id": "gnbf",
    "nom": "GNBF : 2. Deutsche Newcomer Meisterschaft (9/04) + 22. Deutsche Meisterschaft (10-11/04)",
@@ -125,6 +142,32 @@
    "precision_date": "mois (mai 2027, jour non annoncé)"
   },
   {
+   "id": "npcw-oss-05-09",
+   "federation_id": "npc-natural",
+   "nom": "NPC Worldwide Natural Regional – Oss",
+   "date_debut": "2027-05-09",
+   "date_fin": "2027-05-09",
+   "ville": "Oss",
+   "pays": "Pays-Bas",
+   "niveau": "Régional amateur (naturel)",
+   "statut_information": "verifie_source_officielle",
+   "source_url": "https://www.ifbbpro.com/2027-npc-worldwide-contest-schedule/",
+   "precision_date": "jour"
+  },
+  {
+   "id": "npcw-wickrange-05-22",
+   "federation_id": "npc-natural",
+   "nom": "NPC Worldwide Natural Regional – Wickrange",
+   "date_debut": "2027-05-22",
+   "date_fin": "2027-05-22",
+   "ville": "Wickrange",
+   "pays": "Luxembourg",
+   "niveau": "Régional amateur (naturel)",
+   "statut_information": "verifie_source_officielle",
+   "source_url": "https://www.ifbbpro.com/2027-npc-worldwide-contest-schedule/",
+   "precision_date": "jour"
+  },
+  {
    "id": "ncobb-gp-2027",
    "federation_id": "ncobb",
    "nom": "Physique Mania Grand Prix 2027 (NCOBB)",
@@ -149,6 +192,32 @@
    "statut_information": "verifie_source_officielle",
    "source_url": "https://www.instagram.com/p/DgLGj8oCHwo/",
    "precision_date": "jours"
+  },
+  {
+   "id": "npcw-dublin-05-28",
+   "federation_id": "npc-natural",
+   "nom": "NPC Worldwide Natural Regional – Dublin",
+   "date_debut": "2027-05-28",
+   "date_fin": "2027-05-28",
+   "ville": "Dublin",
+   "pays": "Irlande",
+   "niveau": "Régional amateur (naturel)",
+   "statut_information": "verifie_source_officielle",
+   "source_url": "https://www.ifbbpro.com/2027-npc-worldwide-contest-schedule/",
+   "precision_date": "jour"
+  },
+  {
+   "id": "npcw-madrid-05-29",
+   "federation_id": "npc-natural",
+   "nom": "NPC Worldwide Natural Regional – Madrid",
+   "date_debut": "2027-05-29",
+   "date_fin": "2027-05-29",
+   "ville": "Madrid",
+   "pays": "Espagne",
+   "niveau": "Régional amateur (naturel)",
+   "statut_information": "verifie_source_officielle",
+   "source_url": "https://www.ifbbpro.com/2027-npc-worldwide-contest-schedule/",
+   "precision_date": "jour"
   },
   {
    "id": "nbfi-zeus",
@@ -216,6 +285,19 @@
    "precision_date": "jour"
   },
   {
+   "id": "npcw-alicante-06-27",
+   "federation_id": "npc-natural",
+   "nom": "NPC Worldwide Natural Regional – Alicante",
+   "date_debut": "2027-06-27",
+   "date_fin": "2027-06-27",
+   "ville": "Alicante",
+   "pays": "Espagne",
+   "niveau": "Régional amateur (naturel)",
+   "statut_information": "verifie_source_officielle",
+   "source_url": "https://www.ifbbpro.com/2027-npc-worldwide-contest-schedule/",
+   "precision_date": "jour"
+  },
+  {
    "id": "nbfi-excellent",
    "federation_id": "nbfi",
    "nom": "Grand Prix Excellent Natural Body NBFI 2027",
@@ -227,6 +309,45 @@
    "statut_information": "vu_agregateur_non_confirme",
    "source_url": "https://www.zbodyfit.com/en/competition-asoc-calendar/2027/",
    "precision_date": "jours"
+  },
+  {
+   "id": "npcw-sheffield-07-03",
+   "federation_id": "npc-natural",
+   "nom": "NPC Worldwide Natural Regional – Sheffield",
+   "date_debut": "2027-07-03",
+   "date_fin": "2027-07-03",
+   "ville": "Sheffield",
+   "pays": "Royaume-Uni",
+   "niveau": "Régional amateur (naturel)",
+   "statut_information": "verifie_source_officielle",
+   "source_url": "https://www.ifbbpro.com/2027-npc-worldwide-contest-schedule/",
+   "precision_date": "jour"
+  },
+  {
+   "id": "npcw-madrid-07-04",
+   "federation_id": "npc-natural",
+   "nom": "NPC Worldwide Natural Regional – Madrid",
+   "date_debut": "2027-07-04",
+   "date_fin": "2027-07-04",
+   "ville": "Madrid",
+   "pays": "Espagne",
+   "niveau": "Régional amateur (naturel)",
+   "statut_information": "verifie_source_officielle",
+   "source_url": "https://www.ifbbpro.com/2027-npc-worldwide-contest-schedule/",
+   "precision_date": "jour"
+  },
+  {
+   "id": "npcw-bradford-07-17-pq",
+   "federation_id": "npc-natural",
+   "nom": "NPC Worldwide Natural Pro Qualifier – Bradford",
+   "date_debut": "2027-07-17",
+   "date_fin": "2027-07-17",
+   "ville": "Bradford",
+   "pays": "Royaume-Uni",
+   "niveau": "Pro-qualifier (naturel)",
+   "statut_information": "verifie_source_officielle",
+   "source_url": "https://www.ifbbpro.com/2027-npc-worldwide-contest-schedule/",
+   "precision_date": "jour"
   },
   {
    "id": "ainbb-night-2027",
@@ -255,6 +376,19 @@
    "precision_date": "jours"
   },
   {
+   "id": "npcw-st-leon-08-29",
+   "federation_id": "npc-natural",
+   "nom": "NPC Worldwide Natural Regional – St. Leon",
+   "date_debut": "2027-08-29",
+   "date_fin": "2027-08-29",
+   "ville": "St. Leon",
+   "pays": "Allemagne",
+   "niveau": "Régional amateur (naturel)",
+   "statut_information": "verifie_source_officielle",
+   "source_url": "https://www.ifbbpro.com/2027-npc-worldwide-contest-schedule/",
+   "precision_date": "jour"
+  },
+  {
    "id": "wnbf-europe-2027",
    "federation_id": "wnbf-europe",
    "nom": "WNBF European Championships Pro-Am 2027",
@@ -266,6 +400,32 @@
    "statut_information": "verifie_source_officielle",
    "source_url": "https://www.instagram.com/p/DgAp_M2xlsd/",
    "precision_date": "mois (septembre 2027, jour non annoncé)"
+  },
+  {
+   "id": "npcw-limerick-09-05",
+   "federation_id": "npc-natural",
+   "nom": "NPC Worldwide Natural Regional – Limerick",
+   "date_debut": "2027-09-05",
+   "date_fin": "2027-09-05",
+   "ville": "Limerick",
+   "pays": "Irlande",
+   "niveau": "Régional amateur (naturel)",
+   "statut_information": "verifie_source_officielle",
+   "source_url": "https://www.ifbbpro.com/2027-npc-worldwide-contest-schedule/",
+   "precision_date": "jour"
+  },
+  {
+   "id": "npcw-alicante-09-05",
+   "federation_id": "npc-natural",
+   "nom": "NPC Worldwide Natural Regional – Alicante",
+   "date_debut": "2027-09-05",
+   "date_fin": "2027-09-05",
+   "ville": "Alicante",
+   "pays": "Espagne",
+   "niveau": "Régional amateur (naturel)",
+   "statut_information": "verifie_source_officielle",
+   "source_url": "https://www.ifbbpro.com/2027-npc-worldwide-contest-schedule/",
+   "precision_date": "jour"
   },
   {
    "id": "gnbf-int-2027",
@@ -307,6 +467,32 @@
    "precision_date": "jour"
   },
   {
+   "id": "npcw-antwerpen-09-19",
+   "federation_id": "npc-natural",
+   "nom": "NPC Worldwide Natural Regional – Antwerpen",
+   "date_debut": "2027-09-19",
+   "date_fin": "2027-09-19",
+   "ville": "Antwerpen",
+   "pays": "Belgique",
+   "niveau": "Régional amateur (naturel)",
+   "statut_information": "verifie_source_officielle",
+   "source_url": "https://www.ifbbpro.com/2027-npc-worldwide-contest-schedule/",
+   "precision_date": "jour"
+  },
+  {
+   "id": "npcw-alicante-09-19",
+   "federation_id": "npc-natural",
+   "nom": "NPC Worldwide Natural Regional – Alicante",
+   "date_debut": "2027-09-19",
+   "date_fin": "2027-09-19",
+   "ville": "Alicante",
+   "pays": "Espagne",
+   "niveau": "Régional amateur (naturel)",
+   "statut_information": "verifie_source_officielle",
+   "source_url": "https://www.ifbbpro.com/2027-npc-worldwide-contest-schedule/",
+   "precision_date": "jour"
+  },
+  {
    "id": "inba-nl-gp",
    "federation_id": "inba-netherlands",
    "nom": "INBA PNBA Open Grand Prix of the Netherlands 2027",
@@ -330,6 +516,19 @@
    "niveau": "International Pro Qualifier, qualif. Worlds, Pro Show",
    "statut_information": "verifie_source_officielle",
    "source_url": "https://wnbf.fr/en/competitions/heroes-cup-pro-2027",
+   "precision_date": "jours"
+  },
+  {
+   "id": "npcw-cesena-09-25",
+   "federation_id": "npc-natural",
+   "nom": "NPC Worldwide Natural Regional – Cesena",
+   "date_debut": "2027-09-25",
+   "date_fin": "2027-09-26",
+   "ville": "Cesena",
+   "pays": "Italie",
+   "niveau": "Régional amateur (naturel)",
+   "statut_information": "verifie_source_officielle",
+   "source_url": "https://www.ifbbpro.com/2027-npc-worldwide-contest-schedule/",
    "precision_date": "jours"
   },
   {
@@ -357,6 +556,19 @@
    "statut_information": "vu_agregateur_non_confirme",
    "source_url": "https://www.zbodyfit.com/en/competition-asoc-calendar/2027/",
    "precision_date": "jours"
+  },
+  {
+   "id": "npcw-milton-keynes-10-02",
+   "federation_id": "npc-natural",
+   "nom": "NPC Worldwide Natural Regional – Milton Keynes",
+   "date_debut": "2027-10-02",
+   "date_fin": "2027-10-02",
+   "ville": "Milton Keynes",
+   "pays": "Royaume-Uni",
+   "niveau": "Régional amateur (naturel)",
+   "statut_information": "verifie_source_officielle",
+   "source_url": "https://www.ifbbpro.com/2027-npc-worldwide-contest-schedule/",
+   "precision_date": "jour"
   },
   {
    "id": "nbfi-nat",
@@ -424,6 +636,19 @@
    "precision_date": "jours"
   },
   {
+   "id": "npcw-madrid-10-17",
+   "federation_id": "npc-natural",
+   "nom": "NPC Worldwide Natural Regional – Madrid",
+   "date_debut": "2027-10-17",
+   "date_fin": "2027-10-17",
+   "ville": "Madrid",
+   "pays": "Espagne",
+   "niveau": "Régional amateur (naturel)",
+   "statut_information": "verifie_source_officielle",
+   "source_url": "https://www.ifbbpro.com/2027-npc-worldwide-contest-schedule/",
+   "precision_date": "jour"
+  },
+  {
    "id": "ncobb-be-champ-2027",
    "federation_id": "ncobb",
    "nom": "Belgian Championships Amateur/Pro (NCOBB)",
@@ -473,6 +698,32 @@
    "niveau": "Amateur / Pro",
    "statut_information": "verifie_source_officielle",
    "source_url": "https://ncobb.com/calendar/",
+   "precision_date": "jours"
+  },
+  {
+   "id": "npcw-milton-keynes-10-30",
+   "federation_id": "npc-natural",
+   "nom": "NPC Worldwide Natural Regional – Milton Keynes",
+   "date_debut": "2027-10-30",
+   "date_fin": "2027-10-30",
+   "ville": "Milton Keynes",
+   "pays": "Royaume-Uni",
+   "niveau": "Régional amateur (naturel)",
+   "statut_information": "verifie_source_officielle",
+   "source_url": "https://www.ifbbpro.com/2027-npc-worldwide-contest-schedule/",
+   "precision_date": "jour"
+  },
+  {
+   "id": "npcw-madrid-10-30-pq",
+   "federation_id": "npc-natural",
+   "nom": "NPC Worldwide Natural Pro Qualifier – Madrid",
+   "date_debut": "2027-10-30",
+   "date_fin": "2027-10-31",
+   "ville": "Madrid",
+   "pays": "Espagne",
+   "niveau": "Pro-qualifier (naturel)",
+   "statut_information": "verifie_source_officielle",
+   "source_url": "https://www.ifbbpro.com/2027-npc-worldwide-contest-schedule/",
    "precision_date": "jours"
   },
   {

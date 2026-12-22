@@ -136,6 +136,7 @@ PAGES = [
         ],
         "sources": [
             ("AFBBN, site officiel", "https://afbbn.fr/"),
+            ("AFBBN, compte Instagram officiel", "https://www.instagram.com/afbbn_officiel/"),
             ("AFBBN, éthique et lutte antidopage", "https://afbbn.fr/ethique_afbbn_lutte_dopage/"),
             ("Règlement Physique Mania (PDF, en anglais)", "https://www-static.ncobb.com/wp-content/uploads/2026/10/NORMATIVA-PHYSIQUE-MANIA-EN-lowres.pdf"),
         ],
@@ -203,6 +204,7 @@ PAGES = [
         "path": "/federations/npc-natural/",
         "parent": "/federations/",
         "nav": "NPC Natural",
+        "feds": ["npc-natural"],
         "carte": "La route vers la carte pro IFBB en naturel. En Europe, test d'urine ou de sang.",
         "updated": LU, "lu_le": LU,
         "title": "NPC Natural en Europe : règles, tests, accès au Pro Qualifier",
@@ -212,7 +214,8 @@ PAGES = [
         "cta": "Vois quelle fédération te correspond",
         "body": """
 <h2>Y a-t-il des dates 2027 en Europe ?</h2>
-<p>Je n'en ai trouvé aucune publiée pour la Belgique ou la France au 22 décembre 2026. En 2026, un Pro Qualifier naturel était prévu à Marseille en octobre. Je mets le <a href="/competitions-naturelles/">calendrier</a> à jour dès que ça sort.</p>
+<p>Oui. En Belgique, un régional naturel est prévu le 19 septembre 2027 à Anvers. En France, le programme 2027 n'annonce que des régionaux à Toulouse, et ils ne sont pas naturels. Voilà les dates naturelles en Belgique et dans les pays proches, relevées le 22 décembre 2026 :</p>
+{shows}
 <h2>Qui est testé, et comment ?</h2>
 <p>En Europe, il faut toujours une analyse d'urine ou de sang. Le polygraphe peut s'ajouter, jamais la remplacer.</p>
 <div class="tablewrap petit"><table><thead><tr><th>Show</th><th>Europe (NPC Worldwide)</th><th>États-Unis (NPC)</th></tr></thead><tbody>
@@ -224,7 +227,7 @@ PAGES = [
 <p>3 ans pour les anabolisants, les SARM, l'insuline et les peptides. Un traitement hormonal, même prescrit, ne permet pas de concourir en naturel. La première infraction vaut 2 ans de suspension, la deuxième une exclusion à vie.</p>
 <h2>Je peux aller directement sur un Pro Qualifier ?</h2>
 <p>Non, pas si tu vis en Belgique ou en France. Ces deux pays demandent de faire d'abord un régional naturel chez eux. C'est ton pays de résidence qui compte. Une seule exception : si les régionaux de ton pays tombent plus tard dans l'année et que tu en as déjà fait un l'année d'avant.</p>
-<p>Si ton pays n'annonce aucun régional naturel, écris à son représentant NPC Worldwide avant de réserver quoi que ce soit.</p>
+<p>Si ton pays n'annonce aucun régional naturel, comme la France pour l'instant en 2027, écris à son représentant NPC Worldwide avant de réserver quoi que ce soit.</p>
 <h2>Que faut-il pour s'inscrire ?</h2>
 <p>Une adhésion NPC Worldwide, valable pour l'année civile, et avoir 18 ans. Pour une première, regarde la classe True Novice : elle est réservée à ceux qui n'ont jamais concouru en NPC Worldwide.</p>
 <h2>Quelles catégories ?</h2>
@@ -239,9 +242,10 @@ PAGES = [
             ("Quelle différence entre NPC et NPC Worldwide ?",
              "La NPC organise les compétitions aux États-Unis, la NPC Worldwide dans les autres pays. Pour le naturel, elles ont chacune leur règlement. Si tu vis en Belgique ou en France, lis celui de la NPC Worldwide."),
             ("NPC Natural ou WNBF pour une première ?",
-             "La WNBF demande 10 ans sans stéroïdes, et en France chaque athlète passe au polygraphe. La NPC Natural demande 3 ans et teste surtout les premiers. Regarde aussi ce qui existe près de chez toi : en décembre 2026, entre les deux, seule la WNBF avait publié des dates 2027 en Belgique et en France."),
+             "La WNBF demande 10 ans sans stéroïdes, et en France chaque athlète passe au polygraphe. La NPC Natural demande 3 ans et teste surtout les premiers. Regarde aussi ce qui existe près de chez toi : en 2027, la Belgique a une date pour chacune, Bruxelles le 26 juin pour la WNBF et Anvers le 19 septembre pour la NPC Worldwide. En France, seule la WNBF en a annoncé une au 22 décembre 2026."),
         ],
         "sources": [
+            ("NPC Worldwide, programme 2027", "https://www.ifbbpro.com/2027-npc-worldwide-contest-schedule/"),
             ("NPC Worldwide, règlement des compétitions naturelles", "https://www.ifbbpro.com/npc-worldwide/natural-contest-rules/"),
             ("NPC, règlement naturel aux États-Unis", "https://npcnewsonline.com/npc-ifbb-pro-natural-contest-rules/"),
         ],

@@ -24,7 +24,7 @@ PAGES = [
         "nav": "Calendrier 2027",
         "calendar": True,
         "title": "Compétitions de bodybuilding naturel 2027 : Belgique et France",
-        "description": "Calendrier 2027 des compétitions de bodybuilding naturel en Belgique, en France et en Europe proche : WNBF, NCOBB, AFBBN, INBA. Dates confirmées par les fédérations, sources citées.",
+        "description": "Calendrier 2027 des compétitions de bodybuilding naturel en Belgique, en France et en Europe proche : WNBF, NPC, NCOBB, AFBBN, INBA. Dates confirmées par les fédérations, sources citées.",
         "h1": "Compétitions de bodybuilding naturel 2027 : Belgique, France et Europe proche",
         "lead": "Toutes les dates que j'ai pu relever pour 2027, show par show. « Confirmé » veut dire lu sur le site ou le compte officiel de la fédération. Le reste est marqué « à confirmer ».",
         "cta": "Quel show te correspond ? Fais le test",
@@ -43,7 +43,7 @@ PAGES = [
 """,
         "faq": [
             ("Quelles compétitions de bodybuilding naturel en Belgique en 2027 ?",
-             "Dates confirmées au 22 décembre 2026 : Physique Mania Grand Prix (NCOBB) le 23 mai 2027 à Bredene, WNBF Lion Cup le 26 juin 2027 au Wolubilis à Bruxelles, Belgian Championships NCOBB le 23 octobre 2027 à Bredene. Le championnat d'Europe NCOBB 2028 est prévu à Bredene du 30 juin au 2 juillet 2028."),
+             "Dates confirmées au 22 décembre 2026 : Physique Mania Grand Prix (NCOBB) le 23 mai 2027 à Bredene, WNBF Lion Cup le 26 juin 2027 au Wolubilis à Bruxelles, régional naturel NPC Worldwide le 19 septembre 2027 à Anvers, Belgian Championships NCOBB le 23 octobre 2027 à Bredene. Le championnat d'Europe NCOBB 2028 est prévu à Bredene du 30 juin au 2 juillet 2028."),
             ("Quelles compétitions de bodybuilding naturel en France en 2027 ?",
              "À la WNBF, la Heroes Cup Pro les 25 et 26 septembre 2027 à Montargis. À l'AFBBN (calendrier prévisionnel) : Natural Show en mai 2027 (Le Perray-en-Yvelines, lieu à confirmer), Inter Natural Cup de Watten les 26 et 27 juin 2027, Natural Cup de Montady les 16 et 17 octobre 2027. L'INBA Grand Prix de France (1er et 2 octobre 2027) n'est pas encore confirmé par la fédération."),
             ("Quand sort le calendrier WNBF 2027 en Europe ?",
