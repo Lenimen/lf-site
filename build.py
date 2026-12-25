@@ -13,6 +13,7 @@ import re
 import shutil
 
 import pages
+import pages_design
 
 SITE = "https://thelfmethod.com"
 APP = "https://app.thelfmethod.com"
@@ -92,9 +93,6 @@ def layout(page, body, jsonld):
     if path != "/":
         trail.append((page["nav"], path))
     crumbs = [{"@type": "ListItem", "position": i, "name": n, "item": SITE + p} for i, (n, p) in enumerate(trail, 1)]
-    if page.get("parent"):
-        links = " › ".join(f'<a href="{p}">{esc(n)}</a>' for n, p in trail[:-1])
-        body = f'<nav class="ariane" aria-label="Fil d\'Ariane">{links} › <span>{esc(page["nav"])}</span></nav>\n{body}'
     graph = [ORG, PERSON,
              {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "LF Coaching",
               "inLanguage": "fr", "publisher": {"@id": SITE + "/#org"}},
@@ -136,7 +134,7 @@ def layout(page, body, jsonld):
 <header class="top"><a class="brand" href="/"><img src="/assets/logo-creme.png" alt="" width="32" height="32">LF Coaching</a>
 <nav aria-label="Menu">{nav}</nav>
 <a class="btn clair petit-btn" href="{APP}/?source=site-{src}#scene">Fais le test</a></header>
-<main id="contenu"{'' if page.get("pleine") else ' class="texte"'}>
+<main id="contenu"{'' if page.get("pleine") or page.get("design") else ' class="texte"'}>
 {body}
 </main>
 <footer><div>
@@ -150,50 +148,70 @@ def layout(page, body, jsonld):
 """
 
 
-def cta(page, label, anchor="#scene"):
-    src = page["path"].strip("/").replace("/", "-") or "accueil"
-    return (f'<p class="cta"><a class="btn" href="{APP}/?source=site-{src}{anchor}">{esc(label)}</a></p>')
+def semaines(iso):
+    return (dt.date.fromisoformat(iso) - dt.date.today()).days / 7
+
+
+ZONES = {"Belgique": "be", "France": "fr"}
+
+
+def show_html(s, feds):
+    """Un show : la ligne se lit seule, on l'ouvre pour voir la frise de prépa (30 à 16 semaines avant)."""
+    y, m, j = s["date_debut"].split("-")
+    precis = not (s.get("precision_date") or "").lower().startswith(("mois", "approx"))
+    fed = (feds.get(s["federation_id"], {}).get("nom") or s["federation_id"]).split(" (")[0].split(" – ")[0]
+    lieu = ", ".join(dict.fromkeys(x for x in ((s.get("ville") or "").split(" (")[0].replace("Antwerpen", "Anvers"), s["pays"]) if x))
+    t = semaines(s["date_debut"])
+    d = dt.date.fromisoformat(s["date_debut"])
+    if precis:
+        n = {k: d - dt.timedelta(weeks=k) for k in (30, 16)}
+        pas = "".join(f'<li{" class=passe" if x < dt.date.today() else ""} data-j="{x.isoformat()}"><span>{t_}</span><b>{date_fr(x.isoformat())}</b></li>'
+                      for t_, x in (("Début de sèche, au plus tôt", n[30]), ("Au plus tard", n[16]), ("Le show", d)))
+        frise = (f'<p class="compte"><b data-reste>{max(int(t), 0)}</b> semaines avant la scène</p>'
+                 f'<div class="ligne" aria-hidden="true" style="--t:{max(t, 1):.1f}"><i></i></div><ol>{pas}</ol>')
+    else:
+        frise = "<p>La fédération n'a pas encore donné le jour. La frise se calculera dès qu'il sera connu.</p>"
+    lien = (f'<a class="btn clair" href="{esc(s["source_url"])}" rel="nofollow noopener">{"Le site officiel" if confirmed(s) else "La source"}</a>'
+            if s.get("source_url") else "")
+    etat = "" if confirmed(s) else '<em>à confirmer</em>'
+    fin = s.get("date_fin") or s["date_debut"]
+    return (f'<details class="show{" tard" if t < 16 else ""}" data-p="{ZONES.get(s["pays"], "eu")}" data-show="{s["date_debut"]}" data-fin="{fin}">'
+            f'<summary><time datetime="{s["date_debut"] if precis else s["date_debut"][:7]}"><b>{int(j) if precis else "?"}</b>{MOIS[int(m) - 1]}</time>'
+            f'<span><strong>{esc(re.sub(r', .*', '', nom_court(s)) if s['nom'].startswith('NPC') else nom_court(s))}</strong>{esc(lieu)}{etat}</span></summary>'
+            f'<div class="outil"><p class="petite">{esc(s["nom"])}. {esc(fed)}. {esc(show_dates(s))}.{(" " + esc(s["niveau"]) + ".") if s.get("niveau") else ""}</p>{frise}{lien}</div></details>')
+
+
+def mois_html(rows, feds):
+    out, courant = [], ""
+    for s in rows:
+        y, m, _ = s["date_debut"].split("-")
+        if (y, m) != courant:
+            if courant:
+                out.append("</div>")
+            courant = (y, m)
+            out.append(f'<div class="mois"><h3>{MOIS[int(m) - 1].capitalize()} {y}</h3>')
+        out.append(show_html(s, feds))
+    return "\n".join(out) + "</div>"
 
 
 def calendar_html(data):
-    shows = sorted(data["shows"], key=lambda s: s["date_debut"])
+    """Tout le calendrier, mois par mois. Les filtres marchent en CSS, site.js range les mois vides."""
     feds = {f["id"]: f for f in data["federations"]}
-    groups = [("Belgique", ["Belgique"]), ("France", ["France"]),
-              ("Pas loin : Luxembourg, Monaco, Pays-Bas, Allemagne, Royaume-Uni, Irlande, Espagne, Italie",
-               ["Luxembourg", "Monaco", "Pays-Bas", "Allemagne", "Royaume-Uni", "Irlande", "Espagne", "Italie"])]
-    out = []
-    for title, countries in groups:
-        rows = [s for s in shows if s["pays"] in countries]
-        if not rows:
-            continue
-        out.append(f"<h2>{esc(title)}</h2>")
-        out.append(shows_table(rows, feds))
-    return "\n".join(out)
-
-
-def shows_table(rows, feds):
-    out = ['<div class="tablewrap shows"><table><thead><tr><th>Date</th><th>Compétition</th><th>Lieu</th>'
-           '<th>Fédération</th><th>Statut</th></tr></thead><tbody>']
-    for s in rows:
-        f = feds.get(s["federation_id"], {})
-        fname = (f.get("nom") or s["federation_id"]).split(" (")[0].split(" – ")[0]
-        lieu = ", ".join(dict.fromkeys(x for x in [s.get("ville"), s["pays"]] if x))
-        st = ('<span class="ok">confirmé</span>' if confirmed(s)
-              else '<span class="wait">à confirmer</span>')
-        name = esc(s["nom"])
-        if s.get("source_url"):
-            name = f'<a href="{esc(s["source_url"])}" rel="nofollow noopener">{name}</a>'
-        out.append(f"<tr><td>{esc(show_dates(s))}</td><td>{name}<br><small>{esc(s.get('niveau') or '')}</small></td>"
-                   f"<td>{esc(lieu)}</td><td>{esc(fname)}</td><td>{st}</td></tr>")
-    out.append("</tbody></table></div>")
-    return "\n".join(out)
+    rows = sorted((s for s in data["shows"] if (s.get("date_fin") or s["date_debut"]) >= TODAY), key=lambda s: s["date_debut"])
+    tabs = "".join(f'<label><input type="radio" name="pays" value="{v}"{" checked" if v == "pres" else ""}>{t}</label>'
+                   for v, t in (("pres", "Belgique, France"), ("eu", "Autour"), ("tous", "Tous")))
+    return (f'<section class="pas"><div class="cal" data-cal><fieldset class="choix"><legend class="cache">Choisir un pays</legend>'
+            f'<div class="onglets">{tabs}</div></fieldset>'
+            f'<label class="bascule"><input type="checkbox" name="tot"><span></span>Seulement ceux où j\'ai encore le temps de sécher</label>\n'
+            f'{mois_html(rows, feds)}</div></section>')
 
 
 def federation_shows_html(data, ids):
-    """Tableau des shows d'une page fédération, tiré du calendrier (jamais recopié à la main)."""
+    """Les shows d'une page fédération, tirés du calendrier (jamais recopiés à la main)."""
     feds = {f["id"]: f for f in data["federations"]}
-    rows = sorted((s for s in data["shows"] if s["federation_id"] in ids), key=lambda s: s["date_debut"])
-    return shows_table(rows, feds) if rows else ""
+    rows = sorted((s for s in data["shows"] if s["federation_id"] in ids and (s.get("date_fin") or s["date_debut"]) >= TODAY),
+                  key=lambda s: s["date_debut"])
+    return f'<section class="pas"><h2>Les dates</h2><div class="cal" data-cal>{"".join(show_html(s, feds) for s in rows)}</div></section>' if rows else ""
 
 
 def departs_html(data):
@@ -288,23 +306,42 @@ def outil_date_html(data):
 </form>"""
 
 
+def outil_depart_html(data):
+    """Même outil, avec le point de départ : la durée change la date de début."""
+    corps = outil_date_html(data)
+    choisi = re.search(r'<option value="([^"]+)" selected', corps)[1]
+    d = dt.date.fromisoformat(choisi)
+    radios = "".join(f'<label><input type="radio" name="depart" value="{n}"{" checked" if n == 24 else ""}><b>{t}</b><span>{n} semaines</span></label>'
+                     for n, t in ((16, "Déjà assez sec"), (24, "Je sors d'une prise de masse"), (30, "J'ai beaucoup à perdre")))
+    pas = "".join(f'<li><span>{t}</span><b data-n="{n}">{date_fr((d - dt.timedelta(weeks=n)).isoformat())}</b></li>'
+                  for n, t in ((24, "Tu commences ta sèche"), (4, "L'idéal : déjà prêt"), (0, "Le show")))
+    corps = corps.replace('data-outil>', 'data-outil data-depart>\n<fieldset class="departs"><legend>Ton point de départ</legend>' + radios + "</fieldset>")
+    corps = corps.replace('class="ligne"', 'class="ligne une"').replace('style="--t', 'style="--n:24;--t')
+    return re.sub(r"<ol>.*?</ol>", lambda _: f"<ol>{pas}</ol>", corps, flags=re.S)
+
+
+def outil_budget_html():
+    """Les frais fixes en barres, puis ce que la personne connaît. Le coach est compté à part, sans aucun prix de notre part."""
+    fixes = (("Inscription", 100, 185), ("Tan", 80, 150), ("Licence", 50, 100), ("Antidopage", 45, 100))
+    barres = "".join(f'<tr><td>{n}</td><td style="--a:{a};--b:{b}">{a} à {b} €</td></tr>' for n, a, b in fixes)
+    champs = "".join(f'<label><span>{t}</span><span class="euro"><input type="number" inputmode="numeric" min="0" max="99999" step="1" placeholder="0" name="{n}"{" data-coach" if n == "coach" else ""}> €</span></label>'
+                     for n, t in (("route", "Trajet et hôtel"), ("tenue", "Tenue de scène"), ("plus", "2e catégorie, places, autres"),
+                                  ("coach", "Ton coach sur la prépa, si tu en prends un")))
+    mini, maxi = sum(f[1] for f in fixes), sum(f[2] for f in fixes)
+    return f"""<form class="budget" data-budget data-min="{mini}" data-max="{maxi}">
+<p class="somme" role="status"><span data-total>{mini} à {maxi} €</span></p>
+<p class="petite" data-note>Pour monter sur scène, en une catégorie.</p>
+<table class="barres"><thead class="cache"><tr><th>Poste</th><th>Prix indicatif</th></tr></thead><tbody>{barres}</tbody></table>
+<fieldset class="champs"><legend>Ajoute ce que tu connais</legend>{champs}</fieldset>
+</form>"""
+
+
 def prochains_html(data):
-    rows = sorted((s for s in data["shows"] if au_jour(s) and s["pays"] in ("Belgique", "France") and s["date_debut"][:4] == "2027"),
+    """Les shows confirmés au jour près en Belgique et en France, avec leur frise."""
+    feds = {f["id"]: f for f in data["federations"]}
+    rows = sorted((s for s in data["shows"] if au_jour(s) and s["pays"] in ("Belgique", "France") and TODAY <= s["date_debut"] < "2028"),
                   key=lambda s: s["date_debut"])
-    out = []
-    for s in rows:
-        _, m, j = s["date_debut"].split("-")
-        ville = (s.get("ville") or "").split(" (")[0]
-        out.append(f'<li data-fin="{s.get("date_fin") or s["date_debut"]}"><a href="{esc(s["source_url"])}" rel="nofollow noopener">'
-                   f'<time datetime="{s["date_debut"]}"><b>{int(j)}</b>{MOIS[int(m) - 1]}</time>'
-                   f'<span><strong>{esc(s["nom"].split(" (")[0])}</strong>{esc(", ".join(x for x in (ville, s["pays"]) if x))}</span>{ic("fleche")}</a></li>')
-    return '<ul class="shows-liste">' + "".join(out) + "</ul>"
-
-
-def children_html(path):
-    cards = "".join(f'<a class="card" href="{p["path"]}"><strong>{esc(p["nav"])}</strong><span>{esc(p["carte"])}</span></a>'
-                    for p in pages.PAGES if p.get("parent") == path)
-    return f'<div class="cards">{cards}</div>' if cards else ""
+    return '<div class="cal large" data-cal>' + "".join(show_html(s, feds) for s in rows) + "</div>"
 
 
 PILIERS = ["/competitions-naturelles/", "/premiere-competition/", "/federations/"]
@@ -312,10 +349,10 @@ PILIERS = ["/competitions-naturelles/", "/premiere-competition/", "/federations/
 
 def related_html(page):
     """Bas des pages filles : les pages sœurs, puis les pages piliers."""
-    sisters = [p for p in pages.PAGES if p.get("parent") == page["parent"] and p is not page]
-    links = [page["parent"]] + [p["path"] for p in sisters] + [p for p in PILIERS if p != page["parent"]]
-    return ('<h2>À lire aussi</h2><ul class="liens">' + "".join(
-        f'<li><a href="{p}">{esc(by_path(p)["nav"])}</a></li>' for p in links) + "</ul>")
+    links = [page["parent"]] + [p["path"] for p in pages.PAGES if p.get("parent") == page["parent"] and p is not page]
+    links += [p for p in PILIERS if p != page["parent"]]
+    return ('<nav class="pas suite" aria-label="À lire aussi"><h2>Continue</h2><div>' + "".join(
+        f'<a href="{p}">{esc(by_path(p)["nav"])}{ic("fleche")}</a>' for p in links) + "</div></nav>")
 
 
 def typo(body):
@@ -333,11 +370,6 @@ def label_cells(body):
             return re.sub(r"<td>", lambda _: f'<td data-l="{next(it, "")}">', r.group(0))
         return re.sub(r"<tr><td>.*?</tr>", row, m.group(0), flags=re.S)
     return re.sub(r'<div class="tablewrap(?: shows)?"><table>.*?</table>', table, body, flags=re.S)
-
-
-def sources_html(page):
-    items = "".join(f'<li><a href="{esc(u)}" rel="nofollow noopener">{esc(t)}</a></li>' for t, u in page["sources"])
-    return f'<h2>Sources</h2><p>Lues le {date_fr(page["lu_le"])}.</p><ul>{items}</ul>'
 
 
 def events_jsonld(data):
@@ -378,34 +410,81 @@ def article_jsonld(page):
              "dateModified": page.get("updated", TODAY), "image": SITE + "/assets/partage.jpg", "mainEntityOfPage": SITE + page["path"]}]
 
 
+def ariane_html(page):
+    if not page.get("parent"):
+        return ""
+    return (f'<nav class="ariane" aria-label="Fil d\'Ariane"><a href="{page["parent"]}">{esc(by_path(page["parent"])["nav"])}</a>'
+            f' › <span>{esc(page["nav"])}</span></nav>')
+
+
+def tete_html(page):
+    d = page["design"]
+    faits = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in d.get("faits", []))
+    txt = ariane_html(page) + f'<h1>{d["grand"]}</h1><p class="accroche">{d["accroche"]}</p>'
+    if faits:
+        txt += f'<dl class="faits">{faits}</dl>'
+    if d.get("bouton"):
+        txt += f'<a class="btn clair" href="{d["bouton"][0]}">{d["bouton"][1]}</a>'
+    if not d.get("photo"):
+        return f'<header class="tete-page">{txt}</header>'
+    nom, w, h, alt, pos = d["photo"]
+    petit = next(n for n in (480, 640) if os.path.exists(f"assets/photos/{nom}-{n}.webp"))
+    return (f'<section class="plein"><img src="/assets/photos/{nom}-{w}.webp" srcset="/assets/photos/{nom}-{petit}.webp {petit}w, /assets/photos/{nom}-{w}.webp {w}w" '
+            f'sizes="(max-width:800px) 110vw, 60vw" alt="{esc(alt)}" width="{w}" height="{h}" style="object-position:{pos}" fetchpriority="high"><div>{txt}</div></section>')
+
+
+def detail_html(page):
+    """Le texte complet de la page, une question par bloc replié. Rien n'est caché aux moteurs, tout est dans le HTML."""
+    d = page["design"]
+    body = re.sub(r"\{(cta_test|filles|calendar|shows)\}", "", page["body"])
+    if d.get("ouvert"):
+        return f'<section class="pas claire mentions">{body}</section>'
+    avant, *blocs = re.split(r"<h2>(.*?)</h2>", body)
+    pli = "<details><summary><h3>{}</h3></summary><div>{}</div></details>"
+    out = [pli.replace("{}", d.get("avant", "À savoir"), 1).replace("{}", avant, 1)] if avant.strip() else []
+    out += [pli.replace("{}", t, 1).replace("{}", c.strip(), 1) for t, c in zip(blocs[::2], blocs[1::2]) if t not in d.get("retire", [])]
+    out += [f"<details><summary><h3>{esc(q)}</h3></summary><p>{esc(a)}</p></details>" for q, a in page.get("faq", [])]
+    if page.get("sources"):
+        items = "".join(f'<li><a href="{esc(u)}" rel="nofollow noopener">{esc(t)}</a></li>' for t, u in page["sources"])
+        out.append(f'<details><summary><h3>Mes sources</h3></summary><p>{page.get("lu") or f"Lues le {date_fr(page['lu_le'])}."}</p><ul>{items}</ul></details>')
+    return f'<section class="pas claire detail"><h2>Le détail</h2>{"".join(out)}</section>' if out else ""
+
+
+def dessinee(page):
+    d = page["design"]
+    out = [tete_html(page), d.get("corps", ""), detail_html(page)]
+    if not d.get("sans_final"):
+        src = page["path"].strip("/").replace("/", "-")
+        out.append(f'<section class="final"><h2>Et toi, t\'en es où ?</h2><p>3 minutes de questions, et tu sais si tu es prêt.</p>'
+                   f'<a class="btn clair" href="{{app}}/?source=site-{src}#scene">Fais le test gratuit</a></section>')
+    if page.get("parent"):
+        out.append(related_html(page))
+    return "\n".join(x for x in out if x)
+
+
 def build():
     data = json.load(open("data/calendrier.json", encoding="utf-8"))
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
     shutil.copytree("assets", OUT + "/assets")
-    ctx = {"calendar": calendar_html(data), "releve": date_fr(data["genere_le"]),
+    ctx = {"releve": date_fr(data["genere_le"]),
            "n_conf": sum(1 for s in data["shows"] if confirmed(s)), "n_tot": len(data["shows"])}
     for p in pages.PAGES:
-        body = "<article>" if p.get("pleine") else f'<article><h1>{esc(p["h1"])}</h1>\n<p class="lead">{p["lead"]}</p>\n'
-        body += p["body"].format(**ctx, cta_test=cta(p, p.get("cta", "Fais le test gratuit")), app=APP,
-                                 filles=children_html(p["path"]), departs=departs_html(data),
+        body = "<article>" + (dessinee(p) if p.get("design") else p["body"]).format(
+                                 **ctx, app=APP, departs=departs_html(data), calendrier=calendar_html(data),
                                  shows=federation_shows_html(data, p.get("feds", [])),
                                  fleche=ic("fleche"), outil_date=outil_date_html(data), prochains=prochains_html(data),
                                  video_accueil=video_accueil_html(), video_premiere=video_premiere_html(),
-                                 faq=faq_html(p["faq"]) if p.get("faq") else "")
+                                 faq=faq_html(p["faq"]) if p.get("faq") else "",
+                                 outil_posing=pages_design.outil_posing(), outil_budget=outil_budget_html(),
+                                 outil_depart=outil_depart_html(data))
         jl = [] if p.get("hors_menu") else article_jsonld(p)
         if p.get("faq"):
-            if not p.get("pleine"):
-                body += faq_html(p["faq"])
             jl += faq_jsonld(p["faq"])
         if p.get("calendar"):
             jl += events_jsonld(data)
         if p["path"] == "/a-propos/":
             jl = [{"@type": "ProfilePage", "mainEntity": {"@id": SITE + "/#leni"}}]
-        if p.get("sources"):
-            body += sources_html(p)
-        if p.get("parent"):
-            body += related_html(p)
         body = label_cells(body) + "</article>"
         d = OUT + p["path"]
         os.makedirs(d, exist_ok=True)

@@ -8,7 +8,7 @@ ACCUEIL = """
 <section class="hero">
 <div class="hero-txt">
 <h1>Bodybuilding naturel : prépare ta première scène</h1>
-<p>Je suis Leni, athlète naturel en compétition et coach. Ici tu trouves ce que j'aurais voulu avoir avant ma première compète : les dates, les fédérations, les étapes.</p>
+<p>Je suis Leni, athlète naturel en compétition et coach. Les dates, les fédérations, les étapes : tout est là.</p>
 <div class="actions"><a class="btn clair" href="{app}/?source=site-accueil#scene">Fais le test gratuit</a><a class="btn contour" href="/competitions-naturelles/">Voir le calendrier 2027</a></div>
 </div>
 <div class="hero-img"><img src="/assets/photos/scene-wnbf-1000.webp" srcset="/assets/photos/scene-wnbf-640.webp 640w, /assets/photos/scene-wnbf-1000.webp 1000w" sizes="(max-width:800px) 100vw, 50vw" alt="Leni Fauconnier sur la scène de la WNBF, en Men's Physique" width="1000" height="1300" fetchpriority="high"></div>
@@ -40,10 +40,10 @@ ACCUEIL = """
 <section class="bande sans-haut">
 <div class="titre-ligne"><h2>Ta première compète, dans l'ordre</h2><a class="lien" href="/premiere-competition/">Tout le guide {fleche}</a></div>
 <div class="rail" tabindex="0" role="group" aria-label="Les étapes de la première compète">
-<a class="photo" href="/premiere-competition/categories/"><img src="/assets/photos/mp-face-374.webp" alt="" width="374" height="768" loading="lazy"><strong>Ta catégorie</strong><span>Ce qu'on juge, et comment choisir</span></a>
+<a class="photo" href="/premiere-competition/categories/"><img src="/assets/photos/pose-mp-face.webp" class="entier" alt="" width="630" height="1099" loading="lazy"><strong>Ta catégorie</strong><span>Ce qu'on juge, et comment choisir</span></a>
 <a class="photo" href="/federations/"><img src="/assets/photos/podium-222.webp" alt="" width="222" height="365" loading="lazy"><strong>Ta fédération</strong><span>Qui teste, comment, depuis quand</span></a>
 <a class="photo" href="/premiere-competition/combien-de-temps/"><img src="/assets/photos/poulie-480.webp" alt="" width="480" height="597" loading="lazy"><strong>La durée</strong><span>16 à 30 semaines de sèche</span></a>
-<a class="photo" href="/premiere-competition/posing/"><img src="/assets/photos/posing-profil-480.webp" alt="" width="480" height="598" loading="lazy"><strong>Le posing</strong><span>Des mois, pas 8 semaines</span></a>
+<a class="photo" href="/premiere-competition/posing/"><img src="/assets/photos/pose-cp-cote.webp" class="entier" alt="" width="630" height="1099" loading="lazy"><strong>Le posing</strong><span>Des mois, pas 8 semaines</span></a>
 <a class="photo" href="/premiere-competition/budget/"><img src="/assets/photos/medailles-480.webp" alt="" width="480" height="744" loading="lazy"><strong>Le budget</strong><span>275 à 535 € pour monter sur scène</span></a>
 <a class="photo" href="/premiere-competition/jour-j/"><img src="/assets/photos/coulisses-480.webp" alt="" width="480" height="640" loading="lazy"><strong>Le jour J</strong><span>De l'enregistrement aux finales</span></a>
 </div>
@@ -79,7 +79,7 @@ ACCUEIL = """
 
 PREMIERE = """
 <section class="plein">
-<img src="/assets/photos/estrade-1170.webp" srcset="/assets/photos/estrade-640.webp 640w, /assets/photos/estrade-1170.webp 1170w" sizes="(max-width:800px) 130vw, 60vw" alt="Leni en double biceps de face sur une estrade rouge" width="1170" height="1405" fetchpriority="high">
+<img src="/assets/photos/estrade-1170.webp" srcset="/assets/photos/estrade-640.webp 640w, /assets/photos/estrade-1170.webp 1170w" sizes="(max-width:800px) 130vw, 60vw" alt="Leni en double biceps de face sur une estrade rouge" width="1170" height="1405" style="object-position:50% 24%" fetchpriority="high">
 <div>
 <h1>Ta première compète</h1>
 <dl class="faits"><div><dt>Sèche</dt><dd>16 à 30 semaines</dd></div><div><dt>Pour monter sur scène</dt><dd>275 à 535 €</dd></div></dl>
@@ -93,20 +93,21 @@ PREMIERE = """
 <legend class="cache">Touche une catégorie pour changer de tenue</legend>
 <div class="onglets"><label><input type="radio" name="cat" value="mp" checked>Men's Physique</label><label><input type="radio" name="cat" value="cp">Classic</label><label><input type="radio" name="cat" value="bb">Bodybuilding</label></div>
 <div class="scene">
-<img src="/assets/photos/mp-face-374.webp" data-v="mp" alt="Men's Physique, pose de face, une main sur la hanche" width="374" height="766" loading="lazy">
-<img src="/assets/photos/cp-double-biceps-face-403.webp" data-v="cp" alt="Classic Physique, double biceps de face" width="403" height="768" loading="lazy">
-<img src="/assets/photos/bb-double-biceps-face-403.webp" data-v="bb" alt="Bodybuilding, double biceps de face" width="403" height="768" loading="lazy">
+<img src="/assets/photos/pose-mp-face.webp" data-v="mp" alt="Leni en Men's Physique, de face, une main sur la hanche" width="630" height="1099" loading="lazy">
+<img src="/assets/photos/pose-cp-double.webp" data-v="cp" alt="Leni en Classic Physique, double biceps de face" width="630" height="1099" loading="lazy">
+<img src="/assets/photos/pose-bb-double.webp" data-v="bb" alt="Leni en Bodybuilding, double biceps de face" width="630" height="1099" loading="lazy">
 </div>
 <div class="fiche" data-v="mp"><h3>Le haut du corps</h3><p>Épaules larges, taille fine. Short de scène et peu de poses.</p></div>
 <div class="fiche" data-v="cp"><h3>La ligne</h3><p>Proportions et taille fine, tout le corps est jugé. Poses classiques.</p></div>
-<div class="fiche" data-v="bb"><h3>La masse</h3><p>Masse, densité, condition. Poses imposées et routine libre.</p></div>
+<div class="fiche" data-v="bb"><h3>La masse</h3><p>Masse, densité, condition. Le plus de poses imposées.</p></div>
 </fieldset>
 <details><summary>Comment choisir, et les catégories femmes</summary>
 <p>Une catégorie, c'est un type de physique et une façon de le présenter. D'abord ton goût, ensuite ta ligne, puis ton niveau de masse. Le Classic va souvent aux physiques longilignes, avec ou sans vacuum selon la fédération ; le Bodybuilding aux physiques plus compacts.</p>
 <p>Un bas du corps en retard se travaille, il ne choisit pas ta catégorie à ta place. En Men's Physique, le short cache une partie des cuisses, mais tes jambes comptent dans l'équilibre.</p>
-<ul><li><strong>Femmes, à la WNBF</strong>, de la moins à la plus musclée : Bikini, Figure, Fit Body, Women's Bodybuilding.</li>
-<li><strong>Femmes, à la NPC</strong> : Fit Model, Bikini, Wellness (bas du corps plus développé), Figure, Women's Physique, Women's Bodybuilding.</li></ul>
-<p>Attention aux faux amis : le Fit Body de la WNBF est très musclé, le Fit Model de la NPC est la catégorie la moins musclée. Et la WNBF n'a pas de Wellness.</p>
+<ul><li><strong>Femmes, à la WNBF</strong>, de la moins à la plus musclée : Bikini, Figure, Fit Body, Women's Bodybuilding. La WNBF France range le Fit Body avant le Figure : demande-lui.</li>
+<li><strong>Femmes, à la NPC</strong> : Fit Model, Bikini, Wellness (bas du corps plus développé), Figure, Women's Physique, Women's Bodybuilding.</li>
+<li><strong>Femmes, à l'AFBBN</strong> : Bikini, Sport Model, Fitness Model, Figure, Women Physique, Miss Bodybuilding, et le Wellness à part.</li></ul>
+<p>Attention aux noms : le Fit Model de la NPC et le Fitness Model de l'AFBBN sont deux catégories différentes. Et la WNBF n'a pas de Wellness.</p>
 <p>Il existe aussi des classes junior, masters, débutants : elles te mettent face à des athlètes comparables. Les noms changent un peu d'une fédération à l'autre : lis toujours le règlement de la tienne.</p>
 <a class="lien" href="/premiere-competition/categories/">Les catégories en détail {fleche}</a></details>
 </section>
@@ -152,41 +153,30 @@ PREMIERE = """
 <ul><li><strong>La construction.</strong> Tu prends du muscle, avec un programme, un carnet de séance et une alimentation suivie. Si tu veux concourir, tu es sérieux toute l'année.</li>
 <li><strong>La sèche.</strong> 16 à 30 semaines selon ton point de départ, avec des pauses de diète et des phases où on remonte les calories si besoin.</li>
 <li><strong>Les dernières semaines.</strong> Idéalement tu es prêt en avance : tu remontes un peu les calories, tu évacues la fatigue.</li>
-<li><strong>Le jour J.</strong> Enregistrement avec la pesée ou la mesure, tan, préjugements (les comparaisons), puis finales : la routine et la remise des prix. Le test antidopage se fait avant, pendant ou après, selon la fédération.</li>
+<li><strong>Le jour J.</strong> Enregistrement avec la pesée ou la mesure, tan, préjugements (les comparaisons), puis finales : ton passage seul et la remise des prix. Le test antidopage se fait avant, pendant ou après, selon la fédération.</li>
 <li><strong>L'après.</strong> Tu remontes les calories avec un plan. Récupérer prend souvent plusieurs mois.</li></ul>
 <p>La faim et la fatigue font partie d'une fin de sèche. Mais une prépa s'adapte à ton emploi du temps, pas l'inverse. Le plan précis (calories, cardio, dernière semaine), c'est du cas par cas.</p>
 <p>Les horaires changent d'un show à l'autre : lis le programme envoyé par l'organisateur et arrive tôt. Le polygraphe, lui, se passe souvent les jours d'avant : à la WNBF France, il se fait avant le show et reste valable 6 semaines.</p>
 <a class="lien" href="/premiere-competition/jour-j/">Le jour J en détail {fleche}</a></details>
 </section>
 
-<section class="plein bas" id="posing">
-<img src="/assets/photos/posing-profil-900.webp" srcset="/assets/photos/posing-profil-480.webp 480w, /assets/photos/posing-profil-900.webp 900w" sizes="(max-width:800px) 130vw, 60vw" alt="Leni en side chest, de profil sur fond noir" width="900" height="1121" loading="lazy">
+<section class="plein bas pied" id="posing">
+<img src="/assets/photos/pose-cp-cote.webp" alt="Leni en side chest, poings joints, des pieds à la tête" width="630" height="1099" loading="lazy">
 <div>
 <h2>Sur scène, on juge ce que tu montres</h2>
 <p>Ton posing : 10 minutes après chaque séance, dès aujourd'hui.</p>
+<a class="btn clair" href="/premiere-competition/posing/">M'entraîner avec toi</a>
 <details><summary>Quoi travailler</summary>
-<p>Le posing demande des mois : poses imposées, transitions, routine libre, tenir les poses sous la fatigue. Commence aujourd'hui, pas à 8 semaines du show. Filme-toi, fais-toi corriger.</p>
+<p>Le posing demande des mois : poses imposées, transitions, tenir les poses sous la fatigue. En Classic et en Bodybuilding, la WNBF et la NPC ajoutent une routine de 60 secondes. L'AFBBN, non. Commence aujourd'hui, pas à 8 semaines du show. Filme-toi, fais-toi corriger.</p>
 <a class="lien" href="/premiere-competition/posing/">Quoi travailler, et quand {fleche}</a></details>
 </div>
 </section>
 
 <section class="pas" id="budget">
 <h2>Ton budget</h2>
-<fieldset class="choix budget">
-<legend class="cache">Ce que tu comptes</legend>
-<div class="onglets"><label><input type="radio" name="bud" value="scene" checked>Juste la scène</label><label><input type="radio" name="bud" value="tout">Tout compris</label></div>
-<p class="fiche somme" data-v="scene">275 à 535 €</p>
-<p class="fiche somme" data-v="tout">600 à 1 000 €</p>
-<table class="barres"><thead class="cache"><tr><th>Poste</th><th>Prix indicatif</th></tr></thead><tbody>
-<tr><td>Inscription</td><td style="--a:100;--b:185">100 à 185 €</td></tr>
-<tr><td>Tan</td><td style="--a:80;--b:150">80 à 150 €</td></tr>
-<tr><td>Licence</td><td style="--a:50;--b:100">50 à 100 €</td></tr>
-<tr><td>Antidopage</td><td style="--a:45;--b:100">45 à 100 €</td></tr>
-</tbody></table>
-<p class="fiche plus" data-v="tout">Plus le trajet, l'hôtel, la tenue et une 2e catégorie.</p>
-</fieldset>
+{outil_budget}
 <details><summary>Ce qu'on oublie de compter</summary>
-<p>Pour monter sur scène, prends 400 € comme repère. L'inscription se paie par catégorie. Avec une 2e catégorie, le trajet, l'hôtel et la tenue de scène, compte plutôt 600 à 1 000 € par show.</p>
+<p>Pour monter sur scène, prends 400 € comme repère. L'inscription se paie par catégorie. Avec une 2e catégorie, le trajet, l'hôtel et la tenue de scène, compte plutôt 600 à 1 000 € par show. Un coach, c'est à part : ça se compte sur toute la prépa, pas sur un show.</p>
 <a class="lien" href="/premiere-competition/budget/">Le budget en détail {fleche}</a></details>
 </section>
 {video_premiere}

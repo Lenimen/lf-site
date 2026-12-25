@@ -63,12 +63,12 @@ PAGES = [
         "lead": "Catégories, fédérations, tests, posing, durée d'une prépa : au début on n'y comprend rien, et c'est normal. Voilà l'ordre dans lequel je m'y prendrais.",
         "pleine": True,
         "faq": [
-            ("Combien de temps faut-il pour préparer une première compétition de bodybuilding naturel ?",
-             "Compte 16 à 30 semaines de sèche au naturel, selon ton point de départ. Avant ça, il faut une phase de construction sérieuse, et le posing se travaille pendant des mois."),
-            ("Combien coûte une compétition de bodybuilding ?",
-             "Entre 275 et 535 € pour monter sur scène : licence (50 à 100 €), inscription (100 à 185 € par catégorie), test antidopage (45 à 100 €) et tan (80 à 150 €). Avec le trajet, l'hôtel et la tenue, compte plutôt 600 à 1 000 € par show."),
-            ("Quelle catégorie choisir pour une première compète ?",
-             "D'abord celle que tu as envie de présenter, ensuite celle qui va à ta ligne, puis à ton niveau de masse. Cherche aussi une classe débutants ou junior."),
+            ("Je peux faire deux catégories le même jour ?",
+             "Souvent oui, si tu rentres dans les critères des deux. Par exemple Classic Physique et Bodybuilding. Tu paies une inscription en plus, et tu travailles deux séries de poses. Pour une première, une seule suffit largement."),
+            ("Je peux travailler ou étudier pendant ma prépa ?",
+             "Oui, la plupart des athlètes naturels le font. Regarde quand même tes grosses périodes, comme les examens ou un déménagement, avant de choisir ta date."),
+            ("Je peux y aller seul ?",
+             "Oui, mais c'est plus confortable à deux : quelqu'un gère le sac, les horaires et le téléphone. S'il vient en coulisses, il lui faut souvent un pass payant."),
             ("Faut-il un coach pour sa première compétition ?",
              "Ce n'est pas obligatoire, mais une première prépa demande de décider vite sur les calories, la fatigue, le posing et la dernière semaine. Un regard extérieur évite beaucoup d'erreurs. Choisis quelqu'un qui connaît les fédérations naturelles testées."),
         ],
@@ -173,8 +173,6 @@ PAGES = [
 <li>La possibilité de faire revoir ton objectif par moi, en DM.</li>
 </ul>
 <p>C'est gratuit et ça prend trois minutes. Pour voir ton résultat, tu me laisses ton prénom et un moyen de te répondre : Instagram, WhatsApp ou e-mail. Tes réponses sur les produits dopants restent sur ton téléphone.</p>
-<p><a class="btn" href="{app}/?source=site-test#scene">Faire le test</a></p>
-<p class="note">Pour comprendre la suite, tu peux aussi lire <a href="/premiere-competition/">ta première compète</a> et <a href="/accompagnement/">ce que comprend l'accompagnement</a>.</p>
 """,
         "faq": [
             ("Comment savoir si je suis prêt à faire ma première compétition de bodybuilding ?",
@@ -223,8 +221,8 @@ PAGES = [
 <li>Tu prends des produits dopants : je coache uniquement au naturel.</li>
 <li>Tu cherches un plan identique pour tout le monde ou une promesse de résultat sans m'avoir montré ton physique.</li>
 </ul>
-<p>Tu as moins de 18 ans ? C'est possible, avec la validation d'un parent.</p>
 <h2>Ma façon de travailler</h2>
+<p>Tu as moins de 18 ans ? C'est possible, avec la validation d'un parent.</p>
 <p>Je t'explique le pourquoi de chaque décision. Le niveau de sacrifice se discute, dans les limites de ta santé. Pas de fausse urgence : si ce n'est pas le bon moment, je te dis ce qu'il faut faire d'abord.</p>
 <p>Le prix, je le donne en appel, une fois que je sais ce dont tu as besoin.</p>
 <h2>Par où commencer</h2>
@@ -251,7 +249,6 @@ PAGES = [
         "h1": "Leni Fauconnier, athlète naturel et coach",
         "lead": "J'ai 21 ans, je concours en naturel et j'accompagne des pratiquants qui veulent progresser ou monter sur scène, en Belgique, en France et ailleurs.",
         "body": """
-<figure class="portrait"><img src="/assets/leni-profil.jpg" alt="Leni Fauconnier sur scène" width="480" loading="lazy"></figure>
 <h2>Mon parcours en compétition</h2>
 <ul>
 <li>4e en Junior Bodybuilding, WNBF Belgium 2024.</li>
@@ -264,7 +261,6 @@ PAGES = [
 <ul><li>EREPS niveau 4.</li><li>NASM.</li></ul>
 <h2>Comment je coache</h2>
 <p>Programme et diète adaptés à ton emploi du temps et à ton matériel, bilans vidéo, corrections d'exécution, posing, et une app pour tout suivre. Je t'explique le pourquoi de chaque décision. On commence par un appel pour voir si ça colle.</p>
-<p><a class="btn" href="{app}/?source=site-a-propos">Ouvrir l'app et réserver un appel</a></p>
 <p>Instagram : <a href="https://www.instagram.com/leni_fit_/">@leni_fit_</a></p>
 """,
     },
@@ -305,3 +301,7 @@ from pages_vitrine import CORPS as _CORPS  # noqa: E402
 for _p in PAGES:
     if _p["path"] in _CORPS:
         _p["body"] = _CORPS[_p["path"]]
+
+from pages_design import applique as _applique  # noqa: E402
+
+_applique(PAGES)

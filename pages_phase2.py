@@ -86,7 +86,7 @@ PAGES = [
         "parent": "/federations/",
         "nav": "AFBBN",
         "carte": "La France, avec Physique Mania. Les amateurs sont contrôlés en cas de doute.",
-        "updated": LU, "lu_le": LU,
+        "updated": LU, "lu_le": LU, "lu": "Lues entre le 22 et le 25 décembre 2026.",
         "feds": ["afbbn"],
         "title": "AFBBN : compétitions 2027, règlement et contrôle antidopage",
         "description": "L'AFBBN, fédération française de culturisme naturel : dates 2027 (Le Perray, Watten, Montady), adhésion, catégories, façon de contrôler le dopage et accès à Physique Mania.",
@@ -110,7 +110,7 @@ PAGES = [
 <h2>Quelles catégories ?</h2>
 <ul>
 <li><strong>Hommes</strong> : Bodybuilding, Men Athletic (un poids maximum selon ta taille), Classic, Men Physique, Men Fitness Model.</li>
-<li><strong>Femmes</strong> : Women Physique, Figure, Fitness Model, Sport Model, Bikini, Wellness.</li>
+<li><strong>Femmes</strong>, de la moins à la plus musclée : Bikini, Sport Model, Fitness Model, Figure, Women Physique, Miss Bodybuilding. Et le Wellness, à part, avec un bas du corps plus développé.</li>
 <li><strong>Classes</strong> : First Time, Novice, Junior (moins de 25 ans), Senior, Master (40 ans et plus), Open.</li>
 </ul>
 <p>La classe First Time existe pour une première. Prends-la, tu seras face à des gens qui débutent comme toi.</p>
@@ -122,6 +122,7 @@ PAGES = [
 <tr><td>Men Physique</td><td>25</td><td>20</td><td>35</td><td>20</td></tr>
 </tbody></table></div>
 <p>En Classic, il y a 12 poses, vacuum compris. En Men Physique, les cuisses ne sont pas évaluées.</p>
+<p>Pas de routine en solo dans les fiches 2026 du Bodybuilding et du Classic : quarts de tour, poses imposées, puis le posedown tous ensemble.</p>
 <h2>Où ça mène ?</h2>
 <p>Le top 5 de chaque catégorie peut être sélectionné pour l'international avec Physique Mania. En 2027, l'Europe est à Valence en juin et le Mondial à Venise fin octobre.</p>
 {cta_test}
@@ -135,6 +136,9 @@ PAGES = [
              "Le contrôle surtout. La WNBF France fait passer le polygraphe à tous les athlètes et demande 10 ans sans stéroïdes. L'AFBBN contrôle les amateurs en cas de doute, et son règlement ne donne pas de délai."),
         ],
         "sources": [
+            ("AFBBN, guide des catégories", "https://afbbn.fr/guide-categories-afbbn/"),
+            ("AFBBN, fiche Bodybuilding hommes 2026 (PDF)", "https://afbbn.fr/wp-content/uploads/2025/12/BODY-homme-2026.pdf"),
+            ("AFBBN, fiche Classic Physique 2026 (PDF)", "https://afbbn.fr/wp-content/uploads/2025/12/CLASSIC-PHYSIQUE-2026.pdf"),
             ("AFBBN, site officiel", "https://afbbn.fr/"),
             ("AFBBN, compte Instagram officiel", "https://www.instagram.com/afbbn_officiel/"),
             ("AFBBN, éthique et lutte antidopage", "https://afbbn.fr/ethique_afbbn_lutte_dopage/"),
@@ -214,7 +218,7 @@ PAGES = [
         "cta": "Vois quelle fédération te correspond",
         "body": """
 <h2>Y a-t-il des dates 2027 en Europe ?</h2>
-<p>Oui. En Belgique, un régional naturel est prévu le 19 septembre 2027 à Anvers. En France, le programme 2027 n'annonce que des régionaux à Toulouse, et ils ne sont pas naturels. Voilà les dates naturelles en Belgique et dans les pays proches, relevées le 22 décembre 2026 :</p>
+<p>Oui. En Belgique, un régional naturel est prévu le 19 septembre 2027 à Anvers. En France, le programme 2027 n'annonce que des régionaux à Toulouse, et ils ne sont pas naturels. Les dates naturelles en Belgique et dans les pays proches, relevées le 22 décembre 2026, sont plus haut.</p>
 {shows}
 <h2>Qui est testé, et comment ?</h2>
 <p>En Europe, il faut toujours une analyse d'urine ou de sang. Le polygraphe peut s'ajouter, jamais la remplacer.</p>
@@ -264,7 +268,7 @@ PAGES = [
         "cta": "Vois quelle fédération te correspond",
         "body": """
 <h2>Quelles sont les dates 2027 près de chez nous ?</h2>
-<p>Voilà celles que j'ai repérées. Elles viennent d'un calendrier tiers et la fédération ne les a pas encore confirmées. Ne réserve ni hôtel ni train là-dessus.</p>
+<p>Les dates plus haut viennent d'un calendrier tiers et la fédération ne les a pas encore confirmées. Ne réserve ni hôtel ni train là-dessus.</p>
 {shows}
 <p>Je n'ai trouvé aucune date INBA en Belgique. Pour 2028, la fédération allemande GNBF annonce le Mondial INBA / PNBA à Kamen, du 16 au 18 juin.</p>
 <h2>Qui est testé, et comment ?</h2>
@@ -305,7 +309,7 @@ PAGES = [
         "parent": "/premiere-competition/",
         "nav": "Les catégories",
         "carte": "Men's Physique, Classic, Bodybuilding : ce qu'on juge et comment choisir.",
-        "updated": LU, "lu_le": LU,
+        "updated": LU, "lu_le": LU, "lu": "Lues entre le 22 et le 25 décembre 2026.",
         "title": "Quelle catégorie choisir en bodybuilding naturel ?",
         "description": "Les catégories du bodybuilding naturel expliquées : tenue, poses, ce que les juges regardent, différences entre WNBF, NPC, AFBBN et NCOBB, et comment choisir pour une première.",
         "h1": "Quelle catégorie choisir pour ta première compète",
@@ -314,11 +318,6 @@ PAGES = [
         "body": """
 <h2>Quelles différences entre les catégories hommes ?</h2>
 <p>La masse demandée, la tenue et les poses. Voilà les trois catégories avec les critères de la WNBF.</p>
-<div class="poses trois">
-<figure><img src="/assets/posing/mp-face.jpg" alt="Men's Physique, pose de face, une main sur la hanche" width="480" height="853" loading="lazy"><figcaption>Men's Physique</figcaption></figure>
-<figure><img src="/assets/posing/cp-double-biceps-face.jpg" alt="Classic Physique, double biceps de face avec une main ouverte" width="480" height="853" loading="lazy"><figcaption>Classic Physique</figcaption></figure>
-<figure><img src="/assets/posing/bb-double-biceps-face.jpg" alt="Bodybuilding, double biceps de face symétrique" width="480" height="853" loading="lazy"><figcaption>Bodybuilding</figcaption></figure>
-</div>
 <div class="tablewrap"><table><thead><tr><th></th><th>Men's Physique</th><th>Classic Physique</th><th>Bodybuilding</th></tr></thead><tbody>
 <tr><td><strong>On cherche</strong></td><td>Un V marqué, une taille fine, un physique athlétique et équilibré</td><td>Les lignes et les proportions, avec du muscle et une taille fine</td><td>Le plus de muscle, de densité et de condition, sans point faible</td></tr>
 <tr><td><strong>Tenue</strong></td><td>Short de scène</td><td>Slip noir plus couvrant</td><td>Slip échancré uni</td></tr>
@@ -342,8 +341,9 @@ PAGES = [
 </ul>
 <p>Attention aux noms : le Fit Body de la WNBF est très musclé, le Fit Model de la NPC est la catégorie la moins musclée. Et la WNBF n'a pas de Wellness.</p>
 <h2>Les règles changent d'une fédération à l'autre ?</h2>
-<p>Oui, et ça peut te coûter cher en points. Trois exemples :</p>
+<p>Oui, et ça peut te coûter cher en points. Quatre exemples :</p>
 <ul>
+<li>La routine de 60 secondes existe en Classic et en Bodybuilding à la WNBF et à la NPC. Pas à l'AFBBN en 2026.</li>
 <li>En Men's Physique, les poses de bodybuilding sont interdites à la WNBF. La NCOBB, elle, en impose 5 dans sa version « Muscular ».</li>
 <li>Le vacuum est au choix en Classic à la WNBF. À l'AFBBN, il fait partie des poses demandées.</li>
 <li>L'AFBBN a une catégorie Men Athletic, avec un poids maximum selon ta taille.</li>
@@ -367,6 +367,9 @@ PAGES = [
              "Ça dépend de la fédération. À la WNBF, il est au choix. À l'AFBBN, il fait partie des 12 poses du règlement 2026."),
         ],
         "sources": [
+            ("AFBBN, guide des catégories", "https://afbbn.fr/guide-categories-afbbn/"),
+            ("WNBF Australia, critères du Figure (en anglais)", "https://wnbfaustralia.com/divisions/figure"),
+            ("NPC, catégorie Fit Model (en anglais)", "https://npcnewsonline.com/fit-model/"),
             ("WNBF Australia, critères et poses par catégorie", "https://wnbfaustralia.com/divisions/mens-physique"),
             ("WNBF France, catégories", "https://wnbf.fr/en/categories"),
             ("AFBBN, site officiel", "https://afbbn.fr/"),
@@ -555,7 +558,7 @@ PAGES = [
         "parent": "/premiere-competition/",
         "nav": "Le posing",
         "carte": "Les poses de chaque catégorie en photo, et comment t'entraîner chaque jour.",
-        "updated": LU, "lu_le": LU,
+        "updated": LU, "lu_le": LU, "lu": "Lues entre le 22 et le 25 décembre 2026.",
         "title": "Posing en bodybuilding naturel : les poses par catégorie",
         "description": "Le posing pour une première compétition : poses imposées en Men's Physique, Classic Physique et Bodybuilding avec photos, quand commencer et comment s'entraîner 10 minutes par jour.",
         "h1": "Le posing : quoi travailler et quand commencer",
@@ -573,33 +576,25 @@ PAGES = [
 <p>Plus le show approche, plus tu en fais.</p>
 <h2>Quelles poses en Men's Physique ?</h2>
 <p>4 quarts de tour, une main sur la hanche, puis une courte présentation seul. À la WNBF, aucune pose de bodybuilding.</p>
-<div class="poses trois">
-<figure><img src="/assets/posing/mp-face.jpg" alt="Men's Physique, pose de face" width="480" height="853" loading="lazy"><figcaption>Face</figcaption></figure>
-<figure><img src="/assets/posing/mp-profil-1.jpg" alt="Men's Physique, pose de profil" width="480" height="853" loading="lazy"><figcaption>Profil, des deux côtés</figcaption></figure>
-<figure><img src="/assets/posing/mp-dos.jpg" alt="Men's Physique, pose de dos" width="480" height="853" loading="lazy"><figcaption>Dos</figcaption></figure>
-</div>
 <p>L'erreur la plus fréquente : te contracter comme en bodybuilding. Ça doit avoir l'air facile.</p>
 <h2>Quelles poses en Classic Physique ?</h2>
 <p>À la WNBF : 4 quarts de tour, 5 poses imposées, puis 2 poses au choix. Les imposées sont le double biceps de face, le side chest poings joints, le side triceps, le double biceps de dos et abdos-cuisses.</p>
-<div class="poses trois">
-<figure><img src="/assets/posing/cp-double-biceps-face.jpg" alt="Classic Physique, double biceps de face, une main ouverte" width="480" height="853" loading="lazy"><figcaption>Double biceps, une main ouverte</figcaption></figure>
-<figure><img src="/assets/posing/cp-biceps-cage.jpg" alt="Classic Physique, side chest poings joints" width="480" height="853" loading="lazy"><figcaption>Side chest, poings joints</figcaption></figure>
-<figure><img src="/assets/posing/cp-vacuum.jpg" alt="Classic Physique, vacuum mains derrière la tête" width="480" height="853" loading="lazy"><figcaption>Vacuum, au choix à la WNBF</figcaption></figure>
-</div>
 <p>L'erreur la plus fréquente : faire les versions du bodybuilding. En Classic, les bras ne sont pas symétriques et la taille reste visible.</p>
 <h2>Quelles poses en Bodybuilding ?</h2>
 <p>À la WNBF : 4 quarts de tour, puis 9 poses imposées, dans cet ordre.</p>
 <ol>
 <li>Double biceps de face</li><li>Front lat spread</li><li>Side chest</li><li>Side triceps</li><li>Double biceps de dos</li><li>Back lat spread</li><li>Abdos et cuisses</li><li>Most muscular, mains sur les hanches</li><li>Most muscular, version crab</li>
 </ol>
-<div class="poses trois">
-<figure><img src="/assets/posing/bb-front-lat-spread.jpg" alt="Bodybuilding, front lat spread" width="480" height="853" loading="lazy"><figcaption>Front lat spread</figcaption></figure>
-<figure><img src="/assets/posing/bb-side-chest.jpg" alt="Bodybuilding, side chest" width="480" height="853" loading="lazy"><figcaption>Side chest</figcaption></figure>
-<figure><img src="/assets/posing/bb-double-biceps-dos.jpg" alt="Bodybuilding, double biceps de dos" width="480" height="853" loading="lazy"><figcaption>Double biceps de dos</figcaption></figure>
-</div>
 <p>L'erreur la plus fréquente : oublier les jambes. Elles se jugent sur chaque pose, alors contracte depuis les pieds.</p>
 <h2>Et la routine libre ?</h2>
-<p>En Classic et en Bodybuilding, tu as 60 secondes en musique à la WNBF. Choisis des poses qui montrent tes points forts, et évite celles qui montrent le reste. Envoie ta musique dans les délais de l'organisateur.</p>
+<p>Ça dépend de ta fédération, pas seulement de ta catégorie :</p>
+<ul>
+<li><strong>WNBF</strong> : 60 secondes en musique, en Classic et en Bodybuilding. Elle ne compte pas dans ton classement.</li>
+<li><strong>NPC</strong> : 60 secondes au plus, en Classic et en Bodybuilding, pendant les finales. Parfois seulement pour les premiers.</li>
+<li><strong>AFBBN</strong> : pas de routine en solo en 2026. Tu fais tes poses, puis le posedown.</li>
+<li><strong>NCOBB</strong> : la page du Grand Prix annonce une musique de routine, sans les détails pour l'instant.</li>
+</ul>
+<p>En Men's Physique, il n'y en a pas. Si tu as une routine, choisis des poses qui montrent tes points forts, et évite celles qui montrent le reste. Envoie ta musique dans les délais de l'organisateur.</p>
 <h2>Où trouver toutes les poses ?</h2>
 <p>Dans l'app, le guide posing est gratuit : chaque pose de ta catégorie en photo, comment la placer et l'erreur à éviter. Avant ton show, compare toujours avec le règlement de ta fédération, parce que les poses changent.</p>
 {cta_test}
@@ -613,6 +608,11 @@ PAGES = [
              "Oui, directement ou non. À l'AFBBN, il vaut 20 % de la note en Classic et en Men Physique en 2026. À la WNBF, la présentation fait partie des critères en Men's Physique et en Classic."),
         ],
         "sources": [
+            ("NPC, règles du Bodybuilding (en anglais)", "https://npcnewsonline.com/official-bodybuilding-rules/"),
+            ("NPC, règles du Classic Physique (en anglais)", "https://npcnewsonline.com/classic-physique/"),
+            ("AFBBN, fiche Bodybuilding hommes 2026 (PDF)", "https://afbbn.fr/wp-content/uploads/2025/12/BODY-homme-2026.pdf"),
+            ("AFBBN, fiche Classic Physique 2026 (PDF)", "https://afbbn.fr/wp-content/uploads/2025/12/CLASSIC-PHYSIQUE-2026.pdf"),
+            ("NCOBB, Grand Prix 2027", "https://www.ncobb.com/grand-prix/"),
             ("WNBF Australia, poses du Men's Physique", "https://wnbfaustralia.com/divisions/mens-physique"),
             ("WNBF Australia, poses du Classic Physique", "https://wnbfaustralia.com/divisions/classic-physique"),
             ("WNBF Australia, poses du Bodybuilding", "https://wnbfaustralia.com/divisions/bodybuilding"),
