@@ -47,7 +47,7 @@ def main(sortie, chemins):
     css += (".barre{position:sticky;top:0;z-index:9;background:#EBE3D0;border-bottom:1px solid #C9BFA6;padding:10px 16px;"
             "display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:15px}"
             ".barre select{font:inherit;padding:8px;max-width:100%;color:#192E33;background:#F5EFE0;border:1px solid #C9BFA6;border-radius:6px}"
-            "[id]{scroll-margin-top:90px}")
+            + ("" if chemins else "[id]{scroll-margin-top:90px}"))
     corps = "\n".join(section(p) for p in choisies)
     images = {i: data(i) for i in sorted(set(re.findall(r'data-i="([^"]+)"', corps)))}
     choix = "".join(f'<option value="{cle(p["path"])}">{build.esc(p["nav"])}</option>' for p in choisies)

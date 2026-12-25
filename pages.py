@@ -55,7 +55,7 @@ PAGES = [
     {
         "path": "/premiere-competition/",
         "menu": "Première compète", "icone": "podium",
-        "updated": "2026-12-22",
+        "updated": "2026-12-25",
         "nav": "Première compète",
         "title": "Ta première compétition de bodybuilding naturel : le guide",
         "description": "Préparer sa première compétition de bodybuilding en naturel : choisir sa catégorie et sa fédération, durée de prépa, posing, budget réel (275 à 535 €), déroulé du jour J.",

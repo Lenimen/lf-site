@@ -273,12 +273,15 @@ def outil_date_html(data):
         for s in pays[p]) + "</optgroup>" for p in ordre)
     d = dt.date.fromisoformat(choisi["date_debut"])
     j = {n: date_fr((d - dt.timedelta(weeks=n)).isoformat()) for n in (30, 16)}
+    total = max((d - dt.date.today()).days / 7, 1)
     return f"""<form class="outil" data-outil>
 <label for="show">Ton show</label>
 <select id="show" name="show">{opts}</select>
+<p class="compte"><b data-reste>{int(total)}</b> semaines avant la scène</p>
+<div class="ligne" aria-hidden="true" style="--t:{total:.1f}"><i></i></div>
 <ol>
-<li><span>Au plus tôt, 30 semaines avant</span><b data-n="30">{j[30]}</b></li>
-<li><span>Au plus tard, 16 semaines avant</span><b data-n="16">{j[16]}</b></li>
+<li><span>Début de sèche, au plus tôt</span><b data-n="30">{j[30]}</b></li>
+<li><span>Au plus tard</span><b data-n="16">{j[16]}</b></li>
 <li><span>Le show</span><b data-n="0">{date_fr(choisi["date_debut"])}</b></li>
 </ol>
 <p data-avis role="status">Repère général : la bonne durée dépend de ton point de départ.</p>
