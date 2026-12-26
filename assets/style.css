@@ -188,6 +188,14 @@ footer{padding-bottom:120px}
 .scene::after,.defile .pose-vue::after{content:"";position:absolute;z-index:1;left:50%;bottom:0;translate:-50% 0;width:min(86%,400px);height:76px;border-radius:6px 6px 0 0;background:linear-gradient(#d9cfb6,#d9cfb6 8px,#b9ae94 8px,#8f866f)}
 .scene img{position:absolute;left:0;top:0;width:100%;height:calc(100% - 72px);object-fit:contain;object-position:50% 100%;opacity:0;transform:translateX(24px);transition:opacity .35s,transform .5s}
 .corps:has([value=mp]:checked) [data-v=mp],.corps:has([value=cp]:checked) [data-v=cp],.corps:has([value=bb]:checked) [data-v=bb]{opacity:1;transform:none}
+/* avant de choisir : les 3 physiques côte à côte, qu'on peut toucher ; ensuite, un seul */
+.trio:not(:has(:checked)) .debut{display:block}
+.trio .scene img{transform-origin:50% 100%}
+.trio:not(:has(:checked)) .scene img{opacity:1;transform:translateX(var(--x,0)) scale(var(--z,.5))}
+.trio:not(:has(:checked)) .scene img[data-v=mp]{--x:-31%}.trio:not(:has(:checked)) .scene img[data-v=bb]{--x:31%}
+.trio:not(:has(:checked)) .scene::after{width:94%;max-width:none}
+.touches{position:absolute;z-index:2;inset:0;display:none;grid-template-columns:repeat(3,1fr);font-size:0}.touches label{cursor:pointer}
+.trio:not(:has(:checked)) .touches{display:grid}
 .corps .fiche{padding-top:26px}.corps h3{font-size:30px;margin-bottom:6px}.corps .fiche p{font-size:19px;margin:0}
 
 .tests{grid-template-columns:repeat(3,1fr);gap:0 32px;margin:28px 0 0}
@@ -236,7 +244,7 @@ footer{padding-bottom:120px}
 .plein h1{font-size:clamp(46px,14.500vw,62px);margin-bottom:18px}
 .plein .btn{width:100%}.plein .faits{gap:10px 28px;margin-bottom:20px}.plein .faits dd{font-size:21px}
 .corps{display:block}
-.corps .scene{height:min(56svh,500px);margin:16px 0 0}
+.trio{--z:.62}.corps .scene{height:min(56svh,500px);margin:16px 0 0}
 .scene::after{height:44px}.scene img{height:calc(100% - 40px)}
 .corps .fiche{padding-top:20px;min-height:126px}
 .onglets label{padding:0 8px;font-size:15px}

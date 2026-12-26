@@ -12,6 +12,22 @@ def onglets(nom, choix):
         for i, (v, t) in enumerate(choix)) + "</div>"
 
 
+def trio(suite, debut):
+    """Les 3 catégories hommes : les 3 physiques côte à côte, puis celui qu'on touche (l'onglet ou la photo) seul sur l'estrade."""
+    radios = "".join(f'<label><input type="radio" name="cat" id="cat-{v}" value="{v}">{t}</label>' for v, t in CATS)
+    photos = "".join(corps_image(img, f"Leni en {n}", f' data-v="{v}"') for v, img, n in
+                     [("mp", "mp-face", "Men's Physique, de face"), ("cp", "cp-double", "Classic Physique, double biceps de face"),
+                      ("bb", "bb-double", "Bodybuilding, double biceps de face")])
+    touches = "".join(f'<label for="cat-{v}">{t}</label>' for v, t in CATS)
+    return f"""<fieldset class="choix corps trio">
+<legend class="cache">Touche une catégorie</legend>
+<div class="onglets">{radios}</div>
+<div class="scene">{photos}<div class="touches" aria-hidden="true">{touches}</div></div>
+<div class="fiche debut"><h3>Laquelle te donne envie ?</h3><p>{debut}</p></div>
+{suite}
+</fieldset>"""
+
+
 def cases(cle, titre, items):
     """Une liste à cocher, gardée sur le téléphone de la personne."""
     return (f'<fieldset class="cases" data-cases="{cle}"><legend>{titre} <span data-fait></span></legend>'
@@ -156,15 +172,11 @@ DESIGN = {
     "/premiere-competition/categories/": {
         "grand": "Ta catégorie",
         "accroche": "Commence par celle qui te donne envie.",
-        "corps": """<section class="pas sombre colle"><fieldset class="choix corps">
-<legend class="cache">Touche une catégorie</legend>
-""" + onglets("cat", CATS) + """
-<div class="scene">""" + corps_image("mp-face", "Leni en Men's Physique, de face", ' data-v="mp"') + corps_image("cp-double", "Leni en Classic Physique, double biceps de face", ' data-v="cp"') + corps_image("bb-double", "Leni en Bodybuilding, double biceps de face", ' data-v="bb"') + """</div>
-<div class="fiche" data-v="mp"><h3>Un V, une taille fine</h3><ul class="points"><li>Short de scène</li><li>4 quarts de tour</li><li>Pas de routine</li></ul></div>
+        "corps": """<section class="pas sombre colle">""" + trio("""<div class="fiche" data-v="mp"><h3>Un V, une taille fine</h3><ul class="points"><li>Short de scène</li><li>4 quarts de tour</li><li>Pas de routine</li></ul></div>
 <div class="fiche" data-v="cp"><h3>La ligne</h3><ul class="points"><li>Slip noir couvrant</li><li>5 poses imposées, 2 au choix</li><li>Routine de 60 s</li></ul></div>
 <div class="fiche" data-v="bb"><h3>La masse</h3><ul class="points"><li>Slip échancré uni</li><li>9 poses imposées</li><li>Routine de 60 s</li></ul></div>
-<p class="petite">Règles de la WNBF. Elles changent ailleurs.</p>
-</fieldset></section>
+<p class="petite">Règles de la WNBF. Elles changent ailleurs.</p>""",
+            "Touche un physique, tu vois ce qu'on y juge.") + """</section>
 <section class="pas" id="femmes"><h2>Chez les femmes</h2>
 <p class="tete">De la moins à la plus musclée. Les noms changent d'une fédération à l'autre.</p>
 <fieldset class="choix"><legend class="cache">Choisir une fédération</legend>

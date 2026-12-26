@@ -3,6 +3,8 @@
 # Mêmes règles que pages.py : façon de parler de Leni, pas d'accolade littérale, le comment reste dans le coaching.
 # Champs en plus : {fleche} (icône), {outil_date} (calcul du début de sèche), {video_accueil}, {video_premiere} (voir VIDEOS dans build.py).
 
+from pages_design import trio
+
 ACCUEIL = """
 <section class="hero">
 <div class="hero-txt">
@@ -51,6 +53,10 @@ ACCUEIL = """
 </section>
 """
 
+TRIO = trio("""<div class="fiche" data-v="mp"><h3>Le haut du corps</h3><p>Épaules larges, taille fine. Short de scène et peu de poses.</p></div>
+<div class="fiche" data-v="cp"><h3>La ligne</h3><p>Proportions et taille fine, tout le corps est jugé. Poses classiques.</p></div>
+<div class="fiche" data-v="bb"><h3>La masse</h3><p>Masse, densité, condition. Le plus de poses imposées.</p></div>""", "Touche un physique, tu vois ce qu'on y juge.")
+
 PREMIERE = """
 <section class="plein">
 <img src="/assets/photos/estrade-1170.webp" class="debout" srcset="/assets/photos/estrade-640.webp 640w, /assets/photos/estrade-1170.webp 1170w" sizes="(max-width:800px) 130vw, 60vw" alt="Leni en double biceps de face sur une estrade rouge" width="1170" height="1405" style="object-position:50% 24%" fetchpriority="high">
@@ -63,18 +69,7 @@ PREMIERE = """
 
 <section class="pas sombre" id="categorie">
 <h2>Ta catégorie</h2>
-<fieldset class="choix corps">
-<legend class="cache">Touche une catégorie pour changer de tenue</legend>
-<div class="onglets"><label><input type="radio" name="cat" value="mp" checked>Men's Physique</label><label><input type="radio" name="cat" value="cp">Classic</label><label><input type="radio" name="cat" value="bb">Bodybuilding</label></div>
-<div class="scene">
-<img src="/assets/photos/pose-mp-face.webp" data-v="mp" alt="Leni en Men's Physique, de face, une main sur la hanche" width="630" height="1099" loading="lazy">
-<img src="/assets/photos/pose-cp-double.webp" data-v="cp" alt="Leni en Classic Physique, double biceps de face" width="630" height="1099" loading="lazy">
-<img src="/assets/photos/pose-bb-double.webp" data-v="bb" alt="Leni en Bodybuilding, double biceps de face" width="630" height="1099" loading="lazy">
-</div>
-<div class="fiche" data-v="mp"><h3>Le haut du corps</h3><p>Épaules larges, taille fine. Short de scène et peu de poses.</p></div>
-<div class="fiche" data-v="cp"><h3>La ligne</h3><p>Proportions et taille fine, tout le corps est jugé. Poses classiques.</p></div>
-<div class="fiche" data-v="bb"><h3>La masse</h3><p>Masse, densité, condition. Le plus de poses imposées.</p></div>
-</fieldset>
+@@TRIO@@
 <details><summary>Comment choisir, et les catégories femmes</summary>
 <p>Une catégorie, c'est un type de physique et une façon de le présenter. D'abord ton goût, ensuite ta ligne, puis ton niveau de masse. Le Classic va souvent aux physiques longilignes, avec ou sans vacuum selon la fédération ; le Bodybuilding aux physiques plus compacts.</p>
 <p>Un bas du corps en retard se travaille, il ne choisit pas ta catégorie à ta place. En Men's Physique, le short cache une partie des cuisses, mais tes jambes comptent dans l'équilibre.</p>
@@ -171,4 +166,4 @@ PREMIERE = """
 </section>
 """
 
-CORPS = {"/": ACCUEIL, "/premiere-competition/": PREMIERE}
+CORPS = {"/": ACCUEIL, "/premiere-competition/": PREMIERE.replace("@@TRIO@@", TRIO)}
