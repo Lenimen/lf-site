@@ -10,11 +10,15 @@ du posing était écrasée (tous les navigateurs, après un changement de mise e
   - que chaque bouton reçoit bien le doigt,
   - que rien ne sort de l'écran en largeur,
   - qu'aucune photo en pied n'est affichée écrasée.
+  - qu'aucune photo n'est étirée : boîte aux proportions différentes du fichier, sans object-fit. Les photos d'un onglet
+    fermé ou d'un bloc replié sont jugées sur leurs règles (ajout du 26/12/2026 : des photos de dos 720×854 dans une
+    boîte 3:4, vues par Leni dans un onglet que le contrôle n'ouvrait pas).
 Il passe deux fois : la page comme elle arrive, puis tous les blocs dépliés et le dernier onglet de chaque groupe.
 
     python3 build.py && python3 controle/ecran.py                  le site construit (_site), toutes les pages
     python3 controle/ecran.py --apercu sortie.html                 le fichier d'aperçu que Leni ouvre
     python3 controle/ecran.py --pages / /a-propos/ --tailles 440x841
+                                                                   (une page inconnue arrête tout, code 2 : pas de « bon » sur une page jamais affichée)
     python3 controle/ecran.py --captures dossier                   garde une image de chaque défaut vu dans Safari
     python3 controle/ecran.py --compare                            en plus : mêmes blocs mesurés dans Chrome et dans Safari
 
@@ -248,7 +252,8 @@ def accepte(cle, ligne):
     return any(c == cle and re.search(expr, ligne) for c, expr, _raison in ACCEPTES)
 
 
-LIBELLES = {"couverts": "TEXTE CACHÉ", "boutonsCaches": "BOUTON CACHÉ", "photos": "PHOTO ÉCRASÉE", "hors": "TEXTE HORS ÉCRAN", "debords": "DÉBORDE"}
+LIBELLES = {"couverts": "TEXTE CACHÉ", "boutonsCaches": "BOUTON CACHÉ", "photos": "PHOTO ÉCRASÉE", "etirees": "PHOTO ÉTIRÉE",
+            "hors": "TEXTE HORS ÉCRAN", "debords": "DÉBORDE"}
 
 
 def rapport(moteur_nom, vus, tailles, etats, noms):
@@ -271,6 +276,8 @@ def rapport(moteur_nom, vus, tailles, etats, noms):
                         ligne = "« %s » (%s) : le doigt tombe sur %s, à %d px du haut" % (d["texte"].replace("\n", " "), d["bouton"], d["par"], d["y"])
                     elif cle == "photos":
                         ligne = "%s (%s) affichée à %d px de haut, à %d px du haut" % (d["photo"], d["dans"], d["hauteur"], d["y"])
+                    elif cle == "etirees":
+                        ligne = "%s (%s), %s : fichier %s (largeur sur hauteur %s), boîte %s, sans object-fit" % (d["photo"], d["dans"], d["ou"], d["fichier"], d["vrai"], d["boite"])
                     elif cle == "hors":
                         ligne = "« %s » (%s) va jusqu'à %d px, à %d px du haut" % (d["texte"], d["dans"], d["bord"], d["y"])
                     else:
@@ -351,7 +358,13 @@ def main():
     try:
         if a.apercu:
             fichier = os.path.abspath(a.apercu)
-            noms = a.pages or pages_de_l_apercu(fichier)
+            dedans = pages_de_l_apercu(fichier)
+            # Une page se demande par son chemin (/a-propos/) ou par sa clé dans l'aperçu (p-a-propos).
+            noms = [("p" + n.rstrip("/").replace("/", "-")) if n.startswith("/") else n for n in a.pages] if a.pages else dedans
+            absentes = [n for n in noms if n not in dedans]
+            if absentes:
+                print("ÉCRAN : PAGE(S) ABSENTE(S) DE L'APERÇU, RIEN N'EST VALIDÉ : %s\n    pages de ce fichier : %s" % (" ".join(absentes), " ".join(dedans)))
+                return 2
             cibles = [{"nom": n, "url": "file://" + fichier, "ancre": "#" + n} for n in noms]
         else:
             if not os.path.isdir(SITE):
@@ -361,7 +374,12 @@ def main():
             serveur = subprocess.Popen([sys.executable, "-m", "http.server", str(port), "--bind", "127.0.0.1", "--directory", SITE],
                                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             time.sleep(0.8)
-            noms = a.pages or pages_du_site()
+            dedans = pages_du_site()
+            noms = a.pages or dedans
+            absentes = [n for n in noms if n not in dedans]
+            if absentes:
+                print("ÉCRAN : PAGE(S) ABSENTE(S) DU SITE CONSTRUIT, RIEN N'EST VALIDÉ : %s\n    pages du site : %s" % (" ".join(absentes), " ".join(dedans)))
+                return 2
             cibles = [{"nom": n, "url": "http://127.0.0.1:%d%s" % (port, n)} for n in noms]
         script = os.path.join(ICI, "dans-la-page.js")
         total, faits = 0, []

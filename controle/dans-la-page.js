@@ -175,9 +175,43 @@
           const r = e.getBoundingClientRect();
           if (r.width && r.right > VW + 1 && !glisseX(e) && debords.length < 6) debords.push(nom(e) + ' jusqu\'à ' + Math.round(r.right));
         }
+      // Une photo étirée : sa boîte n'a pas les proportions du fichier et rien ne la recadre (object-fit resté à « fill »).
+      // Née le 26/12/2026 : les photos de dos d'un élève, 720×854 dans une boîte 3:4, vues par Leni dans un onglet que ce contrôle n'ouvrait pas.
+      // Une photo cachée (autre onglet, bloc replié) n'a pas de boîte : elle est jugée sur ses règles, aspect-ratio ou largeur et hauteur fixées.
+      const etirees = [];
+      const vraieTaille = async im => {
+        if (im.complete && im.naturalWidth) return [im.naturalWidth, im.naturalHeight];
+        const src = im.currentSrc || im.src;
+        if (!src) return null;
+        const t = new Image();
+        t.src = src;
+        try { await t.decode(); } catch (e) { return null; }
+        return t.naturalWidth ? [t.naturalWidth, t.naturalHeight] : null;
+      };
+      for (const im of photos) {
+        const s = getComputedStyle(im), src = im.currentSrc || im.src || '';
+        if (s.objectFit !== 'fill' || /\.svg(\?|$)|^data:image\/svg/.test(src)) continue; // un SVG garde seul ses proportions
+        const n = await vraieTaille(im);
+        if (!n || Math.min(n[0], n[1]) < 100) continue;
+        const vrai = n[0] / n[1], r = im.getBoundingClientRect(), px = v => parseFloat(v) || 0;
+        let boite = 0, ou = '';
+        if (r.width >= 40 && r.height >= 40 && !invisible(im)) {
+          boite = (r.width - px(s.paddingLeft) - px(s.paddingRight) - px(s.borderLeftWidth) - px(s.borderRightWidth)) /
+                  (r.height - px(s.paddingTop) - px(s.paddingBottom) - px(s.borderTopWidth) - px(s.borderBottomWidth));
+          ou = 'affichée';
+        } else {
+          const m = /^([\d.]+)\s*\/\s*([\d.]+)$/.exec(s.aspectRatio || '');
+          if (/px$/.test(s.width) && /px$/.test(s.height) && px(s.height)) boite = px(s.width) / px(s.height);
+          else if (m && parseFloat(m[2])) boite = parseFloat(m[1]) / parseFloat(m[2]);
+          ou = 'cachée (autre onglet ou bloc replié)';
+        }
+        if (boite && Math.abs(boite / vrai - 1) > 0.03)
+          etirees.push({photo: (im.getAttribute('data-i') || im.getAttribute('src') || '').split('/').pop().slice(0, 60), dans: nom(im.parentElement),
+            fichier: n[0] + 'x' + n[1], vrai: vrai.toFixed(3), boite: boite.toFixed(3), ou});
+      }
       scrollTo({top: 0, behavior: 'instant'});
       window.__lf = JSON.stringify({hauteur: d.scrollHeight, largeur: d.scrollWidth, ecran: VW + 'x' + VH, textes: releve.size, points: nPoints, boutons: nBoutons,
-        couverts, boutonsCaches: [...defBoutons.values()], photos: [...defPhotos.values()], hors: [...hors.values()], debords});
+        couverts, boutonsCaches: [...defBoutons.values()], photos: [...defPhotos.values()], etirees, hors: [...hors.values()], debords});
     } catch (e) {
       window.__lf = JSON.stringify({erreur: String(e && e.stack || e)});
     }

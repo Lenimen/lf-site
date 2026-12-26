@@ -6,6 +6,7 @@ calendrier-competitions-naturelles.json du projet LF). Les textes sont dans page
 Lancer : python3 build.py   (aucune dépendance)
 """
 import datetime as dt
+import hashlib
 import html
 import json
 import os
@@ -21,6 +22,20 @@ OUT = "_site"
 BING = "99DC41A1844B9AD6A98A8C8E7C26E045"  # code public de Bing Webmaster, à garder pour rester vérifié
 INDEXNOW = "0e0616f093dcbc138729956df0c03b57"  # clé publique : prouve à Bing que le site est à nous (voir controle.py)
 TODAY = dt.date.today().isoformat()
+
+
+_EMPREINTES = {}
+
+
+def empreinte(fichier):
+    """Huit signes tirés du contenu du fichier, collés à son adresse dans les pages.
+    Un navigateur garde la feuille de style 10 minutes (réglage de GitHub Pages). Sans ces signes, une page mise à jour
+    pouvait s'afficher avec l'ancienne feuille : des photos sans leur cadre, larges de 900 points sur un téléphone.
+    L'adresse change dès que le fichier change, donc la nouvelle page charge toujours sa feuille. Rien à tenir à la main."""
+    if fichier not in _EMPREINTES:
+        _EMPREINTES[fichier] = hashlib.sha256(open(fichier, "rb").read()).hexdigest()[:8]
+    return _EMPREINTES[fichier]
+
 
 ICONES = {  # icônes au trait, même famille que l'app
     "date": '<rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',
@@ -134,7 +149,7 @@ def layout(page, body, jsonld):
 {bing}<link rel="icon" href="/assets/icon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/outfit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v={empreinte('assets/style.css')}">
 <script type="application/ld+json">{ld}</script>
 <script src="/assets/mesure.js" defer></script>
 </head>

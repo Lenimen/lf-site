@@ -81,7 +81,8 @@ def avant():
     for p in pages.PAGES:
         html = open(build.OUT + p["path"] + "index.html", encoding="utf-8").read()
         for lien in re.findall(r'(?:href|src)="(/[^"#]*)', html):
-            if not os.path.exists(build.OUT + lien + ("index.html" if lien.endswith("/") else "")):
+            fichier = lien.split("?")[0]  # « ?v=… » est l'empreinte de la feuille de style, pas un autre fichier
+            if not os.path.exists(build.OUT + fichier + ("index.html" if fichier.endswith("/") else "")):
                 manquants.append(p["path"] + " -> " + lien)
     note(not manquants, f"liens internes des {len(pages.PAGES)} pages : {manquants or 'tous bons'}")
     mails()

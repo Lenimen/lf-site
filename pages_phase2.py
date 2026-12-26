@@ -14,7 +14,7 @@ PAGES = [
         "parent": "/federations/",
         "nav": "WNBF",
         "carte": "Polygraphe et urine, 10 ans sans stéroïdes, un affilié par pays.",
-        "updated": "2026-12-26", "lu_le": LU, "lu": "Lues entre le 22 et le 26 décembre 2026.",
+        "updated": "2026-12-27", "lu_le": LU, "lu": "Lues entre le 22 et le 26 décembre 2026.",
         "feds": ["wnbf", "wnbf-belgium", "wnbf-france", "wnbf-netherlands", "wnbf-uk", "wnbf-ireland", "wnbf-europe"],
         "title": "WNBF en Belgique et en France : licence, tests, dates 2027",
         "description": "Concourir à la WNBF : licence, inscription, polygraphe, test d'urine, catégories, carte pro et dates 2027 (Lion Cup à Bruxelles, Heroes Cup à Montargis).",
@@ -32,14 +32,7 @@ PAGES = [
 <li><strong>En Belgique</strong> : contrôles par urine, par polygraphe ou les deux, le jour du show et en dehors, avec l'ONAD de Bruxelles et le laboratoire de Gand, accrédité par l'Agence mondiale antidopage. Tous les athlètes paient une participation aux frais, mais le site ne dit pas si tout le monde est testé.</li>
 </ul>
 <h2>Depuis combien de temps faut-il être sans produit ?</h2>
-<p>10 ans pour les stéroïdes, la testostérone, l'hormone de croissance et les peptides. Les autres délais publiés par la WNBF France :</p>
-<div class="tablewrap petit"><table><thead><tr><th>Produit</th><th>Délai</th></tr></thead><tbody>
-<tr><td>Stéroïdes, testostérone, hormone de croissance, peptides</td><td>10 ans</td></tr>
-<tr><td>SARM, SERM</td><td>5 ans</td></tr>
-<tr><td>Prohormones, DHEA, clenbutérol</td><td>2 ans</td></tr>
-<tr><td>GLP-1 sans ordonnance</td><td>1 an (dès le 1er janvier 2027)</td></tr>
-<tr><td>Diurétiques sur ordonnance</td><td>3 mois</td></tr>
-</tbody></table></div>
+<p>10 ans sans stéroïdes. Pour tout autre produit, lis le règlement antidopage en entier : celui de la <a href="https://wnbf.fr/en/anti-dopage" rel="nofollow noopener">WNBF France</a> ou de la <a href="https://wnbf.be/" rel="nofollow noopener">WNBF Belgium</a>, selon ton pays.</p>
 <p>Si tu prends un médicament, écris à ta fédération avant de t'inscrire. Ne devine pas.</p>
 <h2>Combien ça coûte ?</h2>
 <div class="tablewrap petit"><table><thead><tr><th>Poste</th><th>Lion Cup (Belgique)</th><th>Heroes Cup (France)</th></tr></thead><tbody>

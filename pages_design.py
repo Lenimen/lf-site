@@ -50,6 +50,16 @@ POSES = {"mp": [("Face", "mp-face"), ("Profil", "mp-profil"), ("Dos", "mp-dos"),
 CATS = [("mp", "Men's Physique"), ("cp", "Classic"), ("bb", "Bodybuilding")]
 
 
+def vue(nom, alt, legende, w=900, h=1200, petit=480):
+    """Une photo du parcours (page Qui je suis) : vignette 3:4 et sa légende dessous."""
+    return (f'<figure><img src="/assets/photos/{nom}-{w}.webp" srcset="/assets/photos/{nom}-{petit}.webp {petit}w, /assets/photos/{nom}-{w}.webp {w}w" '
+            f'sizes="(max-width:800px) 45vw, 290px" alt="{alt}" width="{w}" height="{h}" loading="lazy"><figcaption>{legende}</figcaption></figure>')
+
+
+def vues(*photos):
+    return '<div class="vues">' + "".join(vue(*p) for p in photos) + "</div>"
+
+
 def corps_image(nom, alt, extra=""):
     return f'<img src="/assets/photos/pose-{nom}.webp"{extra} alt="{alt}" width="630" height="1099" loading="lazy">'
 
@@ -260,12 +270,28 @@ DESIGN = {
         "photo": ("trophee", 900, 893, "Leni avec son trophée et ses médailles", "50% 20%"),
         "bouton": ("{app}/?source=site-a-propos#appel", "Réserver un appel"),
         # Le parcours : seulement les faits donnés par Leni le 23/12/2026 (contenu/histoire-leni/REPONSES-LENI-2026-12-23.md), rien sur sa santé.
+        # Photos de débuts et shows vus de près : donnés par Leni le 26/12/2026 (ses mots et les dates des photos, rien d'ajouté).
+        # Fichiers de départ et recadrages : dossier partagé, acquisition/site-thelfmethod/2026-12-26-photos-debuts-leni/.
         "corps": """<section class="pas sombre"><h2>D'où je viens</h2>
 <ol class="etapes dates">
-<li><b>16 ans</b>La salle, dès que j'ai pu y aller seul. J'y ai pris goût.</li>
-<li><b>2023</b>Une compète de powerlifting. 4e en moins de 74 kg.</li>
-<li><b>2024</b>Ma première prépa : 6 mois, 15 kilos perdus, sans rien connaître au bodybuilding. 4e en junior à la WNBF Belgium.</li>
-<li><b>2025</b>La Cornetto Cup, où je viens pour performer. Deux premières places.</li>
+<li><b>16 ans</b>La salle, dès que j'ai pu y aller seul. J'y ai pris goût.""" + vues(
+            ("debuts-2021", "Leni à 16 ans, torse nu sur un chemin pavé, en août 2021", "Août 2021")) + """</li>
+<li><b>17 ans</b>""" + vues(
+            ("debuts-2022-salle", "Leni à 17 ans à la salle, en débardeur noir, en mars 2022", "Mars 2022, à la salle"),
+            ("debuts-2022-plage", "Leni à 17 ans, torse nu sur la plage, en août 2022", "Août 2022")) + """</li>
+<li><b>2023</b>Une compète de powerlifting. 4e en moins de 74 kg.""" + vues(
+            # Photo du photographe KURO X CORP (17/09/2023) : sa signature reste dans l'image et son nom s'écrit dessous.
+            ("debuts-2023-power", "Leni à 18 ans au soulevé de terre, en compétition de powerlifting, le 17 septembre 2023",
+             "Soulevé de terre, en septembre. Photo : KURO X CORP")) + """<span class="puis">Le 4 octobre, mon premier vrai posing.</span>""" + vues(
+            ("debuts-2023-face", "Leni à 18 ans en double biceps de face, son premier posing, le 4 octobre 2023", "Double biceps de face"),
+            ("debuts-2023-cote", "Leni à 18 ans en side chest, le 4 octobre 2023", "Side chest")) + """</li>
+<li><b>2024</b>Ma première prépa : 6 mois, 15 kilos perdus, sans rien connaître au bodybuilding. 4e en junior à la WNBF Belgium.""" + vues(
+            ("scene-wnbf", "Leni sur la scène de la WNBF Belgium en 2024, en Men's Physique", "Sur scène, à la WNBF Belgium", 1000, 1300, 640)) + """</li>
+<li><b>2025</b>La Cornetto Cup, où je viens pour performer. Deux premières places.""" + vues(
+            # Deux images petites du 10 mai 2025 (une de la vidéo de l'overall, une prise depuis le public) : cadrées sur lui, agrandies, rien de redessiné.
+            ("scene-cornetto-2025", "Leni à 20 ans en pose sur la scène de la Cornetto Cup, le 10 mai 2025", "Sur scène, à la Cornetto Cup"),
+            ("scene-cornetto-2025-medaille", "Leni à 20 ans sur la scène de la Cornetto Cup, souriant, une médaille autour du cou",
+             "La médaille au cou")) + """</li>
 <li><b>Aujourd'hui</b>J'ai arrêté la kiné pour coacher. Je prépare ma saison 2027, et mes élèves leur première scène.</li>
 </ol></section>
 <section class="pas"><h2>Sur scène</h2><ul class="places">
@@ -273,7 +299,16 @@ DESIGN = {
 <li><b>1er</b><span>New Face, Men's Physique<small>Cornetto Cup 2025, BIFBB</small></span></li>
 <li><b>3e</b><span>Men's Physique Open<small>Cornetto Cup 2025, BIFBB</small></span></li>
 <li><b>4e</b><span>Junior Bodybuilding<small>WNBF Belgium 2024</small></span></li></ul>
-<p>Formé EREPS niveau 4 et NASM. La saison 2027 est en préparation, et je suis pas mal de shows de près, parfois en backstage.</p></section>""",
+<p>Formé EREPS niveau 4 et NASM. La saison 2027 est en préparation.</p>
+<h3>Les shows que j'ai vus de près</h3>
+<p>Parfois en backstage.</p>
+<ul class="vus">
+<li>WNBF Belgium</li>
+<li>NPC Benelux, à Anvers</li>
+<li>BIFBB : la Cornetto Cup et le championnat de Belgique 2026</li>
+<li>IFBB Pro League : le pro show de Lille</li>
+<li>Les compétitions de la FIBO, à Cologne</li>
+</ul></section>""",
         "retire": ["Mon parcours en compétition", "Ma formation"],
     },
     "/mentions-legales/": {"grand": "Mentions légales", "accroche": "Qui est derrière ce site, et ce qui se passe avec tes données.",
