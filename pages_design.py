@@ -170,6 +170,25 @@ def apercu_app():
 </div></div>"""
 
 
+# Offre scène 2027 (formule A validée par Leni les 16 et 24/11/2026, oui pour l'écrire sur le site le 27/12/2026, sans le prix du coaching).
+# Règle du 03/12/2026 : tout texte qui en parle dit que l'accompagnement est payant, que le remboursement est pour ses élèves
+# et que le prix se donne en appel. « Je rembourse » ne s'écrit jamais seul. Jamais « 16 semaines » : le suivi va par blocs de 6 mois.
+# Source : /mnt/project-files/acquisition/offre-scene-2027/ (malentendu du 03/12, avenant). La phrase reprend celle de la page du test.
+# Les conditions sont celles de l'avenant v3 (« Go l'avenant » de Leni, 30/11/2026), toutes ensemble : si l'avenant change, cette liste change.
+# Une condition du contrat absente d'ici serait une offre publique incomplète : ne pas en retirer pour raccourcir.
+SCENE_2027 = """<section class="pas sombre" id="scene-2027"><h2>Sur scène en 2027</h2>
+<p class="tete">Le prix de la compète ne doit pas être la raison qui t'empêche de monter.</p>
+<p>Si tu démarres mon accompagnement (payant, le prix se voit en appel) et que tu montes sur scène en 2027 dans une fédération naturelle testée, je te rembourse tes frais de compète : licence, inscription, test antidopage et tan. Jusqu'à 400 €, sur reçus, après la scène. Le trajet, l'hôtel et la tenue restent pour toi.</p>
+<h3>Les conditions</h3>
+<ul class="points"><li>Réservé à mes élèves : le coaching reste payant</li>
+<li>Une compète par élève en 2027, choisie ensemble au départ</li>
+<li>On la prépare ensemble jusqu'à la scène : tu suis ton plan et tu envoies au moins 9 bilans sur 10</li>
+<li>Tes paiements sont à jour et tu réussis le contrôle antidopage</li>
+<li>Après la scène, on tourne un témoignage vidéo : tu y dis ce que tu penses vraiment</li>
+<li>Pas de scène, pas de remboursement, quelle que soit la raison</li>
+<li>Tout est écrit dans ton contrat, tu le lis avant de signer</li></ul></section>"""
+SCENE_2027_BUDGET = """<p class="petite scene27">Pour mes élèves qui montent sur scène en 2027, je rembourse l'inscription, le tan, la licence et le test antidopage, jusqu'à 400 €, sur reçus après la scène. Pas le trajet, l'hôtel ni la tenue. Mon accompagnement, lui, est payant, et le prix se voit en appel. <a href="/accompagnement/#scene-2027">Voir les conditions</a></p>"""
+
 DESIGN = {
     "/competitions-naturelles/": {
         "grand": "Le calendrier 2027",
@@ -261,7 +280,8 @@ DESIGN = {
 {tout_app()}</section>
 """ + """<section class="pas"><h2>Comment ça démarre</h2>
 <ol class="etapes"><li><b>Le test</b>3 minutes, tu vois où tu en es.</li><li><b>L'appel</b>On voit si ça colle. Le prix, je te le donne là.</li><li><b>La timeline</b>La date, puis les grandes étapes.</li><li><b>6 mois</b>On avance par blocs, et on continue si tu veux.</li></ol>
-<div class="oui-non"><div><h3>Pour toi si</h3><ul class="coches"><li>Tu veux monter sur scène en naturel</li><li>Tu suis ce que tu fais</li><li>Tu veux être accompagné</li></ul></div><div><h3>Pas pour toi si</h3><ul class="croix"><li>Tu prends des produits dopants</li><li>Tu veux un plan tout fait</li></ul></div></div></section>""",
+<div class="oui-non"><div><h3>Pour toi si</h3><ul class="coches"><li>Tu veux monter sur scène en naturel</li><li>Tu suis ce que tu fais</li><li>Tu veux être accompagné</li></ul></div><div><h3>Pas pour toi si</h3><ul class="croix"><li>Tu prends des produits dopants</li><li>Tu veux un plan tout fait</li></ul></div></div></section>
+""" + SCENE_2027,
         "retire": ["Par où commencer", "Pour qui c'est fait", "Pour qui ce n'est pas fait"], "faq_sans": [0, 2, 3],
     },
     "/a-propos/": {
@@ -343,7 +363,7 @@ DESIGN = {
     "/premiere-competition/budget/": {
         "grand": "Ton budget",
         "accroche": "Remplis ce que tu connais, le total se fait tout seul.",
-        "corps": '<section class="pas sombre colle">{outil_budget}</section>',
+        "corps": '<section class="pas sombre colle">{outil_budget}' + SCENE_2027_BUDGET + '</section>',
         "faq_sans": [0],
         "retire": ["Qu'est-ce que je paie pour monter sur scène ?"],
     },
