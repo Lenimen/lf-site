@@ -10,6 +10,9 @@ du posing était écrasée (tous les navigateurs, après un changement de mise e
   - que chaque bouton reçoit bien le doigt,
   - que rien ne sort de l'écran en largeur,
   - qu'aucune photo en pied n'est affichée écrasée.
+  - qu'aucune photo n'est étirée : boîte aux proportions différentes du fichier, sans object-fit. Les photos d'un onglet
+    fermé ou d'un bloc replié sont jugées sur leurs règles (ajout du 26/12/2026 : des photos de dos 720×854 dans une
+    boîte 3:4, vues par Leni dans un onglet que le contrôle n'ouvrait pas).
 Il passe deux fois : la page comme elle arrive, puis tous les blocs dépliés et le dernier onglet de chaque groupe.
 
     python3 build.py && python3 controle/ecran.py                  le site construit (_site), toutes les pages
@@ -248,7 +251,8 @@ def accepte(cle, ligne):
     return any(c == cle and re.search(expr, ligne) for c, expr, _raison in ACCEPTES)
 
 
-LIBELLES = {"couverts": "TEXTE CACHÉ", "boutonsCaches": "BOUTON CACHÉ", "photos": "PHOTO ÉCRASÉE", "hors": "TEXTE HORS ÉCRAN", "debords": "DÉBORDE"}
+LIBELLES = {"couverts": "TEXTE CACHÉ", "boutonsCaches": "BOUTON CACHÉ", "photos": "PHOTO ÉCRASÉE", "etirees": "PHOTO ÉTIRÉE",
+            "hors": "TEXTE HORS ÉCRAN", "debords": "DÉBORDE"}
 
 
 def rapport(moteur_nom, vus, tailles, etats, noms):
@@ -271,6 +275,8 @@ def rapport(moteur_nom, vus, tailles, etats, noms):
                         ligne = "« %s » (%s) : le doigt tombe sur %s, à %d px du haut" % (d["texte"].replace("\n", " "), d["bouton"], d["par"], d["y"])
                     elif cle == "photos":
                         ligne = "%s (%s) affichée à %d px de haut, à %d px du haut" % (d["photo"], d["dans"], d["hauteur"], d["y"])
+                    elif cle == "etirees":
+                        ligne = "%s (%s), %s : fichier %s (largeur sur hauteur %s), boîte %s, sans object-fit" % (d["photo"], d["dans"], d["ou"], d["fichier"], d["vrai"], d["boite"])
                     elif cle == "hors":
                         ligne = "« %s » (%s) va jusqu'à %d px, à %d px du haut" % (d["texte"], d["dans"], d["bord"], d["y"])
                     else:
