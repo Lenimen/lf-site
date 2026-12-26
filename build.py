@@ -128,6 +128,7 @@ def layout(page, body, jsonld):
 <link rel="preload" href="/assets/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{ld}</script>
+<script src="/assets/mesure.js" defer></script>
 </head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -493,7 +494,7 @@ def build():
     open(OUT + "/sitemap.xml", "w").write(
         f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     bots = ["Googlebot", "Bingbot", "Google-Extended", "GPTBot", "OAI-SearchBot", "ChatGPT-User",
-            "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Applebot-Extended"]
+            "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Applebot-Extended"]
     open(OUT + "/robots.txt", "w").write(
         "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     llms = ["# LF Coaching (thelfmethod.com)", "",
