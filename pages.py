@@ -239,7 +239,7 @@ PAGES = [
     },
     {
         "path": "/a-propos/",
-        "updated": "2026-12-22",
+        "updated": "2026-12-26",
         "nav": "Qui je suis",
         "title": "Leni Fauconnier, athlète et coach en bodybuilding naturel",
         "description": "Leni Fauconnier, coach en ligne et athlète en bodybuilding naturel : WNBF Belgium 2024, Cornetto Cup 2025 (BIFBB), formé EREPS niveau 4 et NASM.",
@@ -253,7 +253,7 @@ PAGES = [
 <li>1er en New Face, Men's Physique, Cornetto Cup 2025 (BIFBB).</li>
 <li>3e en Men's Physique Open, Cornetto Cup 2025 (BIFBB).</li>
 </ul>
-<p>La saison 2027 est en préparation. J'ai aussi suivi pas mal de shows de près, parfois en backstage : NPC, NPC Natural, IFBB, IFBB Pro League, WNBF.</p>
+<p>La saison 2027 est en préparation. Les shows que j'ai vus de près, parfois en backstage : WNBF Belgium, NPC Benelux à Anvers, la Cornetto Cup et le championnat de Belgique 2026 (BIFBB), le pro show de Lille (IFBB Pro League) et les compétitions de la FIBO, à Cologne.</p>
 <h2>Ma formation</h2>
 <ul><li>EREPS niveau 4.</li><li>NASM.</li></ul>
 <h2>Comment je coache</h2>
