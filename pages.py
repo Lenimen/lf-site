@@ -239,7 +239,7 @@ PAGES = [
     },
     {
         "path": "/a-propos/",
-        "updated": "2026-12-26",
+        "updated": "2026-12-27",
         "nav": "Qui je suis",
         "title": "Leni Fauconnier, athlète et coach en bodybuilding naturel",
         "description": "Leni Fauconnier, coach en ligne et athlète en bodybuilding naturel : WNBF Belgium 2024, Cornetto Cup 2025 (BIFBB), formé EREPS niveau 4 et NASM.",
