@@ -287,7 +287,11 @@ DESIGN = {
             ("debuts-2023-cote", "Leni à 18 ans en side chest, le 4 octobre 2023", "Side chest")) + """</li>
 <li><b>2024</b>Ma première prépa : 6 mois, 15 kilos perdus, sans rien connaître au bodybuilding. 4e en junior à la WNBF Belgium.""" + vues(
             ("scene-wnbf", "Leni sur la scène de la WNBF Belgium en 2024, en Men's Physique", "Sur scène, à la WNBF Belgium", 1000, 1300, 640)) + """</li>
-<li><b>2025</b>La Cornetto Cup, où je viens pour performer. Deux premières places.</li>
+<li><b>2025</b>La Cornetto Cup, où je viens pour performer. Deux premières places.""" + vues(
+            # Deux images petites du 10 mai 2025 (une de la vidéo de l'overall, une prise depuis le public) : cadrées sur lui, agrandies, rien de redessiné.
+            ("scene-cornetto-2025", "Leni à 20 ans en pose sur la scène de la Cornetto Cup, le 10 mai 2025", "Sur scène, à la Cornetto Cup"),
+            ("scene-cornetto-2025-medaille", "Leni à 20 ans sur la scène de la Cornetto Cup, souriant, une médaille autour du cou",
+             "La médaille au cou")) + """</li>
 <li><b>Aujourd'hui</b>J'ai arrêté la kiné pour coacher. Je prépare ma saison 2027, et mes élèves leur première scène.</li>
 </ol></section>
 <section class="pas"><h2>Sur scène</h2><ul class="places">
