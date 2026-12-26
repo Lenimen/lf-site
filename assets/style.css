@@ -19,6 +19,7 @@ h3{font-size:18px;line-height:1.3;margin:0 0 6px;font-weight:600}
 .colonnes ul{margin:0;padding-left:20px}
 @media(max-width:640px){
 .petit th,.petit td{padding:8px 7px;font-size:14px}
+@media(max-width:400px){.petit th,.petit td{padding:8px 5px}}
 .tablewrap:not(.petit) table{min-width:0}
 .tablewrap:not(.petit) thead{display:none}
 .tablewrap:not(.petit) tr{display:block;padding:10px 14px;border-bottom:1px solid var(--line)}
@@ -142,7 +143,8 @@ footer{padding-bottom:120px}
 .hero{display:flex;flex-direction:column;min-height:calc(100vh - 116px);min-height:calc(100svh - 116px)}
 .hero-img{order:-1;width:100%;flex:1 1 150px;min-height:150px;height:auto}
 .hero-img::after{background:linear-gradient(0deg,var(--petrole) 2%,#192E3300 38%)}
-.hero-txt{flex:none;position:relative;margin-top:-56px;padding:0 20px 44px}
+/* z-index écrit : Safari ne suit pas « order » pour l'ordre de peinture, sans lui la photo recouvre le titre */
+.hero-txt{flex:none;position:relative;z-index:1;margin-top:-56px;padding:0 20px 44px}
 .hero p{font-size:17px;line-height:1.5;margin-bottom:20px}
 @media(max-height:740px){.hero h1{font-size:30px;margin-bottom:12px}.hero p{font-size:16px;margin-bottom:16px}.hero-txt{margin-top:-64px}}
 .actions .btn{flex:1 1 100%}
@@ -187,8 +189,8 @@ footer{padding-bottom:120px}
 .corps .scene{position:relative;overflow:hidden;grid-column:1;grid-row:1/9;height:min(78vh,680px)}
 /* l'estrade : une pose détourée a toujours son décor (lumière, fond, podium), jamais la couleur de la page */
 .scene,.stories .entier,.defile .pose-vue{border-radius:24px;background:radial-gradient(46% 9% at 50% 88%,#ebe3d038,#ebe3d000),conic-gradient(from 157deg at 50% -12%,#ebe3d000,#ebe3d02e 23deg,#ebe3d000 46deg),linear-gradient(#0b1518,#22393f)}
-.scene::after,.defile .pose-vue::after{content:"";position:absolute;z-index:1;left:50%;bottom:0;translate:-50% 0;width:min(86%,400px);height:76px;border-radius:6px 6px 0 0;background:linear-gradient(#d9cfb6,#d9cfb6 8px,#b9ae94 8px,#8f866f)}
-.scene img{position:absolute;left:0;top:0;width:100%;height:calc(100% - 72px);object-fit:contain;object-position:50% 100%;opacity:0;transform:translateX(24px);transition:opacity .35s,transform .5s}
+.scene::after,.defile .pose-vue::after{content:"";position:absolute;z-index:1;left:50%;bottom:0;translate:-50% 0;width:min(86%,400px);height:76px;border-radius:6px 6px 0 0;background:linear-gradient(#d9cfb6,#d9cfb6 12px,#b9ae94 12px,#8f866f)}
+.scene img{position:absolute;z-index:2;left:0;top:0;width:100%;height:calc(100% - 70px);object-fit:contain;object-position:50% 100%;opacity:0;transform:translateX(24px);transition:opacity .35s,transform .5s}
 .corps:has([value=mp]:checked) [data-v=mp],.corps:has([value=cp]:checked) [data-v=cp],.corps:has([value=bb]:checked) [data-v=bb]{opacity:1;transform:none}
 /* avant de choisir : les 3 physiques côte à côte, qu'on peut toucher ; ensuite, un seul */
 .trio:not(:has(:checked)) .debut{display:block}
@@ -196,7 +198,7 @@ footer{padding-bottom:120px}
 .trio:not(:has(:checked)) .scene img{opacity:1;transform:translateX(var(--x,0)) scale(var(--z,.5))}
 .trio:not(:has(:checked)) .scene img[data-v=mp]{--x:-31%}.trio:not(:has(:checked)) .scene img[data-v=bb]{--x:31%}
 .trio:not(:has(:checked)) .scene::after{width:94%;max-width:none}
-.touches{position:absolute;z-index:2;inset:0;display:none;grid-template-columns:repeat(3,1fr);font-size:0}.touches label{cursor:pointer}
+.touches{position:absolute;z-index:3;inset:0;display:none;grid-template-columns:repeat(3,1fr);font-size:0}.touches label{cursor:pointer}
 .trio:not(:has(:checked)) .touches{display:grid}
 .corps .fiche{padding-top:26px}.corps h3{font-size:30px;margin-bottom:6px}.corps .fiche p{font-size:19px;margin:0}
 
@@ -248,7 +250,7 @@ footer{padding-bottom:120px}
 .plein .btn{width:100%}.plein .faits{gap:10px 28px;margin-bottom:20px}.plein .faits dd{font-size:21px}
 .corps{display:block}
 .trio{--z:.62}.corps .scene{height:min(56svh,500px);margin:16px 0 0}
-.scene::after{height:44px}.scene img{height:calc(100% - 40px)}
+.scene::after{height:44px}.scene img{height:calc(100% - 38px)}
 .corps .fiche{padding-top:20px;min-height:126px}
 .onglets label{padding:0 8px;font-size:15px}
 .tests{grid-template-columns:1fr 1fr;gap:0 20px}.tests dd{font-size:18px}
@@ -331,7 +333,7 @@ footer{padding-bottom:120px}
 .defile::-webkit-scrollbar{display:none}
 .defile li{flex:0 0 33.33%;scroll-snap-align:center;text-align:center;font-weight:600;font-size:18px;line-height:1.25;transition:opacity .3s}
 .defile .pose-vue{position:relative;display:block;overflow:hidden;height:min(56svh,520px);margin:0 5px 12px;padding-top:16px}.defile .pose-vue::after{height:44px}
-.defile img{display:block;width:100%;height:calc(100% - 38px);object-fit:contain;object-position:50% 100%}
+.defile img{position:relative;z-index:2;display:block;width:100%;height:calc(100% - 38px);object-fit:contain;object-position:50% 100%}
 .chrono{text-align:center;margin-top:18px}.chrono p{margin:0;min-height:64px}.chrono b{display:block;font-size:64px;line-height:1;font-variant-numeric:tabular-nums}.chrono .ligne{max-width:460px;margin:12px auto 0}
 .chrono .ligne i{inset:0 auto 0 0;width:var(--p,0%);background:var(--creme);transition:width 1s linear}
 .plein .btn+details{margin-top:24px}.final p{text-wrap:balance}
@@ -350,10 +352,11 @@ footer{padding-bottom:120px}
 .plein.pied>.mots{flex:1 1 50%;width:auto;margin:0;padding:0}
 .scene img,.defile img{padding-top:18px}
 .tuiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
-.tuiles li{padding:20px 22px;border-radius:20px;background:#294349;font-size:17px;line-height:1.4}.tuiles b{display:block;font-size:21px;line-height:1.2;margin-bottom:4px}
+.tuiles li{padding:20px 22px;border-radius:20px;background:#294349;font-size:17px;line-height:1.4;text-wrap:pretty}.tuiles b{display:block;font-size:21px;line-height:1.2;margin-bottom:4px}
 .fiche .btn{margin-top:20px}
 @media(max-width:800px){
-.plein.pied{padding:40px 20px 48px}.plein.pied>.scene{height:min(56svh,500px)}.plein.pied>.mots{padding-top:28px}
+/* en colonne, pas de base en % : sans hauteur fixe du parent elle vaut « contenu », donc 0 pour une estrade, et la hauteur écrite ne compte plus */
+.plein.pied{min-height:0;padding:56px 20px 48px;gap:32px}.plein.pied>.scene{flex:none;height:min(56svh,500px)}.plein.pied>.mots{flex:none}
 .tuiles li{padding:16px 18px}.fiche .btn{width:100%}
 .trois-faits,.oui-non,.sac{grid-template-columns:1fr}.oui-non{gap:32px}
 .tete-page .faits{gap:14px 28px}.tete-page .faits dd{font-size:20px}
