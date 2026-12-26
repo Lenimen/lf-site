@@ -217,8 +217,8 @@ PAGES = [
         "lead": "La NPC a des compétitions naturelles à côté de ses compétitions classiques. En Europe, c'est la NPC Worldwide, et ses règles ne sont pas celles des États-Unis. C'est là que beaucoup se trompent.",
         "cta": "Vois quelle fédération te correspond",
         "body": """
-<h2>Y a-t-il des dates 2027 en Europe ?</h2>
-<p>Oui. En Belgique, un régional naturel est prévu le 19 septembre 2027 à Anvers. En France, le programme 2027 n'annonce que des régionaux à Toulouse, et ils ne sont pas naturels. Les dates naturelles en Belgique et dans les pays proches, relevées le 22 décembre 2026, sont plus haut.</p>
+<h2>Et en France ?</h2>
+<p>Le programme 2027 n'annonce que des régionaux à Toulouse, et ils ne sont pas naturels. Le plus proche en naturel, c'est Anvers, le 19 septembre 2027. Dates relevées le 22 décembre 2026.</p>
 {shows}
 <h2>Qui est testé, et comment ?</h2>
 <p>En Europe, il faut toujours une analyse d'urine ou de sang. Le polygraphe peut s'ajouter, jamais la remplacer.</p>
@@ -267,8 +267,8 @@ PAGES = [
         "lead": "L'INBA, c'est la partie amateur. La PNBA, c'est la ligue pro. Elles sont présentes dans beaucoup de pays, mais les infos pour la France et la Belgique sont rares. Je te dis ce qui est vérifié et ce qui ne l'est pas.",
         "cta": "Vois quelle fédération te correspond",
         "body": """
-<h2>Quelles sont les dates 2027 près de chez nous ?</h2>
-<p>Les dates plus haut viennent d'un calendrier tiers et la fédération ne les a pas encore confirmées. Ne réserve ni hôtel ni train là-dessus.</p>
+<h2>Je peux déjà réserver sur ces dates ?</h2>
+<p>Pas encore. Les dates plus haut viennent d'un calendrier tiers et la fédération ne les a pas encore confirmées. Ne réserve ni hôtel ni train là-dessus.</p>
 {shows}
 <p>Je n'ai trouvé aucune date INBA en Belgique. Pour 2028, la fédération allemande GNBF annonce le Mondial INBA / PNBA à Kamen, du 16 au 18 juin.</p>
 <h2>Qui est testé, et comment ?</h2>
@@ -316,8 +316,8 @@ PAGES = [
         "lead": "Commence par celle qui te donne envie. Ensuite regarde ta ligne, puis ton niveau de masse. Et vérifie toujours dans le règlement de ta fédération : le même nom ne veut pas dire les mêmes poses.",
         "cta": "Trouve ta catégorie avec le test",
         "body": """
-<h2>Quelles différences entre les catégories hommes ?</h2>
-<p>La masse demandée, la tenue et les poses. Voilà les trois catégories avec les critères de la WNBF.</p>
+<h2>Les 3 catégories, critère par critère</h2>
+<p>Avec les règles de la WNBF.</p>
 <div class="tablewrap"><table><thead><tr><th></th><th>Men's Physique</th><th>Classic Physique</th><th>Bodybuilding</th></tr></thead><tbody>
 <tr><td><strong>On cherche</strong></td><td>Un V marqué, une taille fine, un physique athlétique et équilibré</td><td>Les lignes et les proportions, avec du muscle et une taille fine</td><td>Le plus de muscle, de densité et de condition, sans point faible</td></tr>
 <tr><td><strong>Tenue</strong></td><td>Short de scène</td><td>Slip noir plus couvrant</td><td>Slip échancré uni</td></tr>
@@ -452,7 +452,7 @@ PAGES = [
 <tr><td>Tan</td><td>80 à 150 €</td></tr>
 <tr><td><strong>Total</strong></td><td><strong>275 à 535 €</strong></td></tr>
 </tbody></table></div>
-<h2>Et qu'est-ce qu'on oublie ?</h2>
+<h2>Ce qu'on oublie de compter</h2>
 <ul>
 <li><strong>Le trajet et l'hôtel.</strong> Souvent 1 ou 2 nuits, parce que l'enregistrement ou le polygraphe se fait la veille ou avant.</li>
 <li><strong>La tenue.</strong> Environ 40 € pour un slip, environ 44 € pour un short de scène. Les maillots femmes coûtent souvent bien plus.</li>
@@ -574,18 +574,13 @@ PAGES = [
 <li><strong>Entraîne-toi sans miroir.</strong> Sur scène, il n'y en a pas.</li>
 </ol>
 <p>Plus le show approche, plus tu en fais.</p>
-<h2>Quelles poses en Men's Physique ?</h2>
-<p>4 quarts de tour, une main sur la hanche, puis une courte présentation seul. À la WNBF, aucune pose de bodybuilding.</p>
-<p>L'erreur la plus fréquente : te contracter comme en bodybuilding. Ça doit avoir l'air facile.</p>
-<h2>Quelles poses en Classic Physique ?</h2>
-<p>À la WNBF : 4 quarts de tour, 5 poses imposées, puis 2 poses au choix. Les imposées sont le double biceps de face, le side chest poings joints, le side triceps, le double biceps de dos et abdos-cuisses.</p>
-<p>L'erreur la plus fréquente : faire les versions du bodybuilding. En Classic, les bras ne sont pas symétriques et la taille reste visible.</p>
-<h2>Quelles poses en Bodybuilding ?</h2>
-<p>À la WNBF : 4 quarts de tour, puis 9 poses imposées, dans cet ordre.</p>
-<ol>
-<li>Double biceps de face</li><li>Front lat spread</li><li>Side chest</li><li>Side triceps</li><li>Double biceps de dos</li><li>Back lat spread</li><li>Abdos et cuisses</li><li>Most muscular, mains sur les hanches</li><li>Most muscular, version crab</li>
-</ol>
-<p>L'erreur la plus fréquente : oublier les jambes. Elles se jugent sur chaque pose, alors contracte depuis les pieds.</p>
+<h2>L'erreur à éviter dans ta catégorie</h2>
+<ul>
+<li><strong>Men's Physique : te contracter comme en bodybuilding.</strong> Ça doit avoir l'air facile. À la WNBF, tu fais 4 quarts de tour, une main sur la hanche, puis une courte présentation seul.</li>
+<li><strong>Classic Physique : faire les versions du bodybuilding.</strong> En Classic, les bras ne sont pas symétriques et la taille reste visible. À la WNBF, tu fais 4 quarts de tour, 5 poses imposées, puis 2 au choix.</li>
+<li><strong>Bodybuilding : oublier les jambes.</strong> Elles se jugent sur chaque pose, alors contracte depuis les pieds. À la WNBF, tu fais 4 quarts de tour, puis les 9 poses imposées, dans l'ordre des photos plus haut.</li>
+</ul>
+<p>Avant ton show, compare toujours avec le règlement de ta fédération, parce que les poses changent.</p>
 <h2>Et la routine libre ?</h2>
 <p>Ça dépend de ta fédération, pas seulement de ta catégorie :</p>
 <ul>
@@ -595,8 +590,6 @@ PAGES = [
 <li><strong>NCOBB</strong> : la page du Grand Prix annonce une musique de routine, sans les détails pour l'instant.</li>
 </ul>
 <p>En Men's Physique, il n'y en a pas. Si tu as une routine, choisis des poses qui montrent tes points forts, et évite celles qui montrent le reste. Envoie ta musique dans les délais de l'organisateur.</p>
-<h2>Où trouver toutes les poses ?</h2>
-<p>Dans l'app, le guide posing est gratuit : chaque pose de ta catégorie en photo, comment la placer et l'erreur à éviter. Avant ton show, compare toujours avec le règlement de ta fédération, parce que les poses changent.</p>
 {cta_test}
 """,
         "faq": [

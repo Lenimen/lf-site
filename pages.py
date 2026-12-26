@@ -165,14 +165,8 @@ PAGES = [
 <li><strong>Ton cadre de vie</strong> : travail, stress, déplacements, sommeil, blessures.</li>
 <li><strong>Ton posing</strong> : le travailler souvent et connaître les poses de ta catégorie et de ta fédération.</li>
 </ul>
-<h2>Ce que tu obtiens</h2>
-<ul>
-<li>Un verdict : oui, oui mais, pas encore, ou une période de construction d'abord.</li>
-<li>Ta catégorie, ta fédération et ton échéance réaliste, avec des shows aux dates vérifiées.</li>
-<li>Un plan pour devenir athlète, pilier par pilier.</li>
-<li>La possibilité de faire revoir ton objectif par moi, en DM.</li>
-</ul>
-<p>C'est gratuit et ça prend trois minutes. Pour voir ton résultat, tu me laisses ton prénom et un moyen de te répondre : Instagram, WhatsApp ou e-mail. Tes réponses sur les produits dopants restent sur ton téléphone.</p>
+<h2>C'est gratuit, et voilà ce que je te demande</h2>
+<p>Ça prend trois minutes. Pour voir ton résultat, tu me laisses ton prénom et un moyen de te répondre : Instagram, WhatsApp ou e-mail. Tes réponses sur les produits dopants restent sur ton téléphone. Et si tu veux, je revois ton objectif avec toi, en DM.</p>
 """,
         "faq": [
             ("Comment savoir si je suis prêt à faire ma première compétition de bodybuilding ?",
@@ -193,7 +187,7 @@ PAGES = [
         "h1": "L'accompagnement : de pratiquant à athlète",
         "lead": "Un suivi personnalisé pour préparer une première compétition de bodybuilding naturel, puis les suivantes. Voici ce que ça comprend, pour qui c'est fait et comment ça se passe.",
         "body": """
-<h2>Ce que tu reçois</h2>
+<h2>Chaque point, en détail</h2>
 <ul>
 <li><strong>Un programme d'entraînement et un plan nutritionnel à toi</strong>, adaptés à ton emploi du temps, à ton matériel et à ta progression.</li>
 <li><strong>Un bilan chaque semaine.</strong> Je lis tes données et tes photos, et je te réponds en vidéo.</li>
@@ -201,11 +195,11 @@ PAGES = [
 <li><strong>Le posing.</strong> Tu le travailles chaque jour et je le corrige en vidéo.</li>
 <li><strong>Un appel posing par semaine pendant ta prépa.</strong> On fait tes poses en direct, et tu me dis comment tu vis la sèche.</li>
 <li><strong>Ta stratégie de compétition</strong> : la catégorie, la fédération, la date et le show, puis la préparation jusqu'au jour J.</li>
-<li><strong>Moi, sur WhatsApp.</strong> Je te réponds sous 24 h en semaine. Pendant ta prépa, tu peux m'écrire tous les jours, dimanche compris.</li>
+<li><strong>Moi, sur WhatsApp.</strong> Je te réponds sous 24 h, 7 jours sur 7. En prépa, tu passes en priorité et je réponds plus vite.</li>
 <li><strong>Ton app.</strong> Tes séances, ta diète, tes bilans, tes vidéos corrigées et ta timeline jusqu'au show, au même endroit. Je la développe pour mes élèves, elle leur est réservée.</li>
 <li><strong>La formation LF Athlete Academy</strong>, pour comprendre ce que tu fais et pourquoi.</li>
 </ul>
-<h2>Comment ça se passe</h2>
+<h2>Du test aux 6 mois, étape par étape</h2>
 <ol>
 <li><strong>Tu fais le test.</strong> En trois minutes, tu vois si tu es prêt à faire une compétition et ce qu'il te manque.</li>
 <li><strong>On fait un appel découverte.</strong> On regarde ton niveau, ton objectif et ce qu'il faudrait pour y arriver. Si je ne suis pas la bonne personne pour t'aider, je te le dis.</li>

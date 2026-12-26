@@ -76,14 +76,31 @@
 
   // Le calendrier : chaque frise se remet à la date du jour, et un mois vide se cache
   for (const cal of document.querySelectorAll('[data-cal]')) {
-    for (const d of cal.querySelectorAll('[data-show]')) {
-      const reste = Math.floor((Date.parse(d.dataset.show + 'T00:00:00Z') - auj) / jour / 7);
-      d.classList.toggle('tard', reste < 16);
-      d.querySelector('.ligne')?.style.setProperty('--t', Math.max(reste, 1));
-      const nb = d.querySelector('[data-reste]');
-      if (nb) nb.textContent = Math.max(reste, 0);
-      for (const li of d.querySelectorAll('[data-j]')) li.classList.toggle('passe', Date.parse(li.dataset.j + 'T00:00:00Z') < auj);
-    }
+    let besoin = 16;
+    const trie = () => {
+      for (const d of cal.querySelectorAll('[data-show]')) {
+        const reste = Math.floor((Date.parse(d.dataset.show + 'T00:00:00Z') - auj) / jour / 7);
+        d.classList.toggle('tard', reste < besoin);
+        d.querySelector('.ligne')?.style.setProperty('--t', Math.max(reste, 1));
+        const nb = d.querySelector('[data-reste]');
+        if (nb) nb.textContent = Math.max(reste, 0);
+        for (const li of d.querySelectorAll('[data-j]')) li.classList.toggle('passe', Date.parse(li.dataset.j + 'T00:00:00Z') < auj);
+      }
+    };
+    // Le temps qu'il faut : 0,75 % du poids par semaine, 2 semaines de pause au-delà de 10 %, prêt 4 semaines avant. Jamais moins de 16.
+    const seche = cal.querySelector('[data-seche]'), bouton = cal.querySelector('.bascule input');
+    const calcule = () => {
+      const poids = seche.querySelector('[data-poids]').valueAsNumber, perdre = seche.querySelector('[data-perdre]').valueAsNumber, mot = seche.querySelector('[data-besoin]');
+      besoin = 16;
+      if (!(poids > 0) || !(perdre >= 0)) mot.textContent = 'Sans tes chiffres, je garde les shows à 16 semaines ou plus : le minimum au naturel.';
+      else if (poids < 40 || poids > 200 || perdre > poids * 0.3) mot.textContent = 'Vérifie tes chiffres, ça fait beaucoup à perdre. En attendant, je garde 16 semaines.';
+      else {
+        besoin = Math.max(16, Math.ceil(perdre / (poids * 0.0075)) + (perdre / poids > 0.1 ? 2 : 0) + 4);
+        mot.textContent = `Compte environ ${besoin} semaines, avec 4 semaines de marge à la fin.` + (perdre / (poids - perdre) > 0.15 ? ' Tu pars de loin : prends plutôt un show plus tard.' : '');
+      }
+      trie();
+      range();
+    };
     const range = () => {
       for (const m of cal.querySelectorAll('.mois')) {
         m.style.display = '';
@@ -91,7 +108,12 @@
       }
     };
     cal.addEventListener('change', range);
-    range();
+    if (seche) {
+      bouton.addEventListener('change', () => { seche.hidden = !bouton.checked; });
+      seche.addEventListener('input', calcule);
+      seche.hidden = !bouton.checked;
+      calcule();
+    } else { trie(); range(); }
   }
 
   // Le budget : les frais fixes, plus ce que la personne ajoute. Le coach est montré à part.
@@ -119,6 +141,25 @@
       maj();
       try { localStorage.setItem(cle, JSON.stringify(cases.flatMap((c, i) => c.checked ? [i] : []))); } catch { /* idem */ }
     });
+    maj();
+  }
+
+  // L'aperçu de l'app : cocher un repas remplit la journée (chiffres inventés)
+  for (const jour_ of document.querySelectorAll('[data-repas]')) {
+    const maj = () => {
+      const t = { p: 0, g: 0, l: 0 };
+      for (const c of jour_.querySelectorAll('input:checked')) for (const m in t) t[m] += Number(c.dataset[m]);
+      const kcal = 4 * t.p + 4 * t.g + 9 * t.l, vise = Number(jour_.dataset.repas);
+      jour_.querySelector('[data-kcal]').textContent = kcal;
+      jour_.querySelector('[data-reste]').textContent = kcal < vise ? `${vise - kcal} kcal restantes` : 'Journée complète';
+      jour_.querySelector('.jauge').style.setProperty('--p', `${kcal / vise * 100}%`);
+      for (const m in t) {
+        const b = jour_.querySelector(`[data-macro=${m}]`);
+        b.querySelector('b').textContent = t[m];
+        b.querySelector('.jauge').style.setProperty('--p', `${t[m] / b.dataset.vise * 100}%`);
+      }
+    };
+    jour_.addEventListener('change', maj);
     maj();
   }
 

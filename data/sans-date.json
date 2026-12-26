@@ -1,0 +1,16 @@
+{
+  "relu_le": "2026-12-26",
+  "aide": "Shows sans date 2027 : on montre la date de l'édition d'avant (Leni, 29/11 et 26/12/2026). Un pays quitte la liste tout seul dès qu'un show WNBF de ce pays entre dans calendrier.json. Rien d'inventé : le mois seul, ou l'année seule, quand le jour n'est pas sûr.",
+  "precedentes": {
+    "afbbn-natural-show-2027": {"date": "2 et 3 mai 2026", "source_url": "https://afbbn.fr/competition/afbbn-natural-show-du-perray-2-et-3-mai-2026-2/"}
+  },
+  "shows": [
+    {"nom": "WNBF Portugal, Legends League", "pays": "Portugal", "date": "5 septembre 2026"},
+    {"nom": "WNBF Spain, championnat d'Espagne et Minotaur Pro Cup", "ville": "Tarragone", "pays": "Espagne", "date": "12 et 13 septembre 2026", "source_url": "https://www.diaridetarragona.com/tarragona/270248/tarragona-convierte-capital-culturismo-natural-semana.html"},
+    {"nom": "WNBF Cyprus, Achilles Rage", "pays": "Chypre", "date": "septembre 2026"},
+    {"nom": "WNBF Norway, Natural Grand Prix", "ville": "Oslo", "pays": "Norvège", "date": "3 octobre 2026"},
+    {"nom": "WNBF Italy, finale et Imperium Battle", "ville": "San Benedetto del Tronto", "pays": "Italie", "date": "17 et 18 octobre 2026", "source_url": "https://www.mentelocale.it/ascoli-piceno/139554-wnbf-italy-imperium-battle-international-am-lifepro-open-championship.htm"},
+    {"nom": "WNBF Switzerland, Swiss Pro Cup", "pays": "Suisse", "date": "31 octobre 2026"},
+    {"nom": "WNBF Germany, Iron Walhalla Pro", "pays": "Allemagne", "date": "1er novembre 2026"}
+  ]
+}

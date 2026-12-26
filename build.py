@@ -154,6 +154,7 @@ def semaines(iso):
 
 
 ZONES = {"Belgique": "be", "France": "fr"}
+SANS_DATE = json.load(open(os.path.join("data", "sans-date.json"), encoding="utf-8"))
 
 
 def show_html(s, feds):
@@ -171,7 +172,9 @@ def show_html(s, feds):
         frise = (f'<p class="compte"><b data-reste>{max(int(t), 0)}</b> semaines avant la scène</p>'
                  f'<div class="ligne" aria-hidden="true" style="--t:{max(t, 1):.1f}"><i></i></div><ol>{pas}</ol>')
     else:
-        frise = "<p>La fédération n'a pas encore donné le jour. La frise se calculera dès qu'il sera connu.</p>"
+        avant = SANS_DATE["precedentes"].get(s["id"])
+        frise = ("<p>La fédération n'a pas encore donné le jour. " + (f'L\'édition d\'avant : {avant["date"]}. ' if avant else "")
+                 + "La frise se calculera dès qu'il sera connu.</p>")
     lien = (f'<a class="btn clair" href="{esc(s["source_url"])}" rel="nofollow noopener">{"Le site officiel" if confirmed(s) else "La source"}</a>'
             if s.get("source_url") else "")
     etat = "" if confirmed(s) else '<em>à confirmer</em>'
@@ -195,6 +198,23 @@ def mois_html(rows, feds):
     return "\n".join(out) + "</div>"
 
 
+def sans_date_html(data):
+    """Les shows qui n'ont pas encore leur date : on donne celle de l'édition d'avant, jamais une date devinée."""
+    connus = {s["pays"] for s in data["shows"] if s["federation_id"].startswith("wnbf") and s["federation_id"] != "wnbf-europe"}
+    out = []
+    for s in SANS_DATE["shows"]:
+        if s["pays"] in connus:
+            continue
+        lieu = ", ".join(x for x in (s.get("ville"), s["pays"]) if x)
+        quand = ("les " if " et " in s["date"] else "le " if s["date"][0].isdigit() else "en ") + esc(s["date"])
+        lien = f'<a class="btn clair" href="{esc(s["source_url"])}" rel="nofollow noopener">La source</a>' if s.get("source_url") else ""
+        out.append(f'<details class="show" data-p="{ZONES.get(s["pays"], "eu")}"><summary><time><b>?</b>2027</time>'
+                   f'<span><strong>{esc(s["nom"])}</strong>{esc(lieu)}<br>La dernière fois : {esc(s["date"])}</span></summary>'
+                   f'<div class="outil"><p>La date 2027 n\'est pas encore annoncée. La dernière édition était {quand}. '
+                   f'Ça te donne la période, pas la date : attends l\'annonce avant de réserver.</p>{lien}</div></details>')
+    return f'<div class="mois"><h3>Pas encore de date 2027</h3>{"".join(out)}</div>' if out else ""
+
+
 def calendar_html(data):
     """Tout le calendrier, mois par mois. Les filtres marchent en CSS, site.js range les mois vides."""
     feds = {f["id"]: f for f in data["federations"]}
@@ -204,7 +224,11 @@ def calendar_html(data):
     return (f'<section class="pas"><div class="cal" data-cal><fieldset class="choix"><legend class="cache">Choisir un pays</legend>'
             f'<div class="onglets">{tabs}</div></fieldset>'
             f'<label class="bascule"><input type="checkbox" name="tot"><span></span>Seulement ceux où j\'ai encore le temps de sécher</label>\n'
-            f'{mois_html(rows, feds)}</div></section>')
+            f'<fieldset class="seche" data-seche hidden><legend>Pour compter avec tes chiffres</legend>'
+            f'<label><span>Ton poids</span><span class="euro"><input type="number" inputmode="decimal" min="40" max="200" step="0.1" placeholder="80" data-poids> kg</span></label>'
+            f'<label><span>À perdre, à peu près</span><span class="euro"><input type="number" inputmode="decimal" min="0" max="60" step="0.1" placeholder="8" data-perdre> kg</span></label>'
+            f'<p role="status" data-besoin></p><p class="petite">Le calcul reste sur ton téléphone. Rien n\'est envoyé.</p></fieldset>\n'
+            f'{mois_html(rows, feds)}{sans_date_html(data)}</div></section>')
 
 
 def federation_shows_html(data, ids):
@@ -332,6 +356,7 @@ def outil_budget_html():
     return f"""<form class="budget" data-budget data-min="{mini}" data-max="{maxi}">
 <p class="somme" role="status"><span data-total>{mini} à {maxi} €</span></p>
 <p class="petite" data-note>Pour monter sur scène, en une catégorie.</p>
+<p class="petite legende">Trait plein : le prix le plus bas. Trait clair : jusqu'où ça peut monter selon le show.</p>
 <table class="barres"><thead class="cache"><tr><th>Poste</th><th>Prix indicatif</th></tr></thead><tbody>{barres}</tbody></table>
 <fieldset class="champs"><legend>Ajoute ce que tu connais</legend>{champs}</fieldset>
 </form>"""
