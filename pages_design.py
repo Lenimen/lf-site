@@ -259,7 +259,16 @@ DESIGN = {
         "accroche": "21 ans, athlète naturel et coach.",
         "photo": ("trophee", 900, 893, "Leni avec son trophée et ses médailles", "50% 20%"),
         "bouton": ("{app}/?source=site-a-propos#appel", "Réserver un appel"),
-        "corps": """<section class="pas"><h2>Sur scène</h2><ul class="places">
+        # Le parcours : seulement les faits donnés par Leni le 23/12/2026 (contenu/histoire-leni/REPONSES-LENI-2026-12-23.md), rien sur sa santé.
+        "corps": """<section class="pas sombre"><h2>D'où je viens</h2>
+<ol class="etapes dates">
+<li><b>16 ans</b>La salle, dès que j'ai pu y aller seul. J'y ai pris goût.</li>
+<li><b>2023</b>Une compète de powerlifting. 4e en moins de 74 kg.</li>
+<li><b>2024</b>Ma première prépa : 6 mois, 15 kilos perdus, sans rien connaître au bodybuilding. 4e en junior à la WNBF Belgium.</li>
+<li><b>2025</b>La Cornetto Cup, où je viens pour performer. Deux premières places.</li>
+<li><b>Aujourd'hui</b>J'ai arrêté la kiné pour coacher. Je prépare ma saison 2027, et mes élèves leur première scène.</li>
+</ol></section>
+<section class="pas"><h2>Sur scène</h2><ul class="places">
 <li><b>1er</b><span>Men's Physique Junior<small>Cornetto Cup 2025, BIFBB</small></span></li>
 <li><b>1er</b><span>New Face, Men's Physique<small>Cornetto Cup 2025, BIFBB</small></span></li>
 <li><b>3e</b><span>Men's Physique Open<small>Cornetto Cup 2025, BIFBB</small></span></li>
