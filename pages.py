@@ -193,7 +193,7 @@ PAGES = [
 <li><strong>Un bilan chaque semaine.</strong> Je lis tes données et tes photos, et je te réponds en vidéo.</li>
 <li><strong>Des corrections d'exécution en vidéo.</strong> Tu filmes une série par exercice, je te dis quoi ajuster.</li>
 <li><strong>Le posing.</strong> Tu le travailles chaque jour et je le corrige en vidéo.</li>
-<li><strong>Un appel posing par semaine pendant ta prépa.</strong> On fait tes poses en direct, et tu me dis comment tu vis la sèche.</li>
+<li><strong>Un appel régulier pendant ta prépa.</strong> Toutes les deux semaines au début, puis chaque semaine les 12 dernières. On fait tes poses en direct, et tu me dis comment tu vis la sèche.</li>
 <li><strong>Ta stratégie de compétition</strong> : la catégorie, la fédération, la date et le show, puis la préparation jusqu'au jour J.</li>
 <li><strong>Moi, sur WhatsApp.</strong> Je te réponds sous 24 h, 7 jours sur 7. En prépa, tu passes en priorité et je réponds plus vite.</li>
 <li><strong>Ton app.</strong> Tes séances, ta diète, tes bilans, tes vidéos corrigées et ta timeline jusqu'au show, au même endroit. Je la développe pour mes élèves, elle leur est réservée.</li>
@@ -226,7 +226,7 @@ PAGES = [
 """,
         "faq": [
             ("Qu'est-ce que comprend l'accompagnement LF Coaching ?",
-             "Un programme et un plan nutritionnel personnalisés, un bilan vidéo chaque semaine, des corrections d'exécution et de posing en vidéo, un appel posing par semaine pendant la prépa, une app réservée aux élèves, la stratégie de compétition (catégorie, fédération, date) et des échanges sur WhatsApp."),
+             "Un programme et un plan nutritionnel personnalisés, un bilan vidéo chaque semaine, des corrections d'exécution et de posing en vidéo, un appel pendant la prépa pour le posing et le point (toutes les deux semaines au début, puis chaque semaine les 12 dernières), une app réservée aux élèves, la stratégie de compétition (catégorie, fédération, date) et des échanges sur WhatsApp."),
             ("Faut-il avoir déjà fait une compétition ?",
              "Non. L'accompagnement est pensé pour préparer une première compétition de bodybuilding naturel, puis les suivantes. Le test gratuit te dit si tu es prêt et ce qu'il te manque."),
             ("Combien coûte l'accompagnement ?",

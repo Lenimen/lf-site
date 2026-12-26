@@ -183,7 +183,7 @@ DESIGN = {
 <li><b>Un plan à toi</b>Ton programme et ta diète, ajustés quand il faut.</li>
 <li><b>Un bilan par semaine</b>Je te réponds en vidéo.</li>
 <li><b>Tes vidéos corrigées</b>Tes exécutions et ton posing.</li>
-<li><b>Un appel par semaine en prépa</b>On fait tes poses en direct.</li>
+<li><b>Des appels en prépa</b>On fait tes poses en direct. Toutes les 2 semaines, puis chaque semaine les 12 dernières.</li>
 <li><b>Moi, sur WhatsApp</b>Réponse sous 24 h, 7 jours sur 7. En prépa, tu passes en priorité.</li>
 <li><b>Ton app</b>Tout au même endroit. Essaie-la juste en dessous.</li>
 </ul></section>
