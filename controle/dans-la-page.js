@@ -142,12 +142,13 @@
       if (!ok && !degage(t, cy) && !defBoutons.has(b))
         defBoutons.set(b, {texte: (b.innerText || b.getAttribute('aria-label') || b.value || '').trim().slice(0, 50), bouton: nom(b), par: nom(t), y: Math.round(yy + cy)});
     }
-    // Une photo en pied affichée toute petite = bloc écrasé (l'estrade du posing dans Safari, 26/12/2026)
+    // Une photo en pied affichée toute petite = bloc écrasé (l'estrade du posing, 26/12/2026 : 90 px sur un écran de 841).
+    // Seuil : 15 % de la hauteur de l'écran, 90 px au moins. Sur le plus petit écran, la photo du premier écran descend exprès vers 96 px.
     for (const im of photos) {
       if (!im.complete || !im.naturalWidth || im.naturalHeight < im.naturalWidth * 1.15 || im.naturalHeight < 500 || invisible(im)) continue;
       const r = im.getBoundingClientRect();
       if (r.bottom < haut || r.top > bas || r.width < 2) continue;
-      if (r.height < 150 && !im.closest('[data-petit]') && !defPhotos.has(im))
+      if (r.height < Math.max(90, VH * 0.15) && !im.closest('[data-petit]') && !defPhotos.has(im))
         defPhotos.set(im, {photo: (im.getAttribute('src') || '').split('/').pop(), dans: nom(im.parentElement), hauteur: Math.round(r.height), y: Math.round(yy + r.top)});
     }
   };
