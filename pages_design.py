@@ -279,7 +279,10 @@ DESIGN = {
 <li><b>17 ans</b>""" + vues(
             ("debuts-2022-salle", "Leni à 17 ans à la salle, en débardeur noir, en mars 2022", "Mars 2022, à la salle"),
             ("debuts-2022-plage", "Leni à 17 ans, torse nu sur la plage, en août 2022", "Août 2022")) + """</li>
-<li><b>2023</b>Une compète de powerlifting. 4e en moins de 74 kg. Le 4 octobre, mon premier vrai posing.""" + vues(
+<li><b>2023</b>Une compète de powerlifting. 4e en moins de 74 kg.""" + vues(
+            # Photo du photographe KURO X CORP (17/09/2023) : sa signature reste dans l'image et son nom s'écrit dessous.
+            ("debuts-2023-power", "Leni à 18 ans au soulevé de terre, en compétition de powerlifting, le 17 septembre 2023",
+             "Soulevé de terre, en septembre. Photo : KURO X CORP")) + """<span class="puis">Le 4 octobre, mon premier vrai posing.</span>""" + vues(
             ("debuts-2023-face", "Leni à 18 ans en double biceps de face, son premier posing, le 4 octobre 2023", "Double biceps de face"),
             ("debuts-2023-cote", "Leni à 18 ans en side chest, le 4 octobre 2023", "Side chest")) + """</li>
 <li><b>2024</b>Ma première prépa : 6 mois, 15 kilos perdus, sans rien connaître au bodybuilding. 4e en junior à la WNBF Belgium.""" + vues(
