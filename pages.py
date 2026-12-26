@@ -354,7 +354,8 @@ E-mail : <a href="mailto:leni@thelfmethod.com">leni@thelfmethod.com</a></p>
 <h2>Qui l'héberge</h2>
 <p>GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (service GitHub Pages).</p>
 <h2>Tes données sur ce site</h2>
-<p>Ce site n'a ni formulaire, ni compte, ni cookie, ni mesure d'audience. L'hébergeur enregistre l'adresse IP des visiteurs pour la sécurité.</p>
+<p>Ce site n'a ni formulaire, ni compte, ni cookie. Les listes que tu coches restent sur ton appareil.</p>
+<p>Pour savoir quelles pages servent, je compte les pages vues, le site d'où vient la visite (Google ou Instagram par exemple), jusqu'où la page est lue et les clics sur les boutons. Aucun identifiant n'est créé et je ne vois pas qui tu es. Ces chiffres sont gardés chez Supabase, à Francfort. Les hébergeurs (GitHub et Supabase) reçoivent l'adresse IP des visiteurs pour faire marcher le site et le protéger.</p>
 <p>Quand tu cliques vers l'app, l'adresse contient le nom de la page d'où tu viens (par exemple « site-accueil »). Ça me dit quelle page est utile, pas qui tu es. Dans l'app et pendant le test, c'est la <a href="{app}/confidentialite.html">politique de confidentialité de LF Coaching</a> qui s'applique : ce que je garde, combien de temps et comment demander l'effacement. Instagram et les sites des fédérations ont leurs propres règles.</p>
 <h2>Ce que valent les informations</h2>
 <p>Les dates, les prix et les règlements viennent des fédérations et peuvent changer. Celui qui fait foi, c'est toujours leur site. Les pages donnent des repères généraux, elles ne remplacent pas l'avis d'un médecin.</p>
