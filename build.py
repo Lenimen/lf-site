@@ -18,6 +18,7 @@ import pages_design
 SITE = "https://thelfmethod.com"
 APP = "https://app.thelfmethod.com"
 OUT = "_site"
+BING = "99DC41A1844B9AD6A98A8C8E7C26E045"  # code public de Bing Webmaster, à garder pour rester vérifié
 INDEXNOW = "0e0616f093dcbc138729956df0c03b57"  # clé publique : prouve à Bing que le site est à nous (voir controle.py)
 TODAY = dt.date.today().isoformat()
 
@@ -110,6 +111,7 @@ def layout(page, body, jsonld):
     src = path.strip("/").replace("/", "-") or "accueil"
     pied = "".join(f'<a href="{p["path"]}">{esc(p["nav"])}</a>' for p in pages.PAGES if p["path"] != "/" and not p.get("parent"))
     adresse = '<meta name="robots" content="noindex">' if page.get("noindex") else f'<link rel="canonical" href="{url}">'
+    bing = f'<meta name="msvalidate.01" content="{BING}">\n' if page["path"] == "/" else ""
     return f"""<!doctype html>
 <html lang="fr">
 <head>
@@ -129,7 +131,7 @@ def layout(page, body, jsonld):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#192E33">
-<link rel="icon" href="/assets/icon-192.png">
+{bing}<link rel="icon" href="/assets/icon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">

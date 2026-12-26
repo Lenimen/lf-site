@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Contrôle thelfmethod.com avant et après la mise en ligne. Aucune dépendance, ne modifie rien.
+"""Contrôle thelfmethod.com avant et après chaque changement mis en ligne. Aucune dépendance, ne modifie rien.
 
-python3 controle.py avant      : avant la bascule, ou avant une fusion dans main une fois le site en ligne :
-                                 le site est prêt, les mails et l'app répondent, le domaine est là où on l'attend
+python3 controle.py avant      : le site est prêt, les mails et l'app répondent
 python3 controle.py apres      : le domaine mène au site, HTTPS marche, les mails et l'app sont intacts
 python3 controle.py mails      : seulement les mails et l'app (à relancer après un retour en arrière)
 python3 controle.py indexnow   : prévient Bing des pages du site (à lancer une fois « apres » au vert)
@@ -19,7 +18,6 @@ import pages
 
 DOMAINE = "thelfmethod.com"
 GITHUB = {"185.199.108.153", "185.199.109.153", "185.199.110.153", "185.199.111.153"}
-OVH = {"213.186.33.5"}
 # Relevé du 22/12/2026 : ces lignes ne doivent JAMAIS changer pendant la bascule.
 INTACT = [
     ("", "MX", {"1 mx1.mail.ovh.net", "5 mx2.mail.ovh.net", "100 mx3.mail.ovh.net"}),
@@ -86,14 +84,6 @@ def avant():
             if not os.path.exists(build.OUT + lien + ("index.html" if lien.endswith("/") else "")):
                 manquants.append(p["path"] + " -> " + lien)
     note(not manquants, f"liens internes des {len(pages.PAGES)} pages : {manquants or 'tous bons'}")
-    ici = dns("", "A")
-    if ici == GITHUB:
-        # Site en ligne depuis le 26/12/2026 : « avant » se lance alors avant une fusion dans main, qui publie.
-        note(True, f"site déjà en ligne, domaine vers GitHub : {sorted(ici)}")
-    else:
-        note(ici == OVH, f"domaine pas encore basculé : {sorted(ici)}")
-        a_retirer = {t for n in ("", "www") for t in dns(n, "TXT") if re.match(r"\d\|", t)}
-        print(f"INFO   lignes TXT de la redirection OVH à retirer pendant la bascule : {sorted(a_retirer) or 'aucune'}")
     mails()
 
 
