@@ -18,6 +18,7 @@ Il passe deux fois : la page comme elle arrive, puis tous les blocs dépliés et
     python3 build.py && python3 controle/ecran.py                  le site construit (_site), toutes les pages
     python3 controle/ecran.py --apercu sortie.html                 le fichier d'aperçu que Leni ouvre
     python3 controle/ecran.py --pages / /a-propos/ --tailles 440x841
+                                                                   (une page inconnue arrête tout, code 2 : pas de « bon » sur une page jamais affichée)
     python3 controle/ecran.py --captures dossier                   garde une image de chaque défaut vu dans Safari
     python3 controle/ecran.py --compare                            en plus : mêmes blocs mesurés dans Chrome et dans Safari
 
@@ -357,7 +358,13 @@ def main():
     try:
         if a.apercu:
             fichier = os.path.abspath(a.apercu)
-            noms = a.pages or pages_de_l_apercu(fichier)
+            dedans = pages_de_l_apercu(fichier)
+            # Une page se demande par son chemin (/a-propos/) ou par sa clé dans l'aperçu (p-a-propos).
+            noms = [("p" + n.rstrip("/").replace("/", "-")) if n.startswith("/") else n for n in a.pages] if a.pages else dedans
+            absentes = [n for n in noms if n not in dedans]
+            if absentes:
+                print("ÉCRAN : PAGE(S) ABSENTE(S) DE L'APERÇU, RIEN N'EST VALIDÉ : %s\n    pages de ce fichier : %s" % (" ".join(absentes), " ".join(dedans)))
+                return 2
             cibles = [{"nom": n, "url": "file://" + fichier, "ancre": "#" + n} for n in noms]
         else:
             if not os.path.isdir(SITE):
@@ -367,7 +374,12 @@ def main():
             serveur = subprocess.Popen([sys.executable, "-m", "http.server", str(port), "--bind", "127.0.0.1", "--directory", SITE],
                                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             time.sleep(0.8)
-            noms = a.pages or pages_du_site()
+            dedans = pages_du_site()
+            noms = a.pages or dedans
+            absentes = [n for n in noms if n not in dedans]
+            if absentes:
+                print("ÉCRAN : PAGE(S) ABSENTE(S) DU SITE CONSTRUIT, RIEN N'EST VALIDÉ : %s\n    pages du site : %s" % (" ".join(absentes), " ".join(dedans)))
+                return 2
             cibles = [{"nom": n, "url": "http://127.0.0.1:%d%s" % (port, n)} for n in noms]
         script = os.path.join(ICI, "dans-la-page.js")
         total, faits = 0, []
