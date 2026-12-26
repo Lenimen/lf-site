@@ -53,7 +53,7 @@ ACCUEIL = """
 
 PREMIERE = """
 <section class="plein">
-<img src="/assets/photos/estrade-1170.webp" srcset="/assets/photos/estrade-640.webp 640w, /assets/photos/estrade-1170.webp 1170w" sizes="(max-width:800px) 130vw, 60vw" alt="Leni en double biceps de face sur une estrade rouge" width="1170" height="1405" style="object-position:50% 24%" fetchpriority="high">
+<img src="/assets/photos/estrade-1170.webp" class="debout" srcset="/assets/photos/estrade-640.webp 640w, /assets/photos/estrade-1170.webp 1170w" sizes="(max-width:800px) 130vw, 60vw" alt="Leni en double biceps de face sur une estrade rouge" width="1170" height="1405" style="object-position:50% 24%" fetchpriority="high">
 <div>
 <h1>Ta première compète</h1>
 <dl class="faits"><div><dt>Sèche</dt><dd>16 à 30 semaines</dd></div><div><dt>Pour monter sur scène</dt><dd>275 à 535 €</dd></div></dl>

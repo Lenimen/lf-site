@@ -422,7 +422,8 @@ def tete_html(page):
         return f'<header class="tete-page">{txt}</header>'
     nom, w, h, alt, pos = d["photo"]
     petit = next(n for n in (480, 640) if os.path.exists(f"assets/photos/{nom}-{n}.webp"))
-    return (f'<section class="plein"><img src="/assets/photos/{nom}-{w}.webp" srcset="/assets/photos/{nom}-{petit}.webp {petit}w, /assets/photos/{nom}-{w}.webp {w}w" '
+    debout = ' class="debout"' if nom == "estrade" else ""
+    return (f'<section class="plein"><img src="/assets/photos/{nom}-{w}.webp"{debout} srcset="/assets/photos/{nom}-{petit}.webp {petit}w, /assets/photos/{nom}-{w}.webp {w}w" '
             f'sizes="(max-width:800px) 110vw, 60vw" alt="{esc(alt)}" width="{w}" height="{h}" style="object-position:{pos}" fetchpriority="high"><div>{txt}</div></section>')
 
 

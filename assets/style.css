@@ -208,6 +208,7 @@ footer{padding-bottom:120px}
 .stories ol::-webkit-scrollbar{display:none}
 .stories li{position:relative;flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;aspect-ratio:3/4.400;overflow:hidden;background:#0d1112}
 .stories img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.stories .entier{object-fit:contain;object-position:50% 100%;padding-top:40px;border-radius:0}
 .stories li::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0d1112f2,#0d111299 26%,#0d111200 52%,#0d111200 84%,#0d111280)}
 .stories li>div{position:absolute;z-index:1;left:24px;right:24px;bottom:24px}
 .stories h3{font-size:38px;line-height:1;letter-spacing:-.02em;margin:0 0 8px}.stories p{margin:0;font-size:18px;line-height:1.4}
@@ -228,6 +229,8 @@ footer{padding-bottom:120px}
 @media(max-width:800px){
 .plein{display:block;min-height:0}
 .plein>img{position:static;display:block;width:100%;height:var(--h,94vw);max-height:max(250px,calc(100svh - 310px))}
+/* debout : de la tête aux pieds même sur un petit écran, les côtés se fondent dans le noir */
+.plein>img.debout{width:auto;max-width:100%;aspect-ratio:1.065;margin:0 auto;mask-image:linear-gradient(90deg,#0000,#000 12% 88%,#0000);-webkit-mask-image:linear-gradient(90deg,#0000,#000 12% 88%,#0000)}
 .plein::after{display:none}
 .plein>div{margin:0;width:100%;padding:20px 20px 48px}
 .plein h1{font-size:clamp(46px,14.500vw,62px);margin-bottom:18px}
