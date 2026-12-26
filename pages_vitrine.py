@@ -73,10 +73,10 @@ PREMIERE = """
 <details><summary>Comment choisir, et les catégories femmes</summary>
 <p>Une catégorie, c'est un type de physique et une façon de le présenter. D'abord ton goût, ensuite ta ligne, puis ton niveau de masse. Le Classic va souvent aux physiques longilignes, avec ou sans vacuum selon la fédération ; le Bodybuilding aux physiques plus compacts.</p>
 <p>Un bas du corps en retard se travaille, il ne choisit pas ta catégorie à ta place. En Men's Physique, le short cache une partie des cuisses, mais tes jambes comptent dans l'équilibre.</p>
-<ul><li><strong>Femmes, à la WNBF</strong>, de la moins à la plus musclée : Bikini, Figure, Fit Body, Women's Bodybuilding. La WNBF France range le Fit Body avant le Figure : demande-lui.</li>
+<ul><li><strong>Femmes, à la WNBF</strong>, de la moins à la plus musclée : Bikini, Figure, Fit Body, Women's Bodybuilding. La WNBF France range le Fit Body avant le Figure : demande-lui. Pour 2027, le site mondial annonce aussi le Fitness Model, en dessous du Bikini.</li>
 <li><strong>Femmes, à la NPC</strong> : Fit Model, Bikini, Wellness (bas du corps plus développé), Figure, Women's Physique, Women's Bodybuilding.</li>
 <li><strong>Femmes, à l'AFBBN</strong> : Bikini, Sport Model, Fitness Model, Figure, Women Physique, Miss Bodybuilding, et le Wellness à part.</li></ul>
-<p>Attention aux noms : le Fit Model de la NPC et le Fitness Model de l'AFBBN sont deux catégories différentes. Et la WNBF n'a pas de Wellness.</p>
+<p>Attention aux noms : le Fitness Model n'est pas le même partout. À l'AFBBN, il est au-dessus du Bikini. À la WNBF, il est annoncé en dessous. Le Fit Model de la NPC est encore une autre catégorie. Et la WNBF n'a pas de Wellness.</p>
 <p>Il existe aussi des classes junior, masters, débutants : elles te mettent face à des athlètes comparables. Les noms changent un peu d'une fédération à l'autre : lis toujours le règlement de la tienne.</p>
 <a class="lien" href="/premiere-competition/categories/">Les catégories en détail {fleche}</a></details>
 </section>

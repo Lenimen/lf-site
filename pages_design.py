@@ -42,8 +42,8 @@ def echelle(v, noms, note):
 
 
 POSES = {"mp": [("Face", "mp-face"), ("Profil", "mp-profil"), ("Dos", "mp-dos"), ("Autre profil", "mp-profil2")],
-         "cp": [("Double biceps de face", "cp-double"), ("Side chest, poings joints", "cp-cote"), ("Side triceps", "cp-triceps"),
-                ("Double biceps de dos", "cp-dos"), ("Abdos et cuisses", "cp-abdos"), ("Au choix : le vacuum", "cp-vacuum")],
+         "cp": [("Double biceps de face, asymétrique", "cp-double"), ("Side chest, poings sur la hanche", "cp-cote"), ("Side triceps", "cp-triceps"),
+                ("Double biceps de dos, une main ouverte", "cp-dos"), ("Abdos et cuisses", "cp-abdos"), ("Au choix : le vacuum", "cp-vacuum")],
          "bb": [("Double biceps de face", "bb-double"), ("Front lat spread", "bb-lat"), ("Side chest", "bb-cote"), ("Side triceps", "bb-triceps"),
                 ("Double biceps de dos", "bb-dos"), ("Back lat spread", "bb-lat-dos"), ("Abdos et cuisses", "bb-abdos"),
                 ("Most muscular, mains sur les hanches", "bb-hanches"), ("Most muscular, version crab", "bb-crab")]}
@@ -281,9 +281,9 @@ DESIGN = {
     "/premiere-competition/categories/": {
         "grand": "Ta catégorie",
         "accroche": "Commence par celle qui te donne envie.",
-        "corps": """<section class="pas sombre colle">""" + trio("""<div class="fiche" data-v="mp"><h3>Un V, une taille fine</h3><ul class="points"><li>Short de scène</li><li>4 quarts de tour</li><li>Pas de routine</li></ul></div>
-<div class="fiche" data-v="cp"><h3>La ligne</h3><ul class="points"><li>Slip noir couvrant</li><li>5 poses imposées, 2 au choix</li><li>Routine de 60 s</li></ul></div>
-<div class="fiche" data-v="bb"><h3>La masse</h3><ul class="points"><li>Slip échancré uni</li><li>9 poses imposées</li><li>Routine de 60 s</li></ul></div>
+        "corps": """<section class="pas sombre colle">""" + trio("""<div class="fiche" data-v="mp"><h3>Un V, une taille fine</h3><ul class="points"><li>Short de scène, au-dessus du genou</li><li>4 quarts de tour</li><li>30 secondes seul, pas de routine</li><li>La note : 2 rounds, physique puis présentation</li></ul></div>
+<div class="fiche" data-v="cp"><h3>La ligne</h3><ul class="points"><li>Slip noir uni, plus couvrant</li><li>5 poses imposées, 2 au choix</li><li>Routine de 60 s</li><li>La note : symétrie 50 %, muscle 25 %, présentation 25 %</li></ul></div>
+<div class="fiche" data-v="bb"><h3>La masse</h3><ul class="points"><li>Slip de posing en V, uni</li><li>9 poses imposées</li><li>Routine de 60 s</li><li>La note : symétrie 50 %, muscle et condition 50 %</li></ul></div>
 <p class="petite">Règles de la WNBF. Elles changent ailleurs.</p>""",
             "Touche un physique, tu vois ce qu'on y juge.") + """</section>
 <section class="pas" id="femmes"><h2>Chez les femmes</h2>
@@ -291,7 +291,7 @@ DESIGN = {
 <fieldset class="choix"><legend class="cache">Choisir une fédération</legend>
 """ + onglets("fem", [("wnbf", "WNBF"), ("npc", "NPC"), ("afbbn", "AFBBN")])
         + echelle("wnbf", ["Bikini", "Figure", "Fit Body", "Women's Bodybuilding"],
-                  "Attention : la WNBF France range le Fit Body avant le Figure. Demande à la fédération de ton show.")
+                  "Attention : la WNBF France range le Fit Body avant le Figure. Demande à la fédération de ton show. Pour 2027, le site mondial annonce aussi le Fitness Model, en dessous du Bikini. Ses critères complets ne sont pas encore publiés.")
         + echelle("npc", ["Fit Model", "Bikini", "Wellness", "Figure", "Women's Physique", "Women's Bodybuilding"],
                   "Le Wellness est à part : c'est le bas du corps qui est plus développé.")
         + echelle("afbbn", ["Bikini", "Sport Model", "Fitness Model", "Figure", "Women Physique", "Miss Bodybuilding"],
@@ -332,7 +332,7 @@ DESIGN = {
         "bouton": ("#sac", "Préparer mon sac"),
         "corps": """<section class="pas sombre"><h2>Ta journée</h2>
 <ol class="frise-jour"><li><b>Enregistrement</b>Tes papiers, ta tenue, ton numéro.</li><li><b>Pesée ou mesure</b>Selon ta catégorie.</li><li><b>Tan</b>Souvent une couche la veille, une le jour même.</li><li><b>Échauffement</b>30 minutes avant de monter.</li><li><b>Préjugement</b>Quarts de tour et poses, en ligne.</li><li><b>Finales</b>Ton passage, puis les résultats.</li></ol>
-<p class="petite">Les horaires bougent presque toujours : arrive tôt. Le contrôle antidopage tombe avant, pendant ou après, selon la fédération.</p></section>
+<p class="petite">Les horaires bougent presque toujours : arrive tôt. Selon le show, préjugement et finales sont séparés ou s'enchaînent. Le contrôle antidopage tombe avant, pendant ou après, selon la fédération.</p></section>
 <section class="pas" id="sac"><h2>Ton sac</h2><div class="sac">"""
                  + cases("scene", "Pour la scène", ["Ma tenue, et une de rechange", "Mes papiers et ma licence", "Ma musique", "Mes élastiques", "Le shine, si c'est accepté"])
                  + cases("manger", "Pour manger", ["Mes repas pesés", "Couverts et sel", "Une petite balance", "De l'eau"])

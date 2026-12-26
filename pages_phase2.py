@@ -14,7 +14,7 @@ PAGES = [
         "parent": "/federations/",
         "nav": "WNBF",
         "carte": "Polygraphe et urine, 10 ans sans stéroïdes, un affilié par pays.",
-        "updated": LU, "lu_le": LU,
+        "updated": "2026-12-26", "lu_le": LU, "lu": "Lues entre le 22 et le 26 décembre 2026.",
         "feds": ["wnbf", "wnbf-belgium", "wnbf-france", "wnbf-netherlands", "wnbf-uk", "wnbf-ireland", "wnbf-europe"],
         "title": "WNBF en Belgique et en France : licence, tests, dates 2027",
         "description": "Concourir à la WNBF : licence, inscription, polygraphe, test d'urine, catégories, carte pro et dates 2027 (Lion Cup à Bruxelles, Heroes Cup à Montargis).",
@@ -50,8 +50,9 @@ PAGES = [
 </tbody></table></div>
 <p>Ajoute le tan, le trajet, l'hôtel et la tenue. Le total réel est sur la page <a href="/premiere-competition/budget/">budget</a>.</p>
 <h2>Quelles catégories ?</h2>
-<p>Chez les hommes : Men's Physique, Classic Physique et Bodybuilding. Chez les femmes : Bikini, Figure, Fit Body et Women's Bodybuilding. Pas de Wellness à la WNBF. Pour choisir, lis la page <a href="/premiere-competition/categories/">catégories</a>.</p>
-<p>En France, les classes sont Open, Novice (première compète ou jamais placé), Teen (15 à 19 ans), Junior (15 à 23 ans) et Masters (40 ans et plus).</p>
+<p>Chez les hommes : Men's Physique, Classic Physique et Bodybuilding. Chez les femmes : Bikini, Figure, Fit Body et Women's Bodybuilding. Il y a aussi le bodybuilding en fauteuil roulant. Pas de Wellness à la WNBF. Pour choisir, lis la page <a href="/premiere-competition/categories/">catégories</a>.</p>
+<p>Nouveau pour 2027 : le site mondial annonce une catégorie Fitness Model chez les femmes, avec moins de muscle et un physique moins sec qu'en Bikini. Les critères complets ne sont pas encore publiés, et elle n'est pas dans les classes de la Heroes Cup 2027.</p>
+<p>En France, les classes sont Open, Novice (première compète ou jamais placé), Teen (15 à 19 ans), Junior (15 à 23 ans) et Masters (40 ans et plus). Avant 18 ans, il faut l'accord d'un parent. Le règlement mondial prévoit aussi une classe Debut : ta première fois dans une catégorie, toutes fédérations confondues. Elle n'existe pas à chaque show.</p>
 <h2>Je peux concourir dans un autre pays que le mien ?</h2>
 <p>Oui, mais c'est ta fédération nationale qui fixe la condition. Regarde sa règle avant de payer quoi que ce soit.</p>
 <ul>
@@ -60,7 +61,8 @@ PAGES = [
 <li><strong>Tu viens d'un autre pays et tu veux venir ici</strong> : prends la licence de la WNBF de ton pays. S'il n'y en a pas, la WNBF Belgium peut t'en donner une.</li>
 </ul>
 <h2>Comment on passe pro ?</h2>
-<p>À la Heroes Cup, le premier de chaque catégorie reçoit la carte pro s'il y a au moins 8 athlètes (5 en Fit Body). La Lion Cup est la seule compétition de Belgique qui donne accès au statut pro WNBF. Les cartes pro des autres fédérations ne sont pas reprises par la WNBF France.</p>
+<p>Tu gagnes ta catégorie en Open, et il faut assez d'athlètes dedans. Le règlement mondial 2026 demande au moins 8 athlètes en Men's Physique, en Classic, en Bodybuilding et en Bikini, 5 en Figure, en Fit Body et en Women's Bodybuilding, avec un jury d'au moins 7 juges. Les Masters ont leur propre carte pro, à partir de 5 athlètes. La carte est validée après un polygraphe et un test d'urine.</p>
+<p>À la Heroes Cup, c'est le premier de chaque catégorie d'au moins 8 athlètes (5 en Fit Body). Sinon, c'est le vainqueur général de la catégorie, si les juges valident. En Belgique, la Lion Cup est la seule compétition qui donne accès au statut pro WNBF. Les cartes pro des autres fédérations ne sont pas reprises par la WNBF France.</p>
 {cta_test}
 """,
         "faq": [
@@ -74,6 +76,10 @@ PAGES = [
              "Non. Tout doit être payé avant, polygraphe et inscription compris, et le rendez-vous du polygraphe se prend à l'avance."),
         ],
         "sources": [
+            ("WNBF, critères de jugement et règles 2026 (document officiel, en anglais)", "https://docs.google.com/document/d/151BXb00D9LTF9d7QIIKYlPcln3-Hexq5YDTrp6Vb7E4/"),
+            ("WNBF, catégories et classes (site mondial, en anglais)", "https://worldnaturalbb.com/competitor-info/category-division-class-info/"),
+            ("WNBF, carte pro et qualification aux Mondiaux (site mondial, en anglais)", "https://worldnaturalbb.com/competitor-info/pro-rules-worlds-qualification/"),
+            ("WNBF, catégorie Fitness Model annoncée pour 2027 (en anglais)", "https://worldnaturalbb.com/competition-category/fitness-model/"),
             ("WNBF Belgium, Lion Cup 2027", "https://wnbf.be/"),
             ("WNBF France, règlement", "https://wnbf.fr/fr/reglement/"),
             ("WNBF France, antidopage", "https://wnbf.fr/en/anti-dopage"),
@@ -309,7 +315,7 @@ PAGES = [
         "parent": "/premiere-competition/",
         "nav": "Les catégories",
         "carte": "Men's Physique, Classic, Bodybuilding : ce qu'on juge et comment choisir.",
-        "updated": LU, "lu_le": LU, "lu": "Lues entre le 22 et le 25 décembre 2026.",
+        "updated": "2026-12-26", "lu_le": LU, "lu": "Lues entre le 22 et le 26 décembre 2026.",
         "title": "Quelle catégorie choisir en bodybuilding naturel ?",
         "description": "Les catégories du bodybuilding naturel : tenue, poses, ce que les juges regardent, différences entre WNBF, NPC, AFBBN et NCOBB, et comment choisir.",
         "h1": "Quelle catégorie choisir pour ta première compète",
@@ -320,9 +326,10 @@ PAGES = [
 <p>Avec les règles de la WNBF.</p>
 <div class="tablewrap"><table><thead><tr><th></th><th>Men's Physique</th><th>Classic Physique</th><th>Bodybuilding</th></tr></thead><tbody>
 <tr><td><strong>On cherche</strong></td><td>Un V marqué, une taille fine, un physique athlétique et équilibré</td><td>Les lignes et les proportions, avec du muscle et une taille fine</td><td>Le plus de muscle, de densité et de condition, sans point faible</td></tr>
-<tr><td><strong>Tenue</strong></td><td>Short de scène</td><td>Slip noir plus couvrant</td><td>Slip échancré uni</td></tr>
+<tr><td><strong>La note</strong></td><td>2 rounds : symétrie et tonus, puis présentation (short, allure, marche)</td><td>Symétrie 50 %, muscle 25 %, présentation&nbsp;25 %</td><td>Symétrie 50 %, muscle et condition&nbsp;50 %</td></tr>
+<tr><td><strong>Tenue</strong></td><td>Short de scène au-dessus du genou, 15 à 28 cm d'entrejambe</td><td>Slip noir sans motif, 5 à 11,4 cm de large sur le côté. Le slip de bodybuilding est refusé</td><td>Slip de posing en V, d'une seule couleur, ni brillant ni transparent</td></tr>
 <tr><td><strong>Poses</strong></td><td>4 quarts de tour, une main sur la hanche</td><td>4 quarts de tour, 5 poses imposées, 2 poses au choix</td><td>4 quarts de tour, 9 poses imposées</td></tr>
-<tr><td><strong>Passage seul</strong></td><td>Présentation de quelques secondes</td><td>Routine de 60 secondes</td><td>Routine de 60 secondes</td></tr>
+<tr><td><strong>Passage seul</strong></td><td>30 secondes de présentation, parfois 15 dans les gros shows</td><td>Routine de 60 secondes, surtout des poses de Classic</td><td>Routine de 60 secondes, qui ne compte pas dans le classement</td></tr>
 </tbody></table></div>
 <h2>Comment choisir ?</h2>
 <ol>
@@ -332,11 +339,11 @@ PAGES = [
 </ol>
 <h2>Mes jambes sont en retard, je fais du Men's Physique ?</h2>
 <p>Pas forcément. Le short cache une partie des cuisses, mais tes mollets se voient et tes jambes comptent dans l'équilibre. Un bas du corps en retard, ça se travaille, quelle que soit la catégorie. Choisis d'abord ce que tu veux présenter.</p>
-<p>Ça dépend aussi de la fédération : à l'AFBBN, le règlement 2026 dit que les cuisses ne sont pas évaluées en Men Physique.</p>
+<p>Ça dépend aussi de la fédération : à l'AFBBN, le règlement 2026 dit que les cuisses ne sont pas évaluées en Men Physique. À la WNBF, les critères écrits décrivent surtout le haut du corps, mais ils demandent un physique équilibré, et tes mollets se montrent de profil et de dos.</p>
 <h2>Et chez les femmes ?</h2>
 <p>De la moins à la plus musclée :</p>
 <ul>
-<li><strong>WNBF</strong> : Bikini, Figure, Fit Body, Women's Bodybuilding.</li>
+<li><strong>WNBF</strong> : Bikini, Figure, Fit Body, Women's Bodybuilding. Pour 2027, le site mondial annonce aussi le Fitness Model, en dessous du Bikini.</li>
 <li><strong>NPC</strong> : Fit Model, Bikini, Wellness, Figure, Women's Physique, Women's Bodybuilding.</li>
 </ul>
 <p>Attention aux noms : le Fit Body de la WNBF est très musclé, le Fit Model de la NPC est la catégorie la moins musclée. Et la WNBF n'a pas de Wellness.</p>
@@ -356,6 +363,7 @@ PAGES = [
 <tr><td>NCOBB</td><td>First Year, Novice</td><td>Under 21, Under 25</td><td>40 ans et plus</td></tr>
 <tr><td>NPC Worldwide</td><td>True Novice</td><td>Junior 18-23 ans</td><td>35 ans et plus</td></tr>
 </tbody></table></div>
+<p>À la WNBF, le règlement mondial prévoit aussi une classe Debut : ta première fois dans une catégorie, toutes fédérations confondues. Elle n'existe pas à chaque show. Le règlement autorise aussi à s'inscrire dans deux classes le même jour, par exemple Novice et Open.</p>
 {cta_test}
 """,
         "faq": [
@@ -367,6 +375,9 @@ PAGES = [
              "Ça dépend de la fédération. À la WNBF, il est au choix. À l'AFBBN, il fait partie des 12 poses du règlement 2026."),
         ],
         "sources": [
+            ("WNBF, critères de jugement et règles 2026 (document officiel, en anglais)", "https://docs.google.com/document/d/151BXb00D9LTF9d7QIIKYlPcln3-Hexq5YDTrp6Vb7E4/"),
+            ("WNBF, catégories et classes (site mondial, en anglais)", "https://worldnaturalbb.com/competitor-info/category-division-class-info/"),
+            ("WNBF, catégorie Fitness Model annoncée pour 2027 (en anglais)", "https://worldnaturalbb.com/competition-category/fitness-model/"),
             ("AFBBN, guide des catégories", "https://afbbn.fr/guide-categories-afbbn/"),
             ("WNBF Australia, critères du Figure (en anglais)", "https://wnbfaustralia.com/divisions/figure"),
             ("NPC, catégorie Fit Model (en anglais)", "https://npcnewsonline.com/fit-model/"),
@@ -501,7 +512,7 @@ PAGES = [
         "parent": "/premiere-competition/",
         "nav": "Le jour J",
         "carte": "Le déroulé de la journée, ton sac et ce qu'il ne faut pas changer.",
-        "updated": LU, "lu_le": LU,
+        "updated": "2026-12-26", "lu_le": LU, "lu": "Lues entre le 22 et le 26 décembre 2026.",
         "title": "Jour J d'une compétition de bodybuilding : déroulé, sac, erreurs",
         "description": "Le jour d'une compétition de bodybuilding naturel : enregistrement, polygraphe, tan, préjugements, finales. La liste du sac, ce qu'il ne faut pas changer.",
         "h1": "Le jour J : comment ça se passe",
@@ -518,7 +529,7 @@ PAGES = [
 <li><strong>Le préjugement.</strong> Les juges comparent les athlètes en ligne : quarts de tour, puis poses.</li>
 <li><strong>Les finales.</strong> Ton passage seul, puis les résultats.</li>
 </ol>
-<p>Les horaires bougent presque toujours. Arrive tôt et garde de quoi t'occuper.</p>
+<p>Les horaires bougent presque toujours. Arrive tôt et garde de quoi t'occuper. Selon le show, le préjugement et les finales sont séparés, ou tout s'enchaîne d'une traite.</p>
 <h2>Un exemple réel</h2>
 <p>À la Heroes Cup 2027, à Montargis, le polygraphe se passe sur rendez-vous du mercredi au vendredi. Le vendredi, tu fais ton enregistrement entre 10 h et 16 h, puis tu as la réunion des athlètes à 18 h. Les femmes et le Men's Physique passent le samedi, le Classic et le Bodybuilding le dimanche. Donc si tu viens de loin, prévois au moins une nuit sur place.</p>
 <h2>Qu'est-ce que je mets dans mon sac ?</h2>
@@ -538,18 +549,20 @@ PAGES = [
 <p>Le but, c'est de kiffer. Les gens dans la salle te jugent beaucoup moins que toi tu te juges. Respire, souris, et tiens tes poses jusqu'au bout, même quand les juges regardent quelqu'un d'autre.</p>
 <p>Viens avec quelqu'un si tu peux. Il s'occupe du sac, des horaires et du téléphone, et toi tu restes dans ton truc.</p>
 <h2>Et une fois que c'est fini ?</h2>
-<p>Demande un retour aux juges, c'est souvent possible et ça te dit quoi travailler. Profite de la soirée. Ensuite, tu remontes de façon organisée, et tu fais le bilan quelques jours plus tard, à froid.</p>
+<p>Demande ton retour des juges, ça te dit quoi travailler. Mais passe par la voie officielle : à la WNBF, écrire en privé à un juge à propos du jugement est interdit, et le règlement prévoit une disqualification à vie. La réunion des athlètes t'explique comment le retour arrive.</p>
+<p>Profite de la soirée. Ensuite, tu remontes de façon organisée, et tu fais le bilan quelques jours plus tard, à froid.</p>
 {cta_test}
 """,
         "faq": [
             ("Combien de temps dure une journée de compétition ?",
              "Souvent du matin au soir. Entre l'enregistrement, le préjugement et les finales, il y a beaucoup d'attente. Prévois tes repas pour toute la journée."),
             ("Que se passe-t-il si les juges ne m'appellent pas dans les premiers ?",
-             "Rien de spécial. Les juges comparent par groupes. Reste bien placé et garde ta pose, tu es toujours regardé."),
+             "Ça ne dit pas forcément ton classement. Les juges comparent par groupes, et le règlement de la WNBF le précise : ils peuvent te déplacer pour l'éclairage, ou mettre un premier évident de côté pour départager les suivants. Reste bien placé et garde ta pose, tu es toujours regardé."),
             ("Peut-on venir seul à sa première compétition ?",
              "Oui, mais c'est plus confortable à deux. Si quelqu'un t'accompagne en coulisses, il lui faut souvent un pass coach payant."),
         ],
         "sources": [
+            ("WNBF, critères de jugement et règles 2026 (document officiel, en anglais)", "https://docs.google.com/document/d/151BXb00D9LTF9d7QIIKYlPcln3-Hexq5YDTrp6Vb7E4/"),
             ("WNBF France, programme de la Heroes Cup Pro 2027", "https://wnbf.fr/en/competitions/heroes-cup-pro-2027"),
         ],
     },
@@ -558,7 +571,7 @@ PAGES = [
         "parent": "/premiere-competition/",
         "nav": "Le posing",
         "carte": "Les poses de chaque catégorie en photo, et comment t'entraîner chaque jour.",
-        "updated": LU, "lu_le": LU, "lu": "Lues entre le 22 et le 25 décembre 2026.",
+        "updated": "2026-12-26", "lu_le": LU, "lu": "Lues entre le 22 et le 26 décembre 2026.",
         "title": "Posing en bodybuilding naturel : les poses par catégorie",
         "description": "Le posing pour une première compétition : les poses imposées en Men's Physique, Classic et Bodybuilding en photos, quand commencer, 10 minutes par jour.",
         "h1": "Le posing : quoi travailler et quand commencer",
@@ -576,20 +589,21 @@ PAGES = [
 <p>Plus le show approche, plus tu en fais.</p>
 <h2>L'erreur à éviter dans ta catégorie</h2>
 <ul>
-<li><strong>Men's Physique : te contracter comme en bodybuilding.</strong> Ça doit avoir l'air facile. À la WNBF, tu fais 4 quarts de tour, une main sur la hanche, puis une courte présentation seul.</li>
-<li><strong>Classic Physique : faire les versions du bodybuilding.</strong> En Classic, les bras ne sont pas symétriques et la taille reste visible. À la WNBF, tu fais 4 quarts de tour, 5 poses imposées, puis 2 au choix.</li>
+<li><strong>Men's Physique : te contracter comme en bodybuilding.</strong> Ça doit avoir l'air facile. À la WNBF, tu fais 4 quarts de tour, une main sur la hanche, puis un passage seul de 30 secondes, parfois 15 dans les gros shows. Pendant ce passage, pas de pose tenue plus de 3 secondes.</li>
+<li><strong>Classic Physique : faire les versions du bodybuilding.</strong> À la WNBF, le double biceps de face se présente asymétrique : une jambe sur le côté, une main ouverte ou la hanche décalée. Le side chest se fait poings contre la hanche. Tu fais 4 quarts de tour, 5 poses imposées, puis 2 au choix, sans lat spread ni most muscular.</li>
 <li><strong>Bodybuilding : oublier les jambes.</strong> Elles se jugent sur chaque pose, alors contracte depuis les pieds. À la WNBF, tu fais 4 quarts de tour, puis les 9 poses imposées, dans l'ordre des photos plus haut.</li>
 </ul>
 <p>Avant ton show, compare toujours avec le règlement de ta fédération, parce que les poses changent.</p>
 <h2>Et la routine libre ?</h2>
 <p>Ça dépend de ta fédération, pas seulement de ta catégorie :</p>
 <ul>
-<li><strong>WNBF</strong> : 60 secondes en musique, en Classic et en Bodybuilding. Elle ne compte pas dans ton classement.</li>
+<li><strong>WNBF, en Bodybuilding</strong> : 60 secondes en musique. Elle ne compte pas dans ton classement. Dans les gros shows, seuls certains athlètes la font. Pas de vulgarité dans ta musique.</li>
+<li><strong>WNBF, en Classic</strong> : 60 secondes, après le préjugement. Surtout des poses de Classic, sans accessoire. Là, le règlement ne dit pas qu'elle est hors classement, et ta présentation vaut 25 % de la note : soigne-la.</li>
 <li><strong>NPC</strong> : 60 secondes au plus, en Classic et en Bodybuilding, pendant les finales. Parfois seulement pour les premiers.</li>
 <li><strong>AFBBN</strong> : pas de routine en solo en 2026. Tu fais tes poses, puis le posedown.</li>
 <li><strong>NCOBB</strong> : la page du Grand Prix annonce une musique de routine, sans les détails pour l'instant.</li>
 </ul>
-<p>En Men's Physique, il n'y en a pas. Si tu as une routine, choisis des poses qui montrent tes points forts, et évite celles qui montrent le reste. Envoie ta musique dans les délais de l'organisateur.</p>
+<p>En Men's Physique, il n'y en a pas : tu as ton passage seul. Si tu as une routine, choisis des poses qui montrent tes points forts, et évite celles qui montrent le reste. Envoie ta musique dans les délais de l'organisateur.</p>
 {cta_test}
 """,
         "faq": [
@@ -598,9 +612,10 @@ PAGES = [
             ("Peut-on apprendre le posing seul ?",
              "Tu peux apprendre les poses seul, avec des photos et la vidéo. Pour les détails, un regard extérieur aide beaucoup, parce que tu ne vois pas tes propres erreurs."),
             ("Le posing compte-t-il dans la note ?",
-             "Oui, directement ou non. À l'AFBBN, il vaut 20 % de la note en Classic et en Men Physique en 2026. À la WNBF, la présentation fait partie des critères en Men's Physique et en Classic."),
+             "Oui, directement ou non. À la WNBF, la présentation vaut 25 % de la note en Classic, et c'est le deuxième round en Men's Physique. En Bodybuilding, le posing n'est pas noté lui-même, mais il change ce que les juges voient de ta symétrie et de ton muscle. À l'AFBBN, il vaut 20 % de la note en Classic et en Men Physique en 2026."),
         ],
         "sources": [
+            ("WNBF, critères de jugement et règles 2026 (document officiel, en anglais)", "https://docs.google.com/document/d/151BXb00D9LTF9d7QIIKYlPcln3-Hexq5YDTrp6Vb7E4/"),
             ("NPC, règles du Bodybuilding (en anglais)", "https://npcnewsonline.com/official-bodybuilding-rules/"),
             ("NPC, règles du Classic Physique (en anglais)", "https://npcnewsonline.com/classic-physique/"),
             ("AFBBN, fiche Bodybuilding hommes 2026 (PDF)", "https://afbbn.fr/wp-content/uploads/2025/12/BODY-homme-2026.pdf"),
