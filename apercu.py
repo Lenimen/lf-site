@@ -61,6 +61,13 @@ def main(sortie, chemins):
     images = {i: data(i) for i in sorted(set(re.findall(r'data-i="([^"]+)"', corps)))}
     choix = "".join(f'<option value="{cle(p["path"])}">{build.esc(p["nav"])}</option>' for p in choisies)
     titre = "Le nouveau site thelfmethod.com, en aperçu"
+    resume = (f"Aperçu de relecture du site de bodybuilding naturel thelfmethod.com, {len(choisies)} pages : calendrier 2027 avec frise de prépa, "
+              "première compétition, catégories, posing guidé, budget, fédérations, coaching. Version de travail : elle peut être en avance sur le site en ligne.")
+    # Une seule page demandée (« donne-moi la page Qui je suis ») : l'aperçu s'ouvre dessus et porte son nom.
+    depart = "p" if any(p["path"] == "/" for p in choisies) else cle(choisies[0]["path"])
+    if len(choisies) == 1:
+        titre = f'{choisies[0]["nav"]} : la page seule, en aperçu'
+        resume = f'Aperçu de relecture d\'une page du site thelfmethod.com : {choisies[0]["nav"]}. Version de travail : elle peut être en avance sur le site en ligne.'
     texte = "Page à relire"
     site_js = open("assets/site.js", encoding="utf-8").read()
     js = """const SRC=document.documentElement.outerHTML;document.querySelectorAll('img[data-i]').forEach(i=>i.src=I[i.dataset.i]);
@@ -77,9 +84,11 @@ S.onchange=()=>{if(cadre){ici=S.value;cadre.contentWindow.postMessage({va:ici},'
 addEventListener('message',e=>{if(CADRE&&e.source===parent&&e.data?.va)go(e.data.va);else if(cadre&&e.source===cadre.contentWindow&&e.data?.page){ici=e.data.page;S.value=ici}});
 if(CADRE)ici=document.body.dataset.ici;else{V.querySelector(large()?'[value=ordi]':'[value=tel]').checked=true;V.addEventListener('change',vue);addEventListener('resize',taille)}
 go(ici);"""
+    assert js.count("||'p'") == 2
+    js = js.replace("||'p'", "||'" + depart + "'")
     with open(sortie, "w", encoding="utf-8") as fh:
         fh.write(f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-                 f'''<meta name="robots" content="noindex"><title>{titre}</title><meta name="claude:search" content="Aperçu de relecture du site de bodybuilding naturel thelfmethod.com, 19 pages : calendrier 2027 avec frise de prépa, première compétition, catégories, posing guidé, budget, fédérations, coaching. Rien n'est en ligne."><style>{css}</style></head><body>'''
+                 f'''<meta name="robots" content="noindex"><title>{titre}</title><meta name="claude:search" content="{build.esc(resume)}"><style>{css}</style></head><body>'''
                  f'<div class="barre"><label for="choix" class="cache">{texte}</label><select id="choix">{choix}</select>'
                  f'<fieldset id="vue"><legend class="cache">Taille d\'écran</legend><label><input type="radio" name="vue" value="tel">Téléphone</label><label><input type="radio" name="vue" value="ordi">Ordinateur</label></fieldset></div>'
                  f'{corps}<div id="absent" role="status" hidden>Cette page n\'est pas dans l\'aperçu.</div><script>const I={json.dumps(images)};{js}\n{site_js}</script></body></html>')
