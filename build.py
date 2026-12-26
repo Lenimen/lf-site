@@ -138,7 +138,7 @@ def layout(page, body, jsonld):
 {body}
 </main>
 <footer><div>
-<nav aria-label="Toutes les pages">{pied}<a href="https://www.instagram.com/leni_fit_/">Instagram @leni_fit_</a><a href="{APP}/?source=site-pied">L'app LF</a></nav>
+<nav aria-label="Toutes les pages"><a href="/">Accueil</a>{pied}<a href="https://www.instagram.com/leni_fit_/">Instagram @leni_fit_</a><a href="{APP}/?source=site-pied">L'app LF</a></nav>
 <p>LF Coaching · Leni Fauconnier · coaching en ligne en bodybuilding naturel (Belgique, France)</p>
 <p class="small">Page mise à jour le {date_fr(page.get("updated", TODAY))}. Les informations sur les fédérations et les dates peuvent changer : vérifie toujours sur le site de la fédération avant de t'inscrire.</p>
 </div></footer>
@@ -336,14 +336,6 @@ def outil_budget_html():
 </form>"""
 
 
-def prochains_html(data):
-    """Les shows confirmés au jour près en Belgique et en France, avec leur frise."""
-    feds = {f["id"]: f for f in data["federations"]}
-    rows = sorted((s for s in data["shows"] if au_jour(s) and s["pays"] in ("Belgique", "France") and TODAY <= s["date_debut"] < "2028"),
-                  key=lambda s: s["date_debut"])
-    return '<div class="cal large" data-cal>' + "".join(show_html(s, feds) for s in rows) + "</div>"
-
-
 PILIERS = ["/competitions-naturelles/", "/premiere-competition/", "/federations/"]
 
 
@@ -473,7 +465,7 @@ def build():
         body = "<article>" + (dessinee(p) if p.get("design") else p["body"]).format(
                                  **ctx, app=APP, departs=departs_html(data), calendrier=calendar_html(data),
                                  shows=federation_shows_html(data, p.get("feds", [])),
-                                 fleche=ic("fleche"), outil_date=outil_date_html(data), prochains=prochains_html(data),
+                                 fleche=ic("fleche"), outil_date=outil_date_html(data),
                                  video_accueil=video_accueil_html(), video_premiere=video_premiere_html(),
                                  faq=faq_html(p["faq"]) if p.get("faq") else "",
                                  outil_posing=pages_design.outil_posing(), outil_budget=outil_budget_html(),

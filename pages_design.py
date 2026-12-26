@@ -39,7 +39,7 @@ def corps_image(nom, alt, extra=""):
 def outil_posing():
     """L'entraîneur : une pose, 20 secondes, la suivante. Sans JavaScript : les poses de chaque catégorie, en photo."""
     listes = "".join(f'<ol class="fiche defile" data-v="{c}" tabindex="0" aria-label="Les poses en {n}">' + "".join(
-        f'<li>{corps_image(img, f"Leni, {n}, {t}")}<span>{t}</span></li>' for t, img in POSES[c]) + "</ol>" for c, n in CATS)
+        f'<li><div class="pose-vue">{corps_image(img, f"Leni, {n}, {t}")}</div><span>{t}</span></li>' for t, img in POSES[c]) + "</ol>" for c, n in CATS)
     return f"""<div class="choix entraine" data-posing>
 {onglets("cat", CATS)}
 <button type="button" class="btn clair" data-go>Lancer 20 secondes par pose</button>
@@ -124,8 +124,15 @@ DESIGN = {
         "accroche": "De la construction jusqu'à la scène, en naturel.",
         "photo": ("estrade", 1170, 1405, "Leni en double biceps de face sur une estrade rouge", "50% 24%"),
         "bouton": ("{app}/?source=site-accompagnement#scene", "Faire le test : es-tu prêt ?"),
-        "corps": """<section class="pas sombre"><h2>Chaque semaine</h2>
-<ul class="coches grandes"><li>Ton programme et ta diète</li><li>Ton bilan, je te réponds en vidéo</li><li>Tes exécutions corrigées</li><li>Ton posing corrigé</li></ul></section>
+        "corps": """<section class="pas sombre"><h2>Ce que tu as</h2>
+<ul class="tuiles">
+<li><b>Un plan à toi</b>Ton programme et ta diète, ajustés quand il faut.</li>
+<li><b>Un bilan par semaine</b>Je te réponds en vidéo.</li>
+<li><b>Tes vidéos corrigées</b>Tes exécutions et ton posing.</li>
+<li><b>Un appel par semaine en prépa</b>On fait tes poses en direct.</li>
+<li><b>Moi, sur WhatsApp</b>Réponse sous 24 h en semaine. En prépa, dimanche compris.</li>
+<li><b>Ton app</b>Séances, diète, bilans, vidéos et timeline. Réservée à mes élèves.</li>
+</ul></section>
 <section class="pas"><h2>Comment ça démarre</h2>
 <ol class="etapes"><li><b>Le test</b>3 minutes, tu vois où tu en es.</li><li><b>L'appel</b>On voit si ça colle. Le prix, je te le donne là.</li><li><b>La timeline</b>La date, puis les grandes étapes.</li><li><b>6 mois</b>On avance par blocs, et on continue si tu veux.</li></ol>
 <div class="oui-non"><div><h3>Pour toi si</h3><ul class="coches"><li>Tu veux monter sur scène en naturel</li><li>Tu suis ce que tu fais</li><li>Tu veux être accompagné</li></ul></div><div><h3>Pas pour toi si</h3><ul class="croix"><li>Tu prends des produits dopants</li><li>Tu veux un plan tout fait</li></ul></div></div></section>""",
@@ -219,6 +226,6 @@ def applique(pages):
         d = DESIGN.get(p["path"])
         if not d:
             continue
-        p["design"], p["updated"] = d, "2026-12-25"
+        p["design"], p["updated"] = d, max(p["updated"], "2026-12-25")
         if d.get("faq_sans"):
             p["faq"] = [q for i, q in enumerate(p["faq"]) if i not in d["faq_sans"]]

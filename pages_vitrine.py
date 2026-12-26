@@ -1,17 +1,32 @@
 # Pages « vitrine » du site : l'accueil et la première compète (design du 22/12/2026).
 # Elles dessinent leur propre haut de page ("pleine": True). Titres, descriptions et FAQ restent dans pages.py.
 # Mêmes règles que pages.py : façon de parler de Leni, pas d'accolade littérale, le comment reste dans le coaching.
-# Champs en plus : {fleche} (icône), {outil_date} (calcul du début de sèche), {prochains} (shows BE et FR),
-# {video_accueil}, {video_premiere} (voir VIDEOS dans build.py).
+# Champs en plus : {fleche} (icône), {outil_date} (calcul du début de sèche), {video_accueil}, {video_premiere} (voir VIDEOS dans build.py).
 
 ACCUEIL = """
 <section class="hero">
 <div class="hero-txt">
 <h1>Bodybuilding naturel : prépare ta première scène</h1>
-<p>Je suis Leni, athlète naturel en compétition et coach. Les dates, les fédérations, les étapes : tout est là.</p>
-<div class="actions"><a class="btn clair" href="{app}/?source=site-accueil#scene">Fais le test gratuit</a><a class="btn contour" href="/competitions-naturelles/">Voir le calendrier 2027</a></div>
+<p>Je suis Leni, athlète naturel et coach.</p>
+<div class="actions"><a class="btn clair" href="{app}/?source=site-accueil#scene">Fais le test gratuit</a><a class="btn contour" href="#chemin">Par où commencer</a></div>
 </div>
 <div class="hero-img"><img src="/assets/photos/scene-wnbf-1000.webp" srcset="/assets/photos/scene-wnbf-640.webp 640w, /assets/photos/scene-wnbf-1000.webp 1000w" sizes="(max-width:800px) 100vw, 50vw" alt="Leni Fauconnier sur la scène de la WNBF, en Men's Physique" width="1000" height="1300" fetchpriority="high"></div>
+</section>
+
+<section class="pas sombre" id="chemin">
+<h2>T'en es où ?</h2>
+<fieldset class="choix corps">
+<legend class="cache">Touche ta situation</legend>
+<div class="onglets"><label><input type="radio" name="ou" value="mp" checked>Je découvre</label><label><input type="radio" name="ou" value="cp">J'ai un show</label><label><input type="radio" name="ou" value="bb">Je me lance</label></div>
+<div class="scene">
+<img src="/assets/photos/pose-mp-face.webp" data-v="mp" alt="Leni en Men's Physique, de face" width="630" height="1099" loading="lazy">
+<img src="/assets/photos/pose-cp-cote.webp" data-v="cp" alt="Leni en Classic Physique, side chest" width="630" height="1099" loading="lazy">
+<img src="/assets/photos/pose-bb-double.webp" data-v="bb" alt="Leni en Bodybuilding, double biceps de face" width="630" height="1099" loading="lazy">
+</div>
+<div class="fiche" data-v="mp"><h3>Commence par le guide</h3><p>Ta catégorie, ta fédération, ta date, ton budget. Dans l'ordre.</p><a class="btn clair" href="/premiere-competition/">Ouvrir le guide</a></div>
+<div class="fiche" data-v="cp"><h3>Trouve ton départ</h3><p>Touche ton show dans le calendrier, tu vois quand ta sèche commence.</p><a class="btn clair" href="/competitions-naturelles/">Voir le calendrier</a></div>
+<div class="fiche" data-v="bb"><h3>On le fait ensemble</h3><p>Ton plan, tes bilans en vidéo, ton posing, jusqu'au jour J.</p><a class="btn clair" href="/accompagnement/">Voir le coaching</a></div>
+</fieldset>
 </section>
 
 <section class="moitie inverse">
@@ -26,47 +41,6 @@ ACCUEIL = """
 </ul>
 <p>Formé EREPS niveau 4 et NASM. La saison 2027 est en préparation.</p>
 <a class="lien" href="/a-propos/">Qui je suis {fleche}</a>
-</div>
-</section>
-
-<section class="bande">
-<div class="deux">
-<div><h2>Quand commencer ta sèche ?</h2>
-<p>Au naturel, compte 16 à 30 semaines selon ton taux de gras de départ et ton expérience. Choisis un show, tu vois tes dates.</p></div>
-{outil_date}
-</div>
-</section>
-
-<section class="bande sans-haut">
-<div class="titre-ligne"><h2>Ta première compète, dans l'ordre</h2><a class="lien" href="/premiere-competition/">Tout le guide {fleche}</a></div>
-<div class="rail" tabindex="0" role="group" aria-label="Les étapes de la première compète">
-<a class="photo" href="/premiere-competition/categories/"><img src="/assets/photos/pose-mp-face.webp" class="entier" alt="" width="630" height="1099" loading="lazy"><strong>Ta catégorie</strong><span>Ce qu'on juge, et comment choisir</span></a>
-<a class="photo" href="/federations/"><img src="/assets/photos/podium-222.webp" alt="" width="222" height="365" loading="lazy"><strong>Ta fédération</strong><span>Qui teste, comment, depuis quand</span></a>
-<a class="photo" href="/premiere-competition/combien-de-temps/"><img src="/assets/photos/poulie-480.webp" alt="" width="480" height="597" loading="lazy"><strong>La durée</strong><span>16 à 30 semaines de sèche</span></a>
-<a class="photo" href="/premiere-competition/posing/"><img src="/assets/photos/pose-cp-cote.webp" class="entier" alt="" width="630" height="1099" loading="lazy"><strong>Le posing</strong><span>Des mois, pas 8 semaines</span></a>
-<a class="photo" href="/premiere-competition/budget/"><img src="/assets/photos/medailles-480.webp" alt="" width="480" height="744" loading="lazy"><strong>Le budget</strong><span>275 à 535 € pour monter sur scène</span></a>
-<a class="photo" href="/premiere-competition/jour-j/"><img src="/assets/photos/coulisses-480.webp" alt="" width="480" height="640" loading="lazy"><strong>Le jour J</strong><span>De l'enregistrement aux finales</span></a>
-</div>
-</section>
-
-<section class="bande claire">
-<div class="titre-ligne"><h2>Les shows confirmés en Belgique et en France</h2><a class="lien" href="/competitions-naturelles/">Tout le calendrier {fleche}</a></div>
-{prochains}
-</section>
-
-<section class="moitie sombre">
-<img src="/assets/photos/salle-1000.webp" srcset="/assets/photos/salle-480.webp 480w, /assets/photos/salle-1000.webp 1000w" sizes="(max-width:800px) 100vw, 50vw" alt="Leni debout dans une salle de musculation" width="1000" height="1252" loading="lazy">
-<div>
-<h2>Le coaching</h2>
-<p>J'accompagne des pratiquants naturels, de la construction jusqu'à la scène.</p>
-<ul class="coches">
-<li>Un programme et une diète à toi</li>
-<li>Un bilan chaque semaine, je te réponds en vidéo</li>
-<li>Tes exécutions et ton posing corrigés en vidéo</li>
-<li>Ta catégorie, ta fédération, ta date</li>
-</ul>
-<p>C'est payant, et on commence toujours par un appel pour voir si ça colle.</p>
-<a class="btn clair" href="/accompagnement/">Voir l'accompagnement</a>
 </div>
 </section>
 
@@ -143,7 +117,7 @@ PREMIERE = """
 <div class="stories" data-stories>
 <ol tabindex="0" aria-label="Les 5 temps d'une prépa">
 <li><img src="/assets/photos/rowing-1000.webp" srcset="/assets/photos/rowing-480.webp 480w, /assets/photos/rowing-1000.webp 1000w" sizes="(max-width:800px) 100vw, 460px" alt="Leni en rowing poitrine appuyée à la salle" width="1000" height="1244" loading="lazy"><div><h3>Construire</h3><p>Du muscle, un carnet, une diète suivie. Toute l'année.</p></div></li>
-<li><img src="/assets/photos/poulie-480.webp" alt="Leni de dos, tirage à la poulie" width="480" height="597" loading="lazy"><div><h3>Sécher</h3><p>16 à 30 semaines, avec des pauses.</p></div></li>
+<li><img src="/assets/photos/pose-cp-abdos.webp" class="entier" alt="Leni sec, pose abdos et cuisses" width="630" height="1099" loading="lazy"><div><h3>Sécher</h3><p>16 à 30 semaines, avec des pauses.</p></div></li>
 <li><img src="/assets/photos/coulisses-900.webp" srcset="/assets/photos/coulisses-480.webp 480w, /assets/photos/coulisses-900.webp 900w" sizes="(max-width:800px) 100vw, 460px" alt="Leni de dos dans les coulisses d'un show, tan posé" width="900" height="1200" loading="lazy"><div><h3>Lever le pied</h3><p>Prêt en avance, tu évacues la fatigue.</p></div></li>
 <li><img src="/assets/photos/scene-wnbf-1000.webp" srcset="/assets/photos/scene-wnbf-640.webp 640w, /assets/photos/scene-wnbf-1000.webp 1000w" sizes="(max-width:800px) 100vw, 460px" alt="Leni Fauconnier sur la scène de la WNBF, en Men's Physique" width="1000" height="1300" loading="lazy"><div><h3>Monter sur scène</h3><p>Tan, préjugements, finales.</p></div></li>
 <li><img src="/assets/photos/trophee-900.webp" srcset="/assets/photos/trophee-480.webp 480w, /assets/photos/trophee-900.webp 900w" sizes="(max-width:800px) 100vw, 460px" alt="Leni avec son trophée et ses médailles" width="900" height="893" loading="lazy"><div><h3>Remonter</h3><p>L'après se prépare autant que la sèche.</p></div></li>
@@ -161,8 +135,8 @@ PREMIERE = """
 </section>
 
 <section class="plein bas pied" id="posing">
-<img src="/assets/photos/pose-cp-cote.webp" alt="Leni en side chest, poings joints, des pieds à la tête" width="630" height="1099" loading="lazy">
-<div>
+<div class="scene"><img src="/assets/photos/pose-cp-cote.webp" alt="Leni en side chest, poings joints" width="630" height="1099" loading="lazy"></div>
+<div class="mots">
 <h2>Sur scène, on juge ce que tu montres</h2>
 <p>Ton posing : 10 minutes après chaque séance, dès aujourd'hui.</p>
 <a class="btn clair" href="/premiere-competition/posing/">M'entraîner avec toi</a>

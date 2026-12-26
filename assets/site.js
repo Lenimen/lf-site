@@ -22,7 +22,7 @@
   // Quand commencer la sèche
   for (const f of document.querySelectorAll('[data-outil]')) {
     const s = f.querySelector('select'), avis = f.querySelector('[data-avis]');
-    const duree = () => Number(f.querySelector('[name=depart]:checked')?.value) || 0;
+    const duree = () => Number(f.querySelector('.departs :checked')?.value) || 0;
     const maj = () => {
       const n = duree(), debut = f.querySelector('[data-n]');
       if (n) { debut.dataset.n = n; f.querySelector('.ligne').style.setProperty('--n', n); }

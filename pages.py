@@ -9,13 +9,34 @@
 PAGES = [
     {
         "path": "/",
-        "updated": "2026-12-22",
+        "updated": "2026-12-26",
         "nav": "Accueil",
         "title": "Coach bodybuilding naturel en ligne · LF Coaching",
         "description": "Coaching en ligne en bodybuilding naturel avec Leni Fauconnier : calendrier des compétitions naturelles en France et en Belgique, guide de la première compète, fédérations.",
         "h1": "Bodybuilding naturel : prépare ta première scène",
         "lead": "Je suis Leni, athlète naturel en compétition et coach. Ici tu trouves ce que j'aurais voulu avoir avant ma première compète : les dates, les fédérations, les étapes.",
         "pleine": True,
+    },
+    {
+        "path": "/premiere-competition/",
+        "menu": "Première compète", "icone": "podium",
+        "updated": "2026-12-25",
+        "nav": "Première compète",
+        "title": "Ta première compétition de bodybuilding naturel : le guide",
+        "description": "Préparer sa première compétition de bodybuilding en naturel : choisir sa catégorie et sa fédération, durée de prépa, posing, budget réel (275 à 535 €), déroulé du jour J.",
+        "h1": "Ta première compète en naturel : par où commencer",
+        "lead": "Catégories, fédérations, tests, posing, durée d'une prépa : au début on n'y comprend rien, et c'est normal. Voilà l'ordre dans lequel je m'y prendrais.",
+        "pleine": True,
+        "faq": [
+            ("Je peux faire deux catégories le même jour ?",
+             "Souvent oui, si tu rentres dans les critères des deux. Par exemple Classic Physique et Bodybuilding. Tu paies une inscription en plus, et tu travailles deux séries de poses. Pour une première, une seule suffit largement."),
+            ("Je peux travailler ou étudier pendant ma prépa ?",
+             "Oui, la plupart des athlètes naturels le font. Regarde quand même tes grosses périodes, comme les examens ou un déménagement, avant de choisir ta date."),
+            ("Je peux y aller seul ?",
+             "Oui, mais c'est plus confortable à deux : quelqu'un gère le sac, les horaires et le téléphone. S'il vient en coulisses, il lui faut souvent un pass payant."),
+            ("Faut-il un coach pour sa première compétition ?",
+             "Ce n'est pas obligatoire, mais une première prépa demande de décider vite sur les calories, la fatigue, le posing et la dernière semaine. Un regard extérieur évite beaucoup d'erreurs. Choisis quelqu'un qui connaît les fédérations naturelles testées."),
+        ],
     },
     {
         "path": "/competitions-naturelles/",
@@ -50,27 +71,6 @@ PAGES = [
              "Une partie est déjà sortie. Au 22 décembre 2026 : Pays-Bas (18 avril et 18 septembre 2027), Royaume-Uni (6 juin, 9 et 10 octobre), Belgique (26 juin), France (25 et 26 septembre), Irlande (26 septembre), Monaco (23 octobre) et le championnat d'Europe à Tarragone (septembre, jour pas annoncé). Les autres pays n'ont rien publié."),
             ("Combien de temps avant le show faut-il commencer la prépa ?",
              "Au naturel, compte 16 à 30 semaines de sèche selon ton taux de gras de départ et ton expérience. Et le posing se travaille bien avant, pas à 8 semaines du show."),
-        ],
-    },
-    {
-        "path": "/premiere-competition/",
-        "menu": "Première compète", "icone": "podium",
-        "updated": "2026-12-25",
-        "nav": "Première compète",
-        "title": "Ta première compétition de bodybuilding naturel : le guide",
-        "description": "Préparer sa première compétition de bodybuilding en naturel : choisir sa catégorie et sa fédération, durée de prépa, posing, budget réel (275 à 535 €), déroulé du jour J.",
-        "h1": "Ta première compète en naturel : par où commencer",
-        "lead": "Catégories, fédérations, tests, posing, durée d'une prépa : au début on n'y comprend rien, et c'est normal. Voilà l'ordre dans lequel je m'y prendrais.",
-        "pleine": True,
-        "faq": [
-            ("Je peux faire deux catégories le même jour ?",
-             "Souvent oui, si tu rentres dans les critères des deux. Par exemple Classic Physique et Bodybuilding. Tu paies une inscription en plus, et tu travailles deux séries de poses. Pour une première, une seule suffit largement."),
-            ("Je peux travailler ou étudier pendant ma prépa ?",
-             "Oui, la plupart des athlètes naturels le font. Regarde quand même tes grosses périodes, comme les examens ou un déménagement, avant de choisir ta date."),
-            ("Je peux y aller seul ?",
-             "Oui, mais c'est plus confortable à deux : quelqu'un gère le sac, les horaires et le téléphone. S'il vient en coulisses, il lui faut souvent un pass payant."),
-            ("Faut-il un coach pour sa première compétition ?",
-             "Ce n'est pas obligatoire, mais une première prépa demande de décider vite sur les calories, la fatigue, le posing et la dernière semaine. Un regard extérieur évite beaucoup d'erreurs. Choisis quelqu'un qui connaît les fédérations naturelles testées."),
         ],
     },
     {
@@ -186,7 +186,7 @@ PAGES = [
     {
         "path": "/accompagnement/",
         "menu": "Coaching", "icone": "bulle",
-        "updated": "2026-12-22",
+        "updated": "2026-12-26",
         "nav": "L'accompagnement",
         "title": "Coaching en ligne en bodybuilding naturel : l'accompagnement",
         "description": "Ce que comprend l'accompagnement LF Coaching : programme, nutrition, bilans vidéo, posing, stratégie de compétition en naturel, pour qui c'est fait et comment ça se passe.",
@@ -198,10 +198,12 @@ PAGES = [
 <li><strong>Un programme d'entraînement et un plan nutritionnel à toi</strong>, adaptés à ton emploi du temps, à ton matériel et à ta progression.</li>
 <li><strong>Un bilan chaque semaine.</strong> Je lis tes données et tes photos, et je te réponds en vidéo.</li>
 <li><strong>Des corrections d'exécution en vidéo.</strong> Tu filmes une série par exercice, je te dis quoi ajuster.</li>
-<li><strong>Le posing.</strong> Tu le travailles chaque jour, je le corrige en vidéo, et pendant la prépa tu peux réserver un appel posing par semaine.</li>
+<li><strong>Le posing.</strong> Tu le travailles chaque jour et je le corrige en vidéo.</li>
+<li><strong>Un appel posing par semaine pendant ta prépa.</strong> On fait tes poses en direct, et tu me dis comment tu vis la sèche.</li>
 <li><strong>Ta stratégie de compétition</strong> : la catégorie, la fédération, la date et le show, puis la préparation jusqu'au jour J.</li>
-<li><strong>Des échanges sur WhatsApp</strong> et des appels quand c'est utile.</li>
-<li><strong>L'accès à la LF Athlete Academy</strong> et à l'app de suivi.</li>
+<li><strong>Moi, sur WhatsApp.</strong> Je te réponds sous 24 h en semaine. Pendant ta prépa, tu peux m'écrire tous les jours, dimanche compris.</li>
+<li><strong>Ton app.</strong> Tes séances, ta diète, tes bilans, tes vidéos corrigées et ta timeline jusqu'au show, au même endroit. Je la développe pour mes élèves, elle leur est réservée.</li>
+<li><strong>La formation LF Athlete Academy</strong>, pour comprendre ce que tu fais et pourquoi.</li>
 </ul>
 <h2>Comment ça se passe</h2>
 <ol>
@@ -222,7 +224,6 @@ PAGES = [
 <li>Tu cherches un plan identique pour tout le monde ou une promesse de résultat sans m'avoir montré ton physique.</li>
 </ul>
 <h2>Ma façon de travailler</h2>
-<p>Tu as moins de 18 ans ? C'est possible, avec la validation d'un parent.</p>
 <p>Je t'explique le pourquoi de chaque décision. Le niveau de sacrifice se discute, dans les limites de ta santé. Pas de fausse urgence : si ce n'est pas le bon moment, je te dis ce qu'il faut faire d'abord.</p>
 <p>Le prix, je le donne en appel, une fois que je sais ce dont tu as besoin.</p>
 <h2>Par où commencer</h2>
@@ -231,13 +232,15 @@ PAGES = [
 """,
         "faq": [
             ("Qu'est-ce que comprend l'accompagnement LF Coaching ?",
-             "Un programme et un plan nutritionnel personnalisés, un bilan vidéo chaque semaine, des corrections d'exécution et de posing en vidéo, la stratégie de compétition (catégorie, fédération, date) et des échanges sur WhatsApp."),
+             "Un programme et un plan nutritionnel personnalisés, un bilan vidéo chaque semaine, des corrections d'exécution et de posing en vidéo, un appel posing par semaine pendant la prépa, une app réservée aux élèves, la stratégie de compétition (catégorie, fédération, date) et des échanges sur WhatsApp."),
             ("Faut-il avoir déjà fait une compétition ?",
              "Non. L'accompagnement est pensé pour préparer une première compétition de bodybuilding naturel, puis les suivantes. Le test gratuit te dit si tu es prêt et ce qu'il te manque."),
             ("Combien coûte l'accompagnement ?",
              "Le prix est donné en appel découverte, après avoir regardé ton niveau et ton objectif."),
             ("Accompagnes-tu des personnes qui prennent des produits dopants ?",
              "Non, uniquement au naturel."),
+            ("J'ai moins de 18 ans, c'est possible ?",
+             "Oui, avec la validation d'un parent."),
         ],
     },
     {
