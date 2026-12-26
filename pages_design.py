@@ -1,6 +1,8 @@
 # Le dessin de toutes les pages sauf l'accueil et la première compète (25/12/2026).
 # Le texte complet reste dans pages.py et pages_phase2.py : ici on décide ce qui se voit d'abord.
-# Chaque page : "grand" (titre affiché), "accroche" (une phrase), puis au choix "faits", "photo", "bouton" et
+# Chaque page : "grand" (titre affiché), "accroche" (une phrase), puis au choix "faits", "photo", "bouton" (et "bouton2", le second, à côté) et
+# "photo" : (nom, largeur, hauteur, texte alternatif, cadrage). Le cadrage est celui de l'ordinateur ; "--tel:x y" ajoute celui du téléphone,
+# où la photo peut devenir une bande courte : y = la hauteur du visage dans la photo, pour qu'il reste visible.
 # "corps" (les blocs interactifs). Tout le reste du texte se range dans « Le détail », replié question par question.
 # "faq_sans" : questions retirées parce que la réponse est déjà juste au-dessus (demande de Leni, 25/12/2026).
 # Mêmes champs que pages_vitrine.py, plus {shows}, {calendrier}, {outil_posing}, {outil_budget}, {outil_depart}.
@@ -65,40 +67,96 @@ def outil_posing():
 </div>"""
 
 
-# L'aperçu de l'app : mêmes écrans que la vraie, données inventées. Aucun élève, aucune photo.
-REPAS = [("Flocons d'avoine, whey, banane", 35, 75, 10), ("Poulet, riz, courgettes", 50, 90, 12),
-         ("Skyr, galettes de riz, amandes", 30, 55, 15), ("Dinde, pommes de terre, huile d'olive", 55, 60, 28)]
-SERIES = [("60", "10"), ("60", "9"), ("60", "9")]
+# L'aperçu de l'app : les mêmes écrans que la vraie (outils/app-lf/CAHIER-DES-CHARGES.md, partie 3), avec des chiffres d'exemple.
+# Aucun élève, aucune photo. Quand un de ces écrans change dans l'app, on le reporte ici (pilotage/procedures/site-tenir-a-jour.md).
+SERIES = [("E1", "", "≈ 35", "", ""), ("E2", "", "≈ 52,5", "", ""),
+          ("1", "67,5 × 9", "70", "9", "1"), ("2", "67,5 × 8", "70", "8", "1"), ("3", "67,5 × 8", "70", "8-10", "")]
+REPAS = [("Repas 1", [("80 g", "Flocons d'avoine", 11, 47, 6), ("30 g", "Whey", 24, 2, 2), ("1", "Banane", 1, 27, 0)]),
+         ("Repas 2", [("150 g", "Blanc de poulet", 35, 0, 3), ("90 g", "Riz basmati, cru", 7, 70, 1), ("10 g", "Huile d'olive", 0, 0, 10)])]
+JOURS = {"on": (170, 315, 60), "off": (170, 240, 60)}
 POIDS = [79.6, 79.3, 79.4, 78.9, 78.8, 78.5, 78.4]
+MISSIONS = [("Poser ta fédération, ta catégorie et ton show", 1), ("Commencer le posing", 1), ("Prendre ta licence", 0),
+            ("T'inscrire au show", 0), ("Commander ta tenue de scène et l'essayer", 0)]
+TOUT_APP = [("À l'entraînement", ["Charge, reps et RIR à chaque série, à côté de ta perf de la fois d'avant dans la même salle.",
+                                 "Tes séries d'échauffement, calculées sur ta charge du jour.",
+                                 "Tes réglages machine par machine, gardés d'une séance à l'autre.",
+                                 "Le chrono de repos, qui part quand tu valides ta série.",
+                                 "Unilatéral, superset, rest-pause, exercice de remplacement.",
+                                 "Tu filmes une série, je te corrige en vidéo ou par écrit. La correction reste sur l'exercice."]),
+            ("Dans l'assiette", ["Tes calories et tes macros du jour, en jour ON comme en jour OFF.",
+                                "Ton journal repas par repas : recherche, code-barres ou photo du repas.",
+                                "Tes compléments à cocher.",
+                                "En prépa, des calories qui suivent tes séances."]),
+            ("Chaque semaine", ["Ta pesée du jour et ta moyenne sur 7 jours.",
+                                "Tes pas et ton sommeil, qui remontent tout seuls d'Apple Santé si tu le veux.",
+                                "Ton bilan : énergie, faim, sommeil, stress, digestion, mensurations, photos pose par pose.",
+                                "Ma réponse en vidéo, et tous tes bilans d'avant."]),
+            ("Jusqu'à la scène", ["Le compte à rebours jusqu'au jour J.",
+                                 "Tes missions datées : licence, inscription, tenue, tan, sac de scène.",
+                                 "Tes tests de recharge, puis ta peak week."]),
+            ("Avec moi", ["La messagerie : texte, photo, vocal.",
+                          "La formation, dont la partie « Préparer ta compétition »."])]
+CAM = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="m15 11 6-3v8l-6-3"/></svg>'
+
+
+def tout_app():
+    """La liste entière, repliée sous le téléphone : c'est aussi elle que lisent les moteurs et les IA."""
+    return '<details class="tout"><summary>Tout ce que l\'app suit</summary>' + "".join(
+        f"<h3>{t}</h3><ul>" + "".join(f"<li>{x}</li>" for x in l) + "</ul>" for t, l in TOUT_APP) + "</details>"
 
 
 def apercu_app():
-    """Un téléphone à toucher : séance, nutrition, bilan, timeline. Sans JavaScript, tout se lit, seul le total ne bouge pas."""
-    series = "".join(f'<label><span>{i}</span><b>{kg} kg</b><b>{rep}</b><input type="checkbox"{" checked" if i < 3 else ""} aria-label="Série {i} faite"><i></i></label>'
-                     for i, (kg, rep) in enumerate(SERIES, 1))
-    kcal = [4 * p + 4 * g + 9 * l for _, p, g, l in REPAS]
-    faits, vise = REPAS[:2], sum(kcal)
-    fait = sum(kcal[:2])
-    macros = "".join(f'<div data-macro="{m}" data-vise="{sum(r[k] for r in REPAS)}">{n}<span><b>{sum(r[k] for r in faits)}</b> / {sum(r[k] for r in REPAS)} g</span>'
-                     f'<div class="jauge" style="--p:{sum(r[k] for r in faits) / sum(r[k] for r in REPAS) * 100:.0f}%"></div></div>'
-                     for k, (m, n) in enumerate((("p", "Protéines"), ("g", "Glucides"), ("l", "Lipides")), 1))
-    repas = "".join(f'<label><input type="checkbox" data-p="{p}" data-g="{g}" data-l="{l}"{" checked" if i < 3 else ""}><i></i><span><b>Repas {i}</b>{nom}</span><small>{k} kcal</small></label>'
-                    for i, ((nom, p, g, l), k) in enumerate(zip(REPAS, kcal), 1))
+    """Un téléphone à toucher : séance, nutrition, bilan, prépa. Sans JavaScript tout se lit ; seuls les totaux et le chrono ne bougent pas."""
+    def ligne(s, prec, kg, rep, rir):
+        if s[0] == "E":
+            return f'<p class="ech"><span>{s}</span><span>–</span><span>{kg}</span><span></span><span></span><span></span></p>'
+        if s == "1":
+            return f'<p class="faite"><span>{s}{CAM}</span><span>{prec}</span><b>{kg}</b><b>{rep}</b><span>{rir}</span><i></i></p>'
+        if s == "2":
+            return (f'<label><span>{s}</span><span>{prec}</span><b>{kg}</b><b>{rep}</b><span>{rir}</span>'
+                    f'<input type="checkbox" data-serie aria-label="Série 2 faite, lancer le repos"><i></i></label>')
+        return f'<p><span>{s}</span><span>{prec}</span><b class="vide">{kg}</b><b class="vide">{rep}</b><span class="vide">+</span><i></i></p>'
+    series = "".join(ligne(*x) for x in SERIES)
+
+    def repas(nom, plats, faits):
+        return f'<p class="rt"><b>{nom}</b></p>' + "".join(
+            f'<label><input type="checkbox" data-p="{p}" data-g="{g}" data-l="{l}"{" checked" if faits else ""}><i></i><span><b>{q}</b>{n}</span></label>'
+            for q, n, p, g, l in plats)
+    mange = REPAS[0][1]
+    pris = [sum(x[k] for x in mange) for k in (2, 3, 4)]
+    p0, g0, l0 = JOURS["on"]
+    vise, fait = 4 * p0 + 4 * g0 + 9 * l0, 4 * pris[0] + 4 * pris[1] + 9 * pris[2]
+    macros = "".join(f'<div data-macro="{m}">{n}<span><b>{v}</b> / <em>{c}</em> g</span><div class="jauge" style="--p:{v / c * 100:.0f}%"></div></div>'
+                     for m, n, v, c in zip("pgl", ("Protéines", "Glucides", "Lipides"), pris, JOURS["on"]))
+    jours = "".join(f'<li{" class=ici" if i == 3 else ""}>{j}<small>{"OFF" if i in (2, 6) else "ON"}</small></li>' for i, j in enumerate("LMMJVSD"))
+    cibles = " ".join(f'data-{k}="{p},{g},{l}"' for k, (p, g, l) in JOURS.items())
     pts = " ".join(f"{10 + i * 40},{12 + (79.6 - v) * 40:.0f}" for i, v in enumerate(POIDS))
     curseurs = "".join(f'<label><span>{n}</span><input type="range" min="1" max="5" value="{v}"><small><span>{a}</span><span>{b}</span></small></label>'
-                       for n, v, a, b in (("Énergie", 4, "épuisé", "en forme"), ("Faim", 3, "faible", "forte")))
+                       for n, v, a, b in (("Énergie, jours ON", 4, "épuisé", "en pleine forme"), ("Faim, jours OFF", 3, "faible", "forte")))
+    missions = "".join(f'<label><input type="checkbox"{" checked" if f else ""}><i></i><span>{t}</span></label>' for t, f in MISSIONS)
     return f"""<div class="appareil choix">
-{onglets("ecran", [("seance", "Séance"), ("nutri", "Diète"), ("semaine", "Bilan"), ("ligne", "Timeline")])}
+{onglets("ecran", [("seance", "Séance"), ("nutri", "Nutrition"), ("semaine", "Bilan"), ("prepa", "Prépa")])}
 <div class="ecran">
-<div class="fiche" data-v="seance"><h3>Séance</h3><div class="bloc"><p><b>Rowing assis, poulie</b>Dos. 3 × 8-10, repos 2 min</p>
-<div class="note"><b>Correction de Leni</b>Beaucoup mieux. Garde le buste fixe et ralentis la descente.</div><div class="series">{series}</div></div>
-<div class="bloc"><p><b>Tirage vertical, poulie</b>Dos. 3 × 8-10, repos 2 min</p></div></div>
-<div class="fiche" data-v="nutri" data-repas="{vise}"><h3>Nutrition</h3><div class="bloc"><p class="kcal"><b data-kcal>{fait}</b> / {vise} kcal<span data-reste>{vise - fait} kcal restantes</span></p>
-<div class="jauge" style="--p:{fait / vise * 100:.0f}%"></div><div class="macros">{macros}</div></div><div class="repas">{repas}</div></div>
-<div class="fiche" data-v="semaine"><h3>Ma semaine</h3><div class="bloc"><p><b>{str(POIDS[-1]).replace(".", ",")} kg</b>1,2 kg de moins en 14 jours</p>
+<div class="fiche" data-v="seance"><p class="haut"><b>Pull</b><span>Ta salle</span><em>Échauffement</em></p>
+<div class="bloc exo"><p class="titre"><i>1</i><b>Tirage vertical - Poulie</b><span>Dos · 3 × 8-10 · RIR 1 · repos 2 min</span></p>
+<div class="note"><b>Correction de Leni</b>Beaucoup mieux. Buste fixe, tire avec les coudes et ralentis la remontée.</div>
+<p class="regl"><b>Réglages</b>Siège 4 · Poignée neutre</p>
+<div class="series"><p class="tetes"><span>S</span><span>Préc.</span><span>kg</span><span>Rép.</span><span>RIR</span><span></span></p>{series}</div>
+<p class="repos" data-repos="120" role="status">Repos <b>2:00</b></p></div>
+<div class="bloc exo"><p class="titre"><i>2</i><b>Rowing assis - Poulie</b><span>Dos · 3 × 8-10 · RIR 1 · repos 2 min</span></p></div></div>
+<div class="fiche" data-v="nutri" data-repas {cibles}><ol class="jours" aria-label="Ta semaine, jours ON et OFF">{jours}</ol>
+<div class="bloc"><p class="kcal"><b data-kcal>{fait}</b> / <em data-vise>{vise}</em> kcal<span data-reste>{vise - fait} kcal restantes</span></p>
+<div class="jauge" style="--p:{fait / vise * 100:.0f}%"></div><div class="macros">{macros}</div></div>
+<div class="onglets onoff"><label><input type="radio" name="jour" value="on" checked>Jour ON</label><label><input type="radio" name="jour" value="off">Jour OFF</label></div>
+<div class="repas">{repas(*REPAS[0], True)}{repas(*REPAS[1], False)}</div></div>
+<div class="fiche" data-v="semaine"><div class="bloc"><p><b>{str(POIDS[-1]).replace(".", ",")} kg</b>La moyenne de tes pesées. 0,6 kg de moins en 7 jours.</p>
 <svg viewBox="0 0 260 74" role="img" aria-label="Courbe de poids qui descend"><polyline points="{pts}"/></svg></div>
+<ul class="bloc trois"><li>Pas par jour<b>9 800</b></li><li>Sommeil<b>7 h 20</b></li><li>Tour de taille<b>78 cm</b></li><li>Séances<b>5 sur 5</b></li><li>Diète suivie<b>94 %</b></li><li>Photos<b>4 poses</b></li></ul>
 <div class="bloc curseurs">{curseurs}</div><div class="bloc video"><i></i><p><b>La réponse de Leni</b>En vidéo, sur ta semaine</p></div></div>
-<div class="fiche" data-v="ligne"><h3>Timeline</h3><ol class="bloc temps"><li class="fait"><b>Construction</b>Terminée</li><li class="ici"><b>Sèche</b>Semaine 6 sur 20. Tu es ici</li><li><b>Dernières semaines</b>Recharge et peak week</li><li><b>Le show</b>Ta première compétition</li><li><b>Récupération</b>On remonte, sans se presser</li></ol></div>
+<div class="fiche" data-v="prepa"><div class="bloc"><p class="sur">Athlète · J-112</p><p><b>Ta compétition</b>Dans 16 semaines. Tu passes en priorité : bilans, réponses, corrections.</p>
+<ol class="phases"><li class="ici">Sèche</li><li>Peak week</li><li>Jour J</li><li>Reverse</li></ol></div>
+<div class="bloc missions" data-missions><p class="sur">Missions prépa · <span data-n>2</span>/5</p>{missions}<p class="apres">À venir : 16 autres, du tan au sac de scène.</p></div>
+<div class="bloc"><p><b>Tests de recharge</b>Tes essais, photos côte à côte, avant la peak week.</p></div></div>
 </div></div>"""
 
 
@@ -157,7 +215,7 @@ DESIGN = {
     "/bodybuilding-naturel/": {
         "grand": "Le naturel, c'est quoi",
         "accroche": "Monter sur scène sans produit, et accepter d'être contrôlé.",
-        "photo": ("salle", 1000, 1252, "Leni debout dans une salle de musculation", "50% 100%"),
+        "photo": ("salle", 1000, 1252, "Leni debout dans une salle de musculation", "50% 100%;--tel:50% 37%"),
         "faits": [("Sans stéroïdes, WNBF", "10 ans"), ("NPC", "3 ans")],
         "bouton": ("/federations/", "Comparer les fédérations"),
         "corps": """<section class="pas sombre"><h2>Ce que ça change</h2>
@@ -177,7 +235,8 @@ DESIGN = {
         "grand": "Le coaching",
         "accroche": "De la construction jusqu'à la scène, en naturel.",
         "photo": ("estrade", 1170, 1405, "Leni en double biceps de face sur une estrade rouge", "50% 24%"),
-        "bouton": ("{app}/?source=site-accompagnement#scene", "Faire le test : es-tu prêt ?"),
+        "bouton": ("{app}/?source=site-accompagnement#scene", "Faire le test"),
+        "bouton2": ("{app}/?source=site-accompagnement#appel", "Réserver un appel"),
         "corps": """<section class="pas sombre"><h2>Ce que tu as</h2>
 <ul class="tuiles">
 <li><b>Un plan à toi</b>Ton programme et ta diète, ajustés quand il faut.</li>
@@ -187,8 +246,9 @@ DESIGN = {
 <li><b>Moi, sur WhatsApp</b>Réponse sous 24 h, 7 jours sur 7. En prépa, tu passes en priorité.</li>
 <li><b>Ton app</b>Tout au même endroit. Essaie-la juste en dessous.</li>
 </ul></section>
-"""+ f"""<section class="pas app"><div><h2>Ton app</h2><p class="tete">Touche les onglets, coche un repas, valide une série.</p><p>Je la développe pour mes élèves, elle leur est réservée. Ici, les chiffres sont inventés.</p></div>
-{apercu_app()}</section>
+"""+ f"""<section class="pas app"><div><h2>Ton app</h2><p class="tete">Ce que tu notes, je le vois.</p><p>Valide la série, coche un aliment, passe en jour OFF. Je la développe pour mes élèves, elle leur est réservée. Ici, les chiffres sont des exemples.</p></div>
+{apercu_app()}
+{tout_app()}</section>
 """ + """<section class="pas"><h2>Comment ça démarre</h2>
 <ol class="etapes"><li><b>Le test</b>3 minutes, tu vois où tu en es.</li><li><b>L'appel</b>On voit si ça colle. Le prix, je te le donne là.</li><li><b>La timeline</b>La date, puis les grandes étapes.</li><li><b>6 mois</b>On avance par blocs, et on continue si tu veux.</li></ol>
 <div class="oui-non"><div><h3>Pour toi si</h3><ul class="coches"><li>Tu veux monter sur scène en naturel</li><li>Tu suis ce que tu fais</li><li>Tu veux être accompagné</li></ul></div><div><h3>Pas pour toi si</h3><ul class="croix"><li>Tu prends des produits dopants</li><li>Tu veux un plan tout fait</li></ul></div></div></section>""",
@@ -198,7 +258,7 @@ DESIGN = {
         "grand": "Leni Fauconnier",
         "accroche": "21 ans, athlète naturel et coach.",
         "photo": ("trophee", 900, 893, "Leni avec son trophée et ses médailles", "50% 20%"),
-        "bouton": ("{app}/?source=site-a-propos", "Réserver un appel"),
+        "bouton": ("{app}/?source=site-a-propos#appel", "Réserver un appel"),
         "corps": """<section class="pas"><h2>Sur scène</h2><ul class="places">
 <li><b>1er</b><span>Men's Physique Junior<small>Cornetto Cup 2025, BIFBB</small></span></li>
 <li><b>1er</b><span>New Face, Men's Physique<small>Cornetto Cup 2025, BIFBB</small></span></li>
@@ -259,7 +319,7 @@ DESIGN = {
     "/premiere-competition/jour-j/": {
         "grand": "Le jour J",
         "accroche": "Le travail est fait. Tu suis le programme et tu kiffes.",
-        "photo": ("coulisses", 900, 1200, "Leni de dos dans les coulisses d'un show, tan posé", "50% 68%"),
+        "photo": ("coulisses", 900, 1200, "Leni de dos dans les coulisses d'un show, tan posé", "50% 68%;--tel:50% 35%"),
         "bouton": ("#sac", "Préparer mon sac"),
         "corps": """<section class="pas sombre"><h2>Ta journée</h2>
 <ol class="frise-jour"><li><b>Enregistrement</b>Tes papiers, ta tenue, ton numéro.</li><li><b>Pesée ou mesure</b>Selon ta catégorie.</li><li><b>Tan</b>Souvent une couche la veille, une le jour même.</li><li><b>Échauffement</b>30 minutes avant de monter.</li><li><b>Préjugement</b>Quarts de tour et poses, en ligne.</li><li><b>Finales</b>Ton passage, puis les résultats.</li></ol>

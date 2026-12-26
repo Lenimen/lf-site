@@ -37,18 +37,24 @@ def ic(nom):
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
         "septembre", "octobre", "novembre", "décembre"]
 
+# Les comptes de Leni : la même liste sert au pied de page et aux données lues par les moteurs (sameAs).
+RESEAUX = ["https://www.instagram.com/leni_fit_/", "https://www.youtube.com/@lenifit", "https://www.tiktok.com/@leni_fit_"]
+
 PERSON = {
     "@type": "Person", "@id": SITE + "/#leni", "name": "Leni Fauconnier",
     "jobTitle": "Coach en bodybuilding naturel", "url": SITE + "/a-propos/",
+    "description": "Athlète naturel et coach en ligne en bodybuilding, spécialisé dans la préparation à la première compétition (Belgique, France).",
+    "knowsAbout": ["Bodybuilding naturel", "Préparation à la compétition", "Posing", "Nutrition de sèche"],
     "image": SITE + "/assets/leni-profil.jpg",
-    "sameAs": ["https://www.instagram.com/leni_fit_/"],
+    "sameAs": RESEAUX,
     "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": n} for n in ("EREPS niveau 4", "NASM")],
     "worksFor": {"@id": SITE + "/#org"},
 }
 ORG = {
     "@type": "Organization", "@id": SITE + "/#org", "name": "LF Coaching",
     "url": SITE + "/", "logo": SITE + "/assets/icon-192.png", "email": "leni@thelfmethod.com",
-    "sameAs": ["https://www.instagram.com/leni_fit_/"],
+    "description": "Coaching en ligne en bodybuilding naturel : programme, nutrition, bilans vidéo et posing, jusqu'à la première compétition.",
+    "sameAs": RESEAUX,
     "founder": {"@id": SITE + "/#leni"},
     "areaServed": ["BE", "FR"],
 }
@@ -139,7 +145,7 @@ def layout(page, body, jsonld):
 {body}
 </main>
 <footer><div>
-<nav aria-label="Toutes les pages"><a href="/">Accueil</a>{pied}<a href="https://www.instagram.com/leni_fit_/">Instagram @leni_fit_</a><a href="{APP}/?source=site-pied">L'app LF</a></nav>
+<nav aria-label="Toutes les pages"><a href="/">Accueil</a>{pied}<a href="https://www.instagram.com/leni_fit_/" rel="me">Instagram</a><a href="https://www.youtube.com/@lenifit" rel="me">YouTube</a><a href="https://www.tiktok.com/@leni_fit_" rel="me">TikTok</a><a href="{APP}/?source=site-pied">L'app LF</a></nav>
 <p>LF Coaching · Leni Fauconnier · coaching en ligne en bodybuilding naturel (Belgique, France)</p>
 <p class="small">Page mise à jour le {date_fr(page.get("updated", TODAY))}. Les informations sur les fédérations et les dates peuvent changer : vérifie toujours sur le site de la fédération avant de t'inscrire.</p>
 </div></footer>
@@ -232,11 +238,19 @@ def calendar_html(data):
 
 
 def federation_shows_html(data, ids):
-    """Les shows d'une page fédération, tirés du calendrier (jamais recopiés à la main)."""
+    """Les shows d'une page fédération, tirés du calendrier (jamais recopiés à la main).
+    Au-delà de 10 dates, le reste se déplie : un écran de dates, pas trois."""
     feds = {f["id"]: f for f in data["federations"]}
     rows = sorted((s for s in data["shows"] if s["federation_id"] in ids and (s.get("date_fin") or s["date_debut"]) >= TODAY),
                   key=lambda s: s["date_debut"])
-    return f'<section class="pas"><h2>Les dates</h2><div class="cal" data-cal>{"".join(show_html(s, feds) for s in rows)}</div></section>' if rows else ""
+    if not rows:
+        return ""
+    # Plus de 10 dates : les 6 prochaines et celles de Belgique et de France restent visibles, le reste se déplie.
+    vus = rows if len(rows) <= 10 else [s for i, s in enumerate(rows) if i < 6 or ZONES.get(s["pays"], "eu") != "eu"]
+    reste = [s for s in rows if s not in vus]
+    plus = (f'<details class="plus"><summary>Les {len(reste)} autres dates</summary>'
+            f'{"".join(show_html(s, feds) for s in reste)}</details>') if reste else ""
+    return f'<section class="pas"><h2>Les dates</h2><div class="cal" data-cal>{"".join(show_html(s, feds) for s in vus)}{plus}</div></section>'
 
 
 def departs_html(data):
@@ -362,13 +376,9 @@ def outil_budget_html():
 </form>"""
 
 
-PILIERS = ["/competitions-naturelles/", "/premiere-competition/", "/federations/"]
-
-
 def related_html(page):
-    """Bas des pages filles : les pages sœurs, puis les pages piliers."""
-    links = [page["parent"]] + [p["path"] for p in pages.PAGES if p.get("parent") == page["parent"] and p is not page]
-    links += [p for p in PILIERS if p != page["parent"]]
+    """Bas des pages filles : les pages sœurs seulement. La page mère et les piliers sont déjà dans le menu, le fil d'Ariane et le pied."""
+    links = [p["path"] for p in pages.PAGES if p.get("parent") == page["parent"] and p is not page]
     return ('<nav class="pas suite" aria-label="À lire aussi"><h2>Continue</h2><div>' + "".join(
         f'<a href="{p}">{esc(by_path(p)["nav"])}{ic("fleche")}</a>' for p in links) + "</div></nav>")
 
@@ -441,7 +451,10 @@ def tete_html(page):
     txt = ariane_html(page) + f'<h1>{d["grand"]}</h1><p class="accroche">{d["accroche"]}</p>'
     if faits:
         txt += f'<dl class="faits">{faits}</dl>'
-    if d.get("bouton"):
+    if d.get("bouton2"):  # deux boutons côte à côte : le premier reste le principal
+        txt += (f'<div class="actions duo"><a class="btn clair" href="{d["bouton"][0]}">{d["bouton"][1]}</a>'
+                f'<a class="btn contour" href="{d["bouton2"][0]}">{d["bouton2"][1]}</a></div>')
+    elif d.get("bouton"):
         txt += f'<a class="btn clair" href="{d["bouton"][0]}">{d["bouton"][1]}</a>'
     if not d.get("photo"):
         return f'<header class="tete-page">{txt}</header>'
@@ -449,7 +462,7 @@ def tete_html(page):
     petit = next(n for n in (480, 640) if os.path.exists(f"assets/photos/{nom}-{n}.webp"))
     debout = ' class="debout"' if nom == "estrade" else ""
     return (f'<section class="plein"><img src="/assets/photos/{nom}-{w}.webp"{debout} srcset="/assets/photos/{nom}-{petit}.webp {petit}w, /assets/photos/{nom}-{w}.webp {w}w" '
-            f'sizes="(max-width:800px) 110vw, 60vw" alt="{esc(alt)}" width="{w}" height="{h}" style="object-position:{pos}" fetchpriority="high"><div>{txt}</div></section>')
+            f'sizes="(max-width:800px) 110vw, 60vw" alt="{esc(alt)}" width="{w}" height="{h}" style="--pos:{pos}" fetchpriority="high"><div>{txt}</div></section>')
 
 
 def detail_html(page):
@@ -504,6 +517,13 @@ def build():
             jl += events_jsonld(data)
         if p["path"] == "/a-propos/":
             jl = [{"@type": "ProfilePage", "mainEntity": {"@id": SITE + "/#leni"}}]
+        if p["path"] == "/":  # l'accueil présente LF Coaching, ce n'est pas un article
+            jl = [{"@type": "WebPage", "@id": SITE + "/#accueil", "url": SITE + "/", "name": p["title"], "description": p["description"],
+                   "inLanguage": "fr", "about": {"@id": SITE + "/#org"}, "dateModified": p.get("updated", TODAY)}] + jl[1:]
+        if p["path"] == "/accompagnement/":  # ce que LF Coaching vend, dit aux moteurs (sans prix : il se donne en appel)
+            jl.append({"@type": "Service", "name": "Accompagnement LF Coaching", "serviceType": "Coaching en ligne en bodybuilding naturel",
+                       "description": p["description"], "url": SITE + p["path"], "provider": {"@id": SITE + "/#org"},
+                       "areaServed": ["BE", "FR"], "availableLanguage": "fr"})
         body = label_cells(body) + "</article>"
         d = OUT + p["path"]
         os.makedirs(d, exist_ok=True)

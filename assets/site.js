@@ -144,23 +144,42 @@
     maj();
   }
 
-  // L'aperçu de l'app : cocher un repas remplit la journée (chiffres inventés)
+  // L'aperçu de l'app (chiffres d'exemple) : cocher un aliment remplit la journée, jour ON ou OFF change la cible
   for (const jour_ of document.querySelectorAll('[data-repas]')) {
     const maj = () => {
       const t = { p: 0, g: 0, l: 0 };
-      for (const c of jour_.querySelectorAll('input:checked')) for (const m in t) t[m] += Number(c.dataset[m]);
-      const kcal = 4 * t.p + 4 * t.g + 9 * t.l, vise = Number(jour_.dataset.repas);
+      for (const c of jour_.querySelectorAll('[data-p]:checked')) for (const m in t) t[m] += Number(c.dataset[m]);
+      const [p, g, l] = jour_.dataset[jour_.querySelector('[value=on]').checked ? 'on' : 'off'].split(',').map(Number);
+      const cible = { p, g, l }, kcal = 4 * t.p + 4 * t.g + 9 * t.l, vise = 4 * p + 4 * g + 9 * l;
       jour_.querySelector('[data-kcal]').textContent = kcal;
+      jour_.querySelector('[data-vise]').textContent = vise;
       jour_.querySelector('[data-reste]').textContent = kcal < vise ? `${vise - kcal} kcal restantes` : 'Journée complète';
       jour_.querySelector('.jauge').style.setProperty('--p', `${kcal / vise * 100}%`);
       for (const m in t) {
         const b = jour_.querySelector(`[data-macro=${m}]`);
         b.querySelector('b').textContent = t[m];
-        b.querySelector('.jauge').style.setProperty('--p', `${t[m] / b.dataset.vise * 100}%`);
+        b.querySelector('em').textContent = cible[m];
+        b.querySelector('.jauge').style.setProperty('--p', `${t[m] / cible[m] * 100}%`);
       }
     };
     jour_.addEventListener('change', maj);
     maj();
+  }
+  // La série validée lance le repos, comme dans l'app
+  for (const repos of document.querySelectorAll('[data-repos]')) {
+    const b = repos.querySelector('b'), coche = repos.parentElement.querySelector('[data-serie]');
+    let tic = 0;
+    coche.addEventListener('change', () => {
+      clearInterval(tic);
+      let s = Number(repos.dataset.repos);
+      const affiche = () => { b.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+      affiche();
+      if (coche.checked) tic = setInterval(() => { s -= 1; affiche(); if (s <= 0) clearInterval(tic); }, 1000);
+    });
+  }
+  // Les missions de prépa : le compteur suit les coches
+  for (const m of document.querySelectorAll('[data-missions]')) {
+    m.addEventListener('change', () => { m.querySelector('[data-n]').textContent = m.querySelectorAll(':checked').length; });
   }
 
   // Le posing : 20 secondes par pose, puis la suivante, écran allumé

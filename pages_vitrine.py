@@ -9,8 +9,8 @@ ACCUEIL = """
 <section class="hero">
 <div class="hero-txt">
 <h1>Bodybuilding naturel : prépare ta première scène</h1>
-<p>Je suis Leni, athlète naturel et coach.</p>
-<div class="actions"><a class="btn clair" href="{app}/?source=site-accueil#scene">Fais le test gratuit</a><a class="btn contour" href="#chemin">Par où commencer</a></div>
+<p>Je suis Leni, athlète naturel et coach en ligne. Je t'amène à ta première compète, en Belgique comme en France.</p>
+<div class="actions duo"><a class="btn clair" href="{app}/?source=site-accueil#scene">Fais le test gratuit</a><a class="btn contour" href="#chemin">Par où commencer</a></div>
 </div>
 <div class="hero-img"><img src="/assets/photos/scene-wnbf-1000.webp" srcset="/assets/photos/scene-wnbf-640.webp 640w, /assets/photos/scene-wnbf-1000.webp 1000w" sizes="(max-width:800px) 100vw, 50vw" alt="Leni Fauconnier sur la scène de la WNBF, en Men's Physique" width="1000" height="1300" fetchpriority="high"></div>
 </section>
