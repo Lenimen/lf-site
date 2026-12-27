@@ -180,7 +180,7 @@ PAGES = [
     {
         "path": "/accompagnement/",
         "menu": "Coaching", "icone": "bulle",
-        "updated": "2026-12-26",
+        "updated": "2026-12-27",
         "nav": "L'accompagnement",
         "title": "Coaching en ligne en bodybuilding naturel : l'accompagnement",
         "description": "L'accompagnement LF Coaching : programme, nutrition, bilans vidéo, posing et stratégie de compétition en naturel. Pour qui c'est fait, comment ça se passe.",
