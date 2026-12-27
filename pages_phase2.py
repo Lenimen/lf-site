@@ -441,7 +441,7 @@ PAGES = [
         "parent": "/premiere-competition/",
         "nav": "Le budget",
         "carte": "Ce que coûte un show, poste par poste, avec deux exemples de 2027.",
-        "updated": LU, "lu_le": LU,
+        "updated": "2026-12-27", "lu_le": LU,
         "title": "Budget d'une compétition de bodybuilding naturel : le vrai coût",
         "description": "Combien coûte une compétition de bodybuilding naturel : 275 à 535 € pour monter sur scène, 600 à 1 000 € avec trajet, hôtel et tenue. Prix 2027.",
         "h1": "Combien coûte une première compète",
